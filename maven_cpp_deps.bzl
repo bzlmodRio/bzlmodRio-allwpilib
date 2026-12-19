@@ -258,6 +258,58 @@ def __setup_bzlmodrio_allwpilib_cpp_dependencies(mctx):
     )
     maybe(
         http_archive,
+        "bazelrio_org_wpilib_mrclib_mrclib-cpp_linuxsystemcore",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/mrclib/mrclib-cpp/2027.1.0-alpha-1-116-g5288562/mrclib-cpp-2027.1.0-alpha-1-116-g5288562-linuxsystemcore.zip",
+        sha256 = "505b960fed9f66661fc1f52baa10b85ebcf257bdb9f65dac08b9321169b65dc3",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/mrclib:shared.BUILD.bazel",
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_mrclib_mrclib-cpp_linuxarm64debug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/mrclib/mrclib-cpp/2027.1.0-alpha-1-116-g5288562/mrclib-cpp-2027.1.0-alpha-1-116-g5288562-linuxarm64.zip",
+        sha256 = "de65721300dcc7d99a19750647c118ad2cf66936375b12f38e16515d80d0c809",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/mrclib:shared.BUILD.bazel",
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_mrclib_mrclib-cpp_linuxx86-64debug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/mrclib/mrclib-cpp/2027.1.0-alpha-1-116-g5288562/mrclib-cpp-2027.1.0-alpha-1-116-g5288562-linuxx86-64.zip",
+        sha256 = "5edd36845bbf51bae2dc2dbe0cbce37f11b3990e11ca8d8fd889e83ae89326b0",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/mrclib:shared.BUILD.bazel",
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_mrclib_mrclib-cpp_osxuniversaldebug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/mrclib/mrclib-cpp/2027.1.0-alpha-1-116-g5288562/mrclib-cpp-2027.1.0-alpha-1-116-g5288562-osxuniversal.zip",
+        sha256 = "13cd4ec2890f40de96e9d942297dfb4ed19861318a3b842910c1d26d1da9822d",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/mrclib:shared.BUILD.bazel",
+        patch_cmds = [
+            "install_name_tool -id @rpath/libmrclib.dylib osx/universal/shared/libmrclib.dylib",
+        ],
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_mrclib_mrclib-cpp_windowsx86-64debug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/mrclib/mrclib-cpp/2027.1.0-alpha-1-116-g5288562/mrclib-cpp-2027.1.0-alpha-1-116-g5288562-windowsx86-64.zip",
+        sha256 = "95b7cb77b4a4fed6d610ce6872d705d27178bcd1a5d1326c267c9cbe4fc71d5c",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/mrclib:shared.BUILD.bazel",
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_mrclib_mrclib-cpp_windowsarm64debug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/mrclib/mrclib-cpp/2027.1.0-alpha-1-116-g5288562/mrclib-cpp-2027.1.0-alpha-1-116-g5288562-windowsarm64.zip",
+        sha256 = "34c3bfa2a1693e2181554383ba72245eb11a57325c25d1c07ec28f02233d6518",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/mrclib:shared.BUILD.bazel",
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_mrclib_mrclib-cpp_linuxsystemcoredebug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/mrclib/mrclib-cpp/2027.1.0-alpha-1-116-g5288562/mrclib-cpp-2027.1.0-alpha-1-116-g5288562-linuxsystemcore.zip",
+        sha256 = "505b960fed9f66661fc1f52baa10b85ebcf257bdb9f65dac08b9321169b65dc3",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/mrclib:shared.BUILD.bazel",
+    )
+    maybe(
+        http_archive,
         "bazelrio_org_wpilib_datalog_datalog-cpp_headers",
         url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/datalog/datalog-cpp/2027.0.0-alpha-8/datalog-cpp-2027.0.0-alpha-8-headers.zip",
         sha256 = "918b3dbc155ede64d98bec4dc5014023a48a70a720d778142dc16a3ee9352d69",
@@ -2838,8 +2890,6 @@ def __setup_bzlmodrio_allwpilib_cpp_dependencies(mctx):
         build_file = "@bzlmodrio-allwpilib//private/cpp/commandsv2:shared.BUILD.bazel",
         patch_cmds = [
             "install_name_tool -id @rpath/libcommandsv2.dylib osx/universal/shared/libcommandsv2.dylib",
-            "install_name_tool -change libcameraserver.dylib @rpath/libcameraserver.dylib osx/universal/shared/libcommandsv2.dylib",
-            "install_name_tool -change libcscore.dylib @rpath/libcscore.dylib osx/universal/shared/libcommandsv2.dylib",
             "install_name_tool -change libdatalog.dylib @rpath/libdatalog.dylib osx/universal/shared/libcommandsv2.dylib",
             "install_name_tool -change libntcore.dylib @rpath/libntcore.dylib osx/universal/shared/libcommandsv2.dylib",
             "install_name_tool -change libtelemetry.dylib @rpath/libtelemetry.dylib osx/universal/shared/libcommandsv2.dylib",
@@ -2922,8 +2972,6 @@ def __setup_bzlmodrio_allwpilib_cpp_dependencies(mctx):
         build_file = "@bzlmodrio-allwpilib//private/cpp/commandsv2:shared.BUILD.bazel",
         patch_cmds = [
             "install_name_tool -id @rpath/libcommandsv2.dylib osx/universal/shared/libcommandsv2.dylib",
-            "install_name_tool -change libcameraserver.dylib @rpath/libcameraserver.dylib osx/universal/shared/libcommandsv2.dylib",
-            "install_name_tool -change libcscore.dylib @rpath/libcscore.dylib osx/universal/shared/libcommandsv2.dylib",
             "install_name_tool -change libdatalog.dylib @rpath/libdatalog.dylib osx/universal/shared/libcommandsv2.dylib",
             "install_name_tool -change libntcore.dylib @rpath/libntcore.dylib osx/universal/shared/libcommandsv2.dylib",
             "install_name_tool -change libtelemetry.dylib @rpath/libtelemetry.dylib osx/universal/shared/libcommandsv2.dylib",
@@ -4389,6 +4437,13 @@ def __setup_bzlmodrio_allwpilib_cpp_dependencies(mctx):
     )
     maybe(
         http_archive,
+        name = "bazelrio_org_wpilib_tools_sysid_linuxarm64",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/tools/SysId/2027.0.0-alpha-8/SysId-2027.0.0-alpha-8-linuxarm64.zip",
+        sha256 = "dbb34451ddd7a015675977633b3fe801a210cfed34c11dda36b141e72c7a973e",
+        build_file_content = "filegroup(name='all', srcs=glob(['**']), visibility=['//visibility:public'])",
+    )
+    maybe(
+        http_archive,
         name = "bazelrio_org_wpilib_tools_sysid_linuxx86-64",
         url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/tools/SysId/2027.0.0-alpha-8/SysId-2027.0.0-alpha-8-linuxx86-64.zip",
         sha256 = "52b9bfa12e50b149d9137e401f3d993ccc3ed9ec2768ff34d36b1908ec144616",
@@ -4449,6 +4504,10 @@ def __setup_bzlmodrio_allwpilib_cpp_dependencies(mctx):
         url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/tools/wpical/2027.0.0-alpha-8/wpical-2027.0.0-alpha-8-windowsarm64.zip",
         sha256 = "67b7a3ba9c4636ae55dcfa9f43edce441ed6847071fbd137dedbffc097b7b8ce",
         build_file_content = "filegroup(name='all', srcs=glob(['**']), visibility=['//visibility:public'])",
+    )
+
+    return mctx.extension_metadata(
+        reproducible = True,
     )
 
 deps = module_extension(

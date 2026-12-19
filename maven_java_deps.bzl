@@ -68,12 +68,6 @@ def __setup_bzlmodrio_allwpilib_java_dependencies(mctx):
         server_urls = ["https://frcmaven.wpi.edu/artifactory/release"],
     )
     jvm_maven_import_external(
-        name = "org_wpilib_epilogue_epilogue_runtime_java",
-        artifact = "org.wpilib.epilogue:epilogue-runtime-java:2027.0.0-alpha-8",
-        artifact_sha256 = "4f370c2b62df646f2335ca5b4e8c25de5d10e08b52a6f4b2be4ca710c1c2cb73",
-        server_urls = ["https://frcmaven.wpi.edu/artifactory/release"],
-    )
-    jvm_maven_import_external(
         name = "org_wpilib_cscore_cscore_java",
         artifact = "org.wpilib.cscore:cscore-java:2027.0.0-alpha-8",
         artifact_sha256 = "3ae5eef8abc512bba499267f046a2c0cba179b91f10126160563bde0b6b84f84",
@@ -83,6 +77,12 @@ def __setup_bzlmodrio_allwpilib_java_dependencies(mctx):
         name = "org_wpilib_wpilibj_wpilibj_java",
         artifact = "org.wpilib.wpilibj:wpilibj-java:2027.0.0-alpha-8",
         artifact_sha256 = "d119c45af37e44cc6695f51cb68dd11f6d8ff2e6dafa1181aeb137b30e7cbe30",
+        server_urls = ["https://frcmaven.wpi.edu/artifactory/release"],
+    )
+    jvm_maven_import_external(
+        name = "org_wpilib_epilogue_epilogue_runtime_java",
+        artifact = "org.wpilib.epilogue:epilogue-runtime-java:2027.0.0-alpha-8",
+        artifact_sha256 = "4f370c2b62df646f2335ca5b4e8c25de5d10e08b52a6f4b2be4ca710c1c2cb73",
         server_urls = ["https://frcmaven.wpi.edu/artifactory/release"],
     )
     jvm_maven_import_external(
@@ -120,6 +120,22 @@ def __setup_bzlmodrio_allwpilib_java_dependencies(mctx):
         artifact = "org.wpilib.fields:fields-java:2027.0.0-alpha-8",
         artifact_sha256 = "655139c62100b40a534826a93bd661e9e45c6f47306e136c424ecba7f555c6a6",
         server_urls = ["https://frcmaven.wpi.edu/artifactory/release"],
+    )
+    jvm_maven_import_external(
+        name = "org_wpilib_romivendordep_romivendordep_java",
+        artifact = "org.wpilib.romiVendordep:romiVendordep-java:2027.0.0-alpha-8",
+        artifact_sha256 = "68c9f4ba1c3896c1cfdcf611ec99b1f85437993bb4b49da5fb44d80380d0a586",
+        server_urls = ["https://frcmaven.wpi.edu/artifactory/release"],
+    )
+    jvm_maven_import_external(
+        name = "org_wpilib_xrpvendordep_xrpvendordep_java",
+        artifact = "org.wpilib.xrpVendordep:xrpVendordep-java:2027.0.0-alpha-8",
+        artifact_sha256 = "5636a280a03e68f1d18e74352087e999bb51f04df67511de7327581e1c43d076",
+        server_urls = ["https://frcmaven.wpi.edu/artifactory/release"],
+    )
+
+    return mctx.extension_metadata(
+        reproducible = True,
     )
 
 setup_bzlmodrio_allwpilib_java_dependencies = module_extension(

@@ -14,5 +14,9 @@ cc_library(
         "@bzlmodrio-allwpilib//libraries/cpp/datalog:static",
         "@bzlmodrio-allwpilib//libraries/cpp/ntcore:static",
         "@bzlmodrio-allwpilib//libraries/cpp/wpiutil:static",
-    ],
+    ] + select({
+        "@wpilib_toolchains//constraints/is_systemcore:systemcore": ["@bzlmodrio-allwpilib//libraries/cpp/mrclib:shared"],
+        "@wpilib_toolchains//constraints/is_systemcore:systemcore_debug": ["@bzlmodrio-allwpilib//libraries/cpp/mrclib:shared"],
+        "//conditions:default": [],
+    }),
 )

@@ -1,12 +1,9 @@
 
 #include <iostream>
-#include <wpi/cameraserver/CameraServer.hpp>
 #include <wpi/framework/TimedRobot.hpp>
 
 class Robot : public wpi::TimedRobot {
  public:
-  Robot() { wpi::CameraServer::StartAutomaticCapture(); }
-
   void RobotPeriodic() override { std::cout << "Hello world" << std::endl; }
 };
 

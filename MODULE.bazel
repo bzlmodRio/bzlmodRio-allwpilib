@@ -1,6 +1,6 @@
 module(
     name = "bzlmodrio-allwpilib",
-    version = "2027.0.0-alpha-8",
+    version = "2027.0.0-alpha-8.bcr1",
 )
 
 bazel_dep(name = "buildifier_prebuilt", version = "8.5.1.2")
@@ -12,13 +12,13 @@ bazel_dep(name = "rules_jvm_external", version = "6.8")
 bazel_dep(name = "wpilib_toolchains", version = "2027-1.bcr1")
 
 # bazel_dep(name = "rules_bzlmodrio_jdk", version = "17.0.12-7.bcr1")
-bazel_dep(name = "bzlmodrio-opencv", version = "2027.4.13.0-3.bcr1")
+bazel_dep(name = "bzlmodrio-opencv", version = "2027.4.13.0-4")
 
 maven = use_extension("@rules_jvm_external//:extensions.bzl", "maven")
 maven.install(
     artifacts = [
-        "io.avaje:avaje-jsonb:3.11",
-        "org.ejml:ejml-simple:0.44.0",
+        "io.avaje:avaje-jsonb:3.14",
+        "org.ejml:ejml-java9module:0.46.0",
         "us.hebi.quickbuf:quickbuf-runtime:1.4",
     ],
     repositories = [
@@ -354,10 +354,17 @@ use_repo(
     "bazelrio_org_wpilib_halsim_halsim_xrp_windowsx86-64staticdebug",
     "bazelrio_org_wpilib_mrclib_mrclib-cpp_headers",
     "bazelrio_org_wpilib_mrclib_mrclib-cpp_linuxarm64",
+    "bazelrio_org_wpilib_mrclib_mrclib-cpp_linuxarm64debug",
+    "bazelrio_org_wpilib_mrclib_mrclib-cpp_linuxsystemcore",
+    "bazelrio_org_wpilib_mrclib_mrclib-cpp_linuxsystemcoredebug",
     "bazelrio_org_wpilib_mrclib_mrclib-cpp_linuxx86-64",
+    "bazelrio_org_wpilib_mrclib_mrclib-cpp_linuxx86-64debug",
     "bazelrio_org_wpilib_mrclib_mrclib-cpp_osxuniversal",
+    "bazelrio_org_wpilib_mrclib_mrclib-cpp_osxuniversaldebug",
     "bazelrio_org_wpilib_mrclib_mrclib-cpp_windowsarm64",
+    "bazelrio_org_wpilib_mrclib_mrclib-cpp_windowsarm64debug",
     "bazelrio_org_wpilib_mrclib_mrclib-cpp_windowsx86-64",
+    "bazelrio_org_wpilib_mrclib_mrclib-cpp_windowsx86-64debug",
     "bazelrio_org_wpilib_ntcore_ntcore-cpp_headers",
     "bazelrio_org_wpilib_ntcore_ntcore-cpp_linuxarm64",
     "bazelrio_org_wpilib_ntcore_ntcore-cpp_linuxarm64debug",
@@ -451,6 +458,7 @@ use_repo(
     "bazelrio_org_wpilib_tools_outlineviewer_osxuniversal",
     "bazelrio_org_wpilib_tools_outlineviewer_windowsarm64",
     "bazelrio_org_wpilib_tools_outlineviewer_windowsx86-64",
+    "bazelrio_org_wpilib_tools_sysid_linuxarm64",
     "bazelrio_org_wpilib_tools_sysid_linuxx86-64",
     "bazelrio_org_wpilib_tools_sysid_osxuniversal",
     "bazelrio_org_wpilib_tools_sysid_windowsarm64",
@@ -634,6 +642,7 @@ use_repo(
     "org_wpilib_fields_fields_java",
     "org_wpilib_hal_hal_java",
     "org_wpilib_ntcore_ntcore_java",
+    "org_wpilib_romivendordep_romivendordep_java",
     "org_wpilib_telemetry_telemetry_java",
     "org_wpilib_tunables_tunables_java",
     "org_wpilib_wpilibj_wpilibj_java",
@@ -641,4 +650,5 @@ use_repo(
     "org_wpilib_wpinet_wpinet_java",
     "org_wpilib_wpiunits_wpiunits_java",
     "org_wpilib_wpiutil_wpiutil_java",
+    "org_wpilib_xrpvendordep_xrpvendordep_java",
 )

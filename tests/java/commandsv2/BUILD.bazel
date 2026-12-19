@@ -9,7 +9,6 @@ bazelrio_java_binary(
     ],
     main_class = "commandsv2.Main",
     deps = [
-        "@bzlmodrio-allwpilib//libraries/java/cameraserver",
         "@bzlmodrio-allwpilib//libraries/java/commandsv2",
         "@bzlmodrio-allwpilib//libraries/java/wpilibj",
     ],

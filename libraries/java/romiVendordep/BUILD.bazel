@@ -1,0 +1,11 @@
+load("@rules_java//java:defs.bzl", "java_import")
+
+java_import(
+    name = "romiVendordep",
+    jars = ["@org_wpilib_romivendordep_romivendordep_java//jar:file"],
+    visibility = ["//visibility:public"],
+    deps = [
+        "@bzlmodrio-allwpilib//libraries/java/hal",
+        "@bzlmodrio-allwpilib//libraries/java/wpilibj",
+    ],
+)

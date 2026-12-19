@@ -10,7 +10,6 @@ bazelrio_java_binary(
     ],
     main_class = "wpilibj.Main",
     deps = [
-        "@bzlmodrio-allwpilib//libraries/java/cameraserver",
         "@bzlmodrio-allwpilib//libraries/java/wpilibj",
     ],
 )

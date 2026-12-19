@@ -2,7 +2,6 @@ package wpilibj;
 
 import org.wpilib.framework.RobotBase;
 import org.wpilib.framework.TimedRobot;
-import org.wpilib.vision.stream.CameraServer;
 
 /**
  * Do NOT add any static variables to this class, or any initialization at all. Unless you know what
@@ -11,10 +10,6 @@ import org.wpilib.vision.stream.CameraServer;
  */
 public final class Main {
   private static class Robot extends TimedRobot {
-    Robot() {
-      CameraServer.startAutomaticCapture();
-    }
-
     @Override
     public void robotPeriodic() {
       System.out.println("Robot Periodic");
