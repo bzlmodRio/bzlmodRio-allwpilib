@@ -8,9 +8,12 @@ java_import(
     deps = [
         "@bzlmodrio-allwpilib//libraries/cpp/wpimath:jni",
         "@bzlmodrio-allwpilib//libraries/cpp/wpiutil:jni",
+        "@bzlmodrio-allwpilib//libraries/java/annotations",
+        "@bzlmodrio-allwpilib//libraries/java/telemetry",
+        "@bzlmodrio-allwpilib//libraries/java/tunables",
         "@bzlmodrio-allwpilib//libraries/java/wpiunits",
         "@bzlmodrio-allwpilib//libraries/java/wpiutil",
         artifact("io.avaje:avaje-jsonb"),
-        artifact("org.ejml:ejml-simple"),
+        artifact("org.ejml:ejml-java9module"),
     ],
 )

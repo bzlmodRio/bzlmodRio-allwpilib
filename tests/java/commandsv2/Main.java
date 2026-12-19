@@ -5,7 +5,6 @@ import org.wpilib.command2.Subsystem;
 import org.wpilib.framework.RobotBase;
 import org.wpilib.framework.TimedRobot;
 import org.wpilib.simulation.DriverStationSim;
-import org.wpilib.vision.stream.CameraServer;
 
 /**
  * Do NOT add any static variables to this class, or any initialization at all. Unless you know what
@@ -35,8 +34,6 @@ public final class Main {
     private final ExampleSubsystem m_subsystem = new ExampleSubsystem();
 
     public Robot() {
-      CameraServer.startAutomaticCapture();
-
       m_subsystem.setDefaultCommand(new ExampleCommand(m_subsystem));
 
       if (RobotBase.isSimulation()) {

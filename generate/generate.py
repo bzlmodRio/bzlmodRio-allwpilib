@@ -52,6 +52,111 @@ def manual_cleanup(REPO_DIR):
         ),
     )
 
+    # On systemcore, libwpiHal links against libMrcLib (gradle: hal/build.gradle).
+    # The generator can't express a platform specific dependency, so add it here.
+    # mrclib only publishes shared libraries, so the static hal uses it as well.
+    mrclib_select = (
+        "select({\n"
+        '        "@wpilib_toolchains//constraints/is_systemcore:systemcore": ["@bzlmodrio-allwpilib//libraries/cpp/mrclib:shared"],\n'
+        '        "@wpilib_toolchains//constraints/is_systemcore:systemcore_debug": ["@bzlmodrio-allwpilib//libraries/cpp/mrclib:shared"],\n'
+        '        "//conditions:default": [],\n'
+        "    })"
+    )
+    filepath = os.path.join(REPO_DIR, "private", "cpp", "hal", "BUILD.bazel")
+    manual_cleanup_helper(
+        filepath,
+        lambda contents: contents.replace(
+            '}) + ["@bazelrio_org_wpilib_hal_hal-cpp_headers//:headers"],\n    alwayslink = 1,',
+            '}) + ["@bazelrio_org_wpilib_hal_hal-cpp_headers//:headers"] + '
+            + mrclib_select
+            + ",\n    alwayslink = 1,",
+        ),
+    )
+    filepath = os.path.join(REPO_DIR, "private", "cpp", "hal", "static.BUILD.bazel")
+    manual_cleanup_helper(
+        filepath,
+        lambda contents: contents.replace(
+            '        "@bzlmodrio-allwpilib//libraries/cpp/wpiutil:static",\n    ],',
+            '        "@bzlmodrio-allwpilib//libraries/cpp/wpiutil:static",\n    ] + '
+            + mrclib_select
+            + ",",
+        ),
+    )
+
+    # The static library build files depend on ":static" of every dependency,
+    # which doesn't exist for libraries that only publish shared libraries.
+    static_replacements = {
+        # mrclib only publishes shared libraries.
+        "@bzlmodrio-allwpilib//libraries/cpp/mrclib:static": "@bzlmodrio-allwpilib//libraries/cpp/mrclib:shared",
+        # bzlmodrio-opencv's default target links its static libraries.
+        "@bzlmodrio-opencv//libraries/cpp/opencv:static": "@bzlmodrio-opencv//libraries/cpp/opencv",
+    }
+
+    def replace_static(contents):
+        for old, new in static_replacements.items():
+            contents = contents.replace(old, new)
+        return contents
+
+    for lib in ["cameraserver", "cscore", "halsim_ds_socket"]:
+        filepath = os.path.join(REPO_DIR, "private", "cpp", lib, "static.BUILD.bazel")
+        manual_cleanup_helper(filepath, replace_static)
+
+    # bzlmodrio-opencv has no target that links its shared libraries without
+    # also linking the JNI library, so build one from its public pieces.
+    write_opencv_shared_wrapper(REPO_DIR)
+    for lib in ["cameraserver", "cscore"]:
+        filepath = os.path.join(REPO_DIR, "private", "cpp", lib, "BUILD.bazel")
+        manual_cleanup_helper(
+            filepath,
+            lambda contents: contents.replace(
+                '"@bzlmodrio-opencv//libraries/cpp/opencv:shared"',
+                '"@bzlmodrio-allwpilib//private/cpp/opencv:shared"',
+            ),
+        )
+
+
+OPENCV_CC_HEADERS_BZL = """load("@rules_cc//cc/common:cc_info.bzl", "CcInfo")
+
+def _cc_headers_impl(ctx):
+    return [CcInfo(compilation_context = ctx.attr.dep[CcInfo].compilation_context)]
+
+cc_headers = rule(
+    implementation = _cc_headers_impl,
+    attrs = {
+        "dep": attr.label(mandatory = True, providers = [CcInfo]),
+    },
+    doc = "Forwards the headers of a C++ target, without linking anything.",
+)
+"""
+
+OPENCV_BUILD = """load("@bzlmodrio-opencv//private/cpp/opencv:wrapped_cc_import.bzl", "opencv_libraries")
+load("@rules_cc//cc:defs.bzl", "cc_library")
+load(":cc_headers.bzl", "cc_headers")
+
+# The headers of opencv's JNI target, without the JNI library.
+cc_headers(
+    name = "headers",
+    dep = "@bzlmodrio-opencv//libraries/cpp/opencv:jni",
+)
+
+cc_library(
+    name = "shared",
+    visibility = ["@bzlmodrio-allwpilib//:__subpackages__"],
+    deps = ["@bzlmodrio-opencv//private/cpp/opencv:" + lib + "_shared_import" for lib in opencv_libraries] + [
+        ":headers",
+    ],
+)
+"""
+
+
+def write_opencv_shared_wrapper(REPO_DIR):
+    output_dir = os.path.join(REPO_DIR, "private", "cpp", "opencv")
+    os.makedirs(output_dir, exist_ok=True)
+    with open(os.path.join(output_dir, "cc_headers.bzl"), "w") as f:
+        f.write(OPENCV_CC_HEADERS_BZL)
+    with open(os.path.join(output_dir, "BUILD.bazel"), "w") as f:
+        f.write(OPENCV_BUILD)
+
 
 if __name__ == "__main__":
     """
