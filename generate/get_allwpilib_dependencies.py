@@ -1,14 +1,39 @@
+from bazelrio_gentool.deps.cc_dependency import CcDependency
 from bazelrio_gentool.deps.dependency_container import (
     DependencyContainer,
     ModuleDependency,
 )
-from get_ni_dependencies import get_ni_dependencies
 from get_opencv_dependencies import get_opencv_dependencies
+
+
+class _NoDebugSplitCcDependency(CcDependency):
+    """
+    A dependency that publishes no separate debug binaries (gradle's
+    noDebugSplit). Debug resources download the release classifier, so debug
+    configurations link the same library instead of getting nothing.
+    """
+
+    def get_url(self, resource):
+        if resource.endswith("debug"):
+            resource = resource[: -len("debug")]
+        return CcDependency.get_url(self, resource)
+
+
+def _add_cc_dependency(group, dependency_class, name, dependencies, **kwargs):
+    """Like DependencyContainer.create_cc_dependency, with a custom class."""
+    dep = dependency_class(
+        artifact_name=name,
+        maven_url=group.maven_url,
+        dependencies=[group.dep_lookup[d] for d in dependencies],
+        repo_name=group.repo_name,
+        **kwargs,
+    )
+    group.cc_deps.append(dep)
+    group.dep_lookup[name] = dep
 
 
 def _default_native_shared_platforms():
     return [
-        "linuxarm32",
         "linuxarm64",
         "linuxx86-64",
         "osxuniversal",
@@ -39,7 +64,7 @@ def _make_all_native_platforms(platforms):
 
 
 def _default_embedded_platforms():
-    return ["linuxathena"]
+    return ["linuxsystemcore"]
 
 
 def _default_all_platforms():
@@ -50,16 +75,12 @@ def _default_all_platforms():
     )
 
 
-def _default_java_tools_platforms():
-    return ["linuxarm32", "linuxarm64", "linuxx64", "macx64", "winx64"]
-
-
 def _cc_dependency(group, parent_folder, resources=None, **kwargs):
     if resources == None:
         resources = _default_all_platforms()
     group.create_cc_dependency(
         f"{parent_folder}-cpp",
-        group_id=f"edu.wpi.first.{parent_folder}",
+        group_id=f"org.wpilib.{parent_folder}",
         parent_folder=parent_folder,
         headers="headers",
         sources="sources",
@@ -69,7 +90,7 @@ def _cc_dependency(group, parent_folder, resources=None, **kwargs):
 
 
 def _java_dependency(group, parent_folder, has_jni=False, group_id=None, **kwargs):
-    group_id = group_id or f"edu.wpi.first.{parent_folder}"
+    group_id = group_id or f"org.wpilib.{parent_folder}"
     group.create_java_dependency(
         f"{parent_folder}-java",
         group_id=group_id,
@@ -83,7 +104,7 @@ def _halsim_dependency(group, parent_folder, resources=None, **kwargs):
         resources = _make_all_native_platforms(_default_native_shared_platforms())
     group.create_cc_dependency(
         f"{parent_folder}",
-        group_id=f"edu.wpi.first.halsim",
+        group_id=f"org.wpilib.halsim",
         has_jni=False,
         parent_folder=parent_folder,
         headers="headers",
@@ -93,26 +114,10 @@ def _halsim_dependency(group, parent_folder, resources=None, **kwargs):
     )
 
 
-def _java_tool(
-    maven_dep,
-    artifact_name,
-    main_class,
-    group_id="edu.wpi.first.tools",
-    native_platforms=_default_java_tools_platforms(),
-):
-    if native_platforms:
-        maven_dep.create_java_native_tool(
-            main_class=main_class,
-            artifact_name=artifact_name,
-            group_id=group_id,
-            resources=native_platforms,
-        )
-
-
 def _executable_tool(
     maven_dep,
     artifact_name,
-    group_id="edu.wpi.first.tools",
+    group_id="org.wpilib.tools",
     native_platforms=None,
     lower_target_name=False,
 ):
@@ -130,12 +135,11 @@ def _executable_tool(
 def get_allwpilib_dependencies(
     use_local_opencv=False,
     use_local_ni=False,
-    opencv_version_override="2025.4.10.0-3.bcr3",
-    ni_version_override="2026.1.0",
+    opencv_version_override="2027.4.13.0-4",
 ):
-    year = "2026"
-    version = "2026.2.2"
-    patch = ""
+    year = "2027"
+    version = "2027.0.0-alpha-8"
+    patch = ".bcr1"
 
     opencv_dependency = ModuleDependency(
         get_opencv_dependencies(),
@@ -144,62 +148,94 @@ def get_allwpilib_dependencies(
         local_rel_folder="../../libraries/bzlmodRio-opencv",
         remote_repo="bzlmodRio-opencv",
     )
-    ni_dependency = ModuleDependency(
-        get_ni_dependencies(),
-        use_local_version=use_local_ni,
-        override_version=ni_version_override,
-        local_rel_folder="../../libraries/bzlmodRio-ni",
-        remote_repo="bzlmodRio-ni",
-    )
 
     group = DependencyContainer(
         "bzlmodrio-allwpilib",
         version,
         year,
-        "https://frcmaven.wpi.edu/release",
+        "https://frcmaven.wpi.edu/artifactory/release",
         patch=patch,
     )
     group.add_module_dependency(opencv_dependency)
-    group.add_module_dependency(ni_dependency, meta_deps=["ni"])
 
     _cc_dependency(
         group,
         "wpiutil",
         has_jni=True,
-        dependencies=["ni"],
+        dependencies=[],
+    )
+    # Only release shared libraries are published (shared/libmrclib.gradle).
+    # hal links against it on systemcore, see the manual cleanup in generate.py.
+    mrclib_platforms = (
+        _default_native_shared_platforms() + _default_embedded_platforms()
+    )
+    _add_cc_dependency(
+        group,
+        _NoDebugSplitCcDependency,
+        "mrclib-cpp",
+        dependencies=[],
+        group_id="org.wpilib.mrclib",
+        parent_folder="mrclib",
+        # Keep in sync with mrclib in allwpilib's gradle/libs.versions.toml
+        version="2027.1.0-alpha-1-116-g5288562",
+        headers="headers",
+        sources=None,
+        resources=mrclib_platforms
+        + _make_native_shared_debug_platforms(mrclib_platforms),
+        has_jni=False,
+    )
+    _cc_dependency(
+        group,
+        "datalog",
+        has_jni=True,
+        dependencies=["wpiutil-cpp"],
+    )
+    _cc_dependency(
+        group,
+        "telemetry",
+        has_jni=False,
+        dependencies=["wpiutil-cpp"],
+    )
+    _cc_dependency(
+        group,
+        "tunables",
+        has_jni=False,
+        dependencies=["wpiutil-cpp"],
     )
     _cc_dependency(group, "wpinet", has_jni=True, dependencies=["wpiutil-cpp"])
-    _cc_dependency(group, "wpimath", has_jni=True, dependencies=["wpiutil-cpp"])
+    _cc_dependency(
+        group,
+        "wpimath",
+        has_jni=True,
+        dependencies=["wpiutil-cpp", "telemetry-cpp", "tunables-cpp"],
+    )
     _cc_dependency(
         group, "apriltag", has_jni=True, dependencies=["wpiutil-cpp", "wpimath-cpp"]
     )
     _cc_dependency(
         group,
-        "hal",
-        has_jni=True,
-        dependencies=["wpiutil-cpp", "ni"],
-        artifact_install_name="wpiHal",
+        "fields",
+        has_jni=False,
+        dependencies=["wpiutil-cpp", "wpimath-cpp"],
     )
     _cc_dependency(
-        group, "ntcore", has_jni=True, dependencies=["wpiutil-cpp", "wpinet-cpp"]
+        group,
+        "ntcore",
+        has_jni=True,
+        dependencies=["wpiutil-cpp", "wpinet-cpp", "datalog-cpp"],
+    )
+    _cc_dependency(
+        group,
+        "hal",
+        has_jni=True,
+        dependencies=["wpiutil-cpp", "ntcore-cpp", "datalog-cpp"],
+        artifact_install_name="wpiHal",
     )
     _cc_dependency(
         group,
         "cscore",
         has_jni=True,
         dependencies=["wpiutil-cpp", "wpinet-cpp", "opencv-cpp"],
-    )
-    _cc_dependency(
-        group,
-        "cameraserver",
-        has_jni=False,
-        dependencies=[
-            "wpiutil-cpp",
-            "cscore-cpp",
-            "ntcore-cpp",
-            "wpinet-cpp",
-            "opencv-cpp",
-        ],
     )
     _cc_dependency(
         group,
@@ -211,22 +247,42 @@ def get_allwpilib_dependencies(
             "ntcore-cpp",
             "hal-cpp",
             "wpinet-cpp",
+            "telemetry-cpp",
+            "tunables-cpp",
         ],
     )
     _cc_dependency(
         group,
-        "wpilibNewCommands",
+        "cameraserver",
+        has_jni=False,
+        dependencies=[
+            "wpiutil-cpp",
+            "cscore-cpp",
+            "ntcore-cpp",
+            "wpinet-cpp",
+            "opencv-cpp",
+            "wpilibc-cpp",
+        ],
+    )
+    _cc_dependency(
+        group,
+        "drivers",
+        has_jni=False,
+        dependencies=["wpilibc-cpp"],
+    )
+    _cc_dependency(
+        group,
+        "commandsv2",
         has_jni=False,
         dependencies=[
             "wpiutil-cpp",
             "wpimath-cpp",
-            "cscore-cpp",
             "ntcore-cpp",
             "hal-cpp",
-            "cameraserver-cpp",
-            "opencv-cpp",
             "wpilibc-cpp",
             "wpinet-cpp",
+            "telemetry-cpp",
+            "tunables-cpp",
         ],
     )
 
@@ -236,6 +292,7 @@ def get_allwpilib_dependencies(
         has_jni=False,
         dependencies=[
             "wpilibc-cpp",
+            "telemetry-cpp",
         ],
     )
 
@@ -255,42 +312,48 @@ def get_allwpilib_dependencies(
         "wpiutil",
         dependencies=["wpiutil-cpp"],
         maven_deps=[
-            ("com.fasterxml.jackson.core:jackson-annotations", "2.15.2"),
-            ("com.fasterxml.jackson.core:jackson-core", "2.15.2"),
-            ("com.fasterxml.jackson.core:jackson-databind", "2.15.2"),
-            ("us.hebi.quickbuf:quickbuf-runtime", "1.3.2"),
+            ("io.avaje:avaje-jsonb", "3.14"),
+            ("us.hebi.quickbuf:quickbuf-runtime", "1.4"),
         ],
     )
     _java_dependency(
         group, "wpinet", dependencies=["wpiutil-java", "wpiutil-cpp", "wpinet-cpp"]
     )
+    _java_dependency(
+        group, "datalog", dependencies=["wpiutil-java", "wpiutil-cpp", "datalog-cpp"]
+    )
+    _java_dependency(group, "telemetry", dependencies=["wpiutil-java", "wpiutil-cpp"])
+    _java_dependency(group, "tunables", dependencies=["wpiutil-java", "wpiutil-cpp"])
     _java_dependency(group, "wpiunits", dependencies=[])
     _java_dependency(
         group,
         "wpimath",
-        dependencies=["wpiutil-java", "wpiutil-cpp", "wpimath-cpp", "wpiunits-java"],
+        dependencies=[
+            "annotations-java",
+            "telemetry-java",
+            "tunables-java",
+            "wpiunits-java",
+            "wpiutil-java",
+            "wpiutil-cpp",
+            "wpimath-cpp",
+        ],
         maven_deps=[
-            ("com.fasterxml.jackson.core:jackson-annotations", "2.15.2"),
-            ("com.fasterxml.jackson.core:jackson-core", "2.15.2"),
-            ("com.fasterxml.jackson.core:jackson-databind", "2.15.2"),
-            ("org.ejml:ejml-simple", "0.43.1"),
+            ("io.avaje:avaje-jsonb", "3.14"),
+            ("org.ejml:ejml-java9module", "0.46.0"),
         ],
     )
-    _java_dependency(group, "apriltag", dependencies=["wpimath-java", "apriltag-cpp"])
+    _java_dependency(
+        group,
+        "apriltag",
+        dependencies=["wpimath-java", "apriltag-cpp", "opencv-java", "opencv-cpp"],
+    )
     _java_dependency(
         group, "hal", dependencies=["wpiutil-java", "wpiutil-cpp", "hal-cpp"]
     )
     _java_dependency(
-        group, "ntcore", dependencies=["wpiutil-java", "wpiutil-cpp", "ntcore-cpp"]
-    )
-    _java_dependency(
         group,
-        "epilogue-runtime",
-        group_id="edu.wpi.first.epilogue",
-        dependencies=["ntcore-java", "wpiunits-java", "wpiutil-java"],
-        maven_deps=[
-            ("us.hebi.quickbuf:quickbuf-runtime", "1.3.2"),
-        ],
+        "ntcore",
+        dependencies=["datalog-java", "wpiutil-java", "wpiutil-cpp", "ntcore-cpp"],
     )
 
     _java_dependency(
@@ -306,6 +369,30 @@ def get_allwpilib_dependencies(
     )
     _java_dependency(
         group,
+        "wpilibj",
+        dependencies=[
+            "wpiutil-cpp",
+            "wpiutil-java",
+            "wpimath-cpp",
+            "wpimath-java",
+            "ntcore-cpp",
+            "ntcore-java",
+            "hal-cpp",
+            "hal-java",
+            "datalog-java",
+            "telemetry-java",
+            "tunables-java",
+            "wpiunits-java",
+        ],
+    )
+    _java_dependency(
+        group,
+        "epilogue-runtime",
+        group_id="org.wpilib.epilogue",
+        dependencies=["wpilibj-java", "telemetry-java", "wpiunits-java"],
+    )
+    _java_dependency(
+        group,
         "cameraserver",
         dependencies=[
             "wpiutil-java",
@@ -315,66 +402,91 @@ def get_allwpilib_dependencies(
             "ntcore-java",
             "ntcore-cpp",
             "opencv-cpp",
+            "opencv-java",
+            "wpilibj-java",
         ],
     )
     _java_dependency(
         group,
-        "wpilibj",
+        "drivers",
         dependencies=[
             "wpiutil-cpp",
             "wpiutil-java",
             "wpimath-cpp",
             "wpimath-java",
-            "cscore-cpp",
-            "cscore-java",
-            "ntcore-cpp",
-            "ntcore-java",
             "hal-cpp",
             "hal-java",
-            "cameraserver-java",
-            "opencv-cpp",
+            "wpilibj-java",
         ],
     )
     _java_dependency(
         group,
-        "wpilibNewCommands",
+        "commandsv2",
         dependencies=[
             "wpiutil-cpp",
             "wpiutil-java",
             "wpimath-cpp",
             "wpimath-java",
-            "cscore-cpp",
-            "cscore-java",
             "ntcore-cpp",
             "ntcore-java",
             "hal-cpp",
             "hal-java",
-            "cameraserver-java",
-            "opencv-cpp",
             "wpilibj-java",
             "annotations-java",
+            "telemetry-java",
+            "tunables-java",
+            "wpiunits-java",
+        ],
+    )
+    _java_dependency(
+        group,
+        "commandsv3",
+        group_id="org.wpilib",
+        dependencies=[
+            "wpiutil-cpp",
+            "wpiutil-java",
+            "wpimath-cpp",
+            "wpimath-java",
+            "ntcore-cpp",
+            "ntcore-java",
+            "hal-cpp",
+            "hal-java",
+            "wpilibj-java",
+            "annotations-java",
+            "wpiunits-java",
         ],
     )
     _java_dependency(
         group,
         "epilogue-processor",
-        group_id="edu.wpi.first.epilogue",
-        dependencies=["wpilibNewCommands-java"],
+        group_id="org.wpilib.epilogue",
+        dependencies=["epilogue-runtime-java"],
     )
 
     _java_dependency(
         group,
-        "fieldImages",
-        dependencies=[],
+        "fields",
+        dependencies=["wpiutil-java", "wpiutil-cpp", "wpimath-java", "wpimath-cpp"],
         maven_deps=[
-            ("com.fasterxml.jackson.core:jackson-annotations", "2.15.2"),
-            ("com.fasterxml.jackson.core:jackson-core", "2.15.2"),
-            ("com.fasterxml.jackson.core:jackson-databind", "2.15.2"),
+            ("io.avaje:avaje-jsonb", "3.14"),
         ],
     )
 
+    _java_dependency(
+        group,
+        "romiVendordep",
+        dependencies=["hal-java", "wpilibj-java"],
+    )
+    _java_dependency(
+        group,
+        "xrpVendordep",
+        dependencies=["hal-java", "wpilibj-java"],
+    )
+
     _halsim_dependency(
-        group, "halsim_ds_socket", dependencies=["hal-cpp", "wpinet-cpp", "wpiutil-cpp"]
+        group,
+        "halsim_ds_socket",
+        dependencies=["hal-cpp", "wpinet-cpp", "wpiutil-cpp", "mrclib-cpp"],
     )
     _halsim_dependency(
         group,
@@ -387,54 +499,15 @@ def get_allwpilib_dependencies(
     _halsim_dependency(
         group, "halsim_ws_server", dependencies=["hal-cpp", "wpinet-cpp", "wpiutil-cpp"]
     )
-
-    group.create_java_dependency(
-        "api",
-        group_id=f"edu.wpi.first.shuffleboard",
-        parent_folder="shuffleboard-api",
+    _halsim_dependency(
+        group, "halsim_xrp", dependencies=["hal-cpp", "wpinet-cpp", "wpiutil-cpp"]
     )
 
+    _executable_tool(group, "DataLogTool", lower_target_name=True)
     _executable_tool(group, "Glass", lower_target_name=True)
     _executable_tool(group, "OutlineViewer", lower_target_name=True)
-    _executable_tool(group, "roboRIOTeamNumberSetter", lower_target_name=True)
-    _executable_tool(group, "DataLogTool", lower_target_name=True)
-    _executable_tool(
-        group,
-        "SysId",
-        lower_target_name=True,
-        native_platforms=[
-            "linuxx86-64",
-            "osxuniversal",
-            "windowsx86-64",
-            "windowsarm64",
-        ],
-    )
-    _java_tool(
-        group,
-        "SmartDashboard",
-        main_class="edu.wpi.first.smartdashboard.SmartDashboard",
-        native_platforms=["linuxx64", "macx64", "winx64"],
-    )
-    _java_tool(group, "PathWeaver", main_class="edu.wpi.first.pathweaver.Main")
-    _java_tool(
-        group,
-        "RobotBuilder",
-        main_class="robotbuilder.RobotBuilder",
-        native_platforms=[""],
-    )
-    _java_tool(
-        group,
-        "Shuffleboard",
-        main_class="edu.wpi.first.shuffleboard.app.Main",
-        native_platforms=[
-            "linuxarm32",
-            "linuxarm64",
-            "linuxx64",
-            "macarm64",
-            "macx64",
-            "winx64",
-        ],
-    )
+    _executable_tool(group, "SysId", lower_target_name=True)
+    _executable_tool(group, "wpical", lower_target_name=True)
 
     return group
 

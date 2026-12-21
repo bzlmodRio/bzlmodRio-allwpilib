@@ -1,8 +1,7 @@
 package wpilibj;
 
-import edu.wpi.first.cameraserver.CameraServer;
-import edu.wpi.first.wpilibj.RobotBase;
-import edu.wpi.first.wpilibj.TimedRobot;
+import org.wpilib.framework.RobotBase;
+import org.wpilib.framework.TimedRobot;
 
 /**
  * Do NOT add any static variables to this class, or any initialization at all. Unless you know what
@@ -11,11 +10,6 @@ import edu.wpi.first.wpilibj.TimedRobot;
  */
 public final class Main {
   private static class Robot extends TimedRobot {
-    @Override
-    public void robotInit() {
-      CameraServer.startAutomaticCapture();
-    }
-
     @Override
     public void robotPeriodic() {
       System.out.println("Robot Periodic");

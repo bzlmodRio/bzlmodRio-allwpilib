@@ -1,11 +1,12 @@
 
 #include <iostream>
 
-#include "frc/apriltag/AprilTagFieldLayout.h"
+#include "wpi/fields/Field.hpp"
+#include "wpi/fields/fields.hpp"
 
 int main() {
-  frc::AprilTagFieldLayout layout =
-      frc::AprilTagFieldLayout::LoadField(frc::AprilTagField::k2022RapidReact);
+  wpi::fields::Field field =
+      wpi::fields::GetField(wpi::fields::FieldId::FRC_2022_RAPID_REACT);
   std::cout << "Loaded field!" << std::endl;
   return 0;
 }

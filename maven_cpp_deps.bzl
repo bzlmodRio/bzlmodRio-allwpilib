@@ -1,4 +1,4 @@
-load("@bazel_tools//tools/build_defs/repo:http.bzl", "http_archive", "http_jar")
+load("@bazel_tools//tools/build_defs/repo:http.bzl", "http_archive")
 load("@bazel_tools//tools/build_defs/repo:utils.bzl", "maybe")
 
 cc_library_headers = """cc_library(
@@ -25,44 +25,37 @@ cc_library_sources = """filegroup(
 def __setup_bzlmodrio_allwpilib_cpp_dependencies(mctx):
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_wpiutil_wpiutil-cpp_headers",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/wpiutil/wpiutil-cpp/2026.2.2/wpiutil-cpp-2026.2.2-headers.zip",
-        sha256 = "2abf48fdc23b5db29b6a0a9ef0e13595385461f7b597a46510491c759a23c5a7",
+        "bazelrio_org_wpilib_wpiutil_wpiutil-cpp_headers",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/wpiutil/wpiutil-cpp/2027.0.0-alpha-8/wpiutil-cpp-2027.0.0-alpha-8-headers.zip",
+        sha256 = "30b8a860cee7b46992d0239a345260d9e7271f837a76b071e89c7ccf790f0c0f",
         build_file_content = cc_library_headers,
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_wpiutil_wpiutil-cpp_sources",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/wpiutil/wpiutil-cpp/2026.2.2/wpiutil-cpp-2026.2.2-sources.zip",
-        sha256 = "c4bb82f6a068614ee66579112b15bf8c350b81829ed2fad94efa43c44a7e899c",
+        "bazelrio_org_wpilib_wpiutil_wpiutil-cpp_sources",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/wpiutil/wpiutil-cpp/2027.0.0-alpha-8/wpiutil-cpp-2027.0.0-alpha-8-sources.zip",
+        sha256 = "65a000596b9c0b9605186be3ea6c6460cb5d66fd5c2eb93c2ef6fd9ae01680b1",
         build_file_content = cc_library_sources,
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_wpiutil_wpiutil-cpp_linuxarm32",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/wpiutil/wpiutil-cpp/2026.2.2/wpiutil-cpp-2026.2.2-linuxarm32.zip",
-        sha256 = "546f6fe0435882883f3b5d504fbee3d80dfd5ac0027b91b18970a9509103d6bc",
+        "bazelrio_org_wpilib_wpiutil_wpiutil-cpp_linuxarm64",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/wpiutil/wpiutil-cpp/2027.0.0-alpha-8/wpiutil-cpp-2027.0.0-alpha-8-linuxarm64.zip",
+        sha256 = "afb9cc1fc04a6ee7cf29a5017bae92d677eae6015b6c68f645bc46942ad450cc",
         build_file = "@bzlmodrio-allwpilib//private/cpp/wpiutil:shared.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_wpiutil_wpiutil-cpp_linuxarm64",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/wpiutil/wpiutil-cpp/2026.2.2/wpiutil-cpp-2026.2.2-linuxarm64.zip",
-        sha256 = "b96f97315586476128bf6420158f102bf58278ea30393c2d7f21cc2413069b58",
+        "bazelrio_org_wpilib_wpiutil_wpiutil-cpp_linuxx86-64",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/wpiutil/wpiutil-cpp/2027.0.0-alpha-8/wpiutil-cpp-2027.0.0-alpha-8-linuxx86-64.zip",
+        sha256 = "61a07c9f8311a677cc540bd0a952ad088b56af06d1c4bed3bb675037bbc1c471",
         build_file = "@bzlmodrio-allwpilib//private/cpp/wpiutil:shared.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_wpiutil_wpiutil-cpp_linuxx86-64",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/wpiutil/wpiutil-cpp/2026.2.2/wpiutil-cpp-2026.2.2-linuxx86-64.zip",
-        sha256 = "b417aafd2e8da1a8da78c45055831cf63d324c537d14497f9875c393129817e3",
-        build_file = "@bzlmodrio-allwpilib//private/cpp/wpiutil:shared.BUILD.bazel",
-    )
-    maybe(
-        http_archive,
-        "bazelrio_edu_wpi_first_wpiutil_wpiutil-cpp_osxuniversal",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/wpiutil/wpiutil-cpp/2026.2.2/wpiutil-cpp-2026.2.2-osxuniversal.zip",
-        sha256 = "867fc67b09c3e4565716caf1165d8d489c784ac3e32419a8518a357e5e0d6a21",
+        "bazelrio_org_wpilib_wpiutil_wpiutil-cpp_osxuniversal",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/wpiutil/wpiutil-cpp/2027.0.0-alpha-8/wpiutil-cpp-2027.0.0-alpha-8-osxuniversal.zip",
+        sha256 = "9e97af9e3a6659300429528369456bf1348b2cd9ddb939cf5556dca075b37ff5",
         build_file = "@bzlmodrio-allwpilib//private/cpp/wpiutil:shared.BUILD.bazel",
         patch_cmds = [
             "install_name_tool -id @rpath/libwpiutil.dylib osx/universal/shared/libwpiutil.dylib",
@@ -70,86 +63,72 @@ def __setup_bzlmodrio_allwpilib_cpp_dependencies(mctx):
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_wpiutil_wpiutil-cpp_windowsx86-64",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/wpiutil/wpiutil-cpp/2026.2.2/wpiutil-cpp-2026.2.2-windowsx86-64.zip",
-        sha256 = "80e05f7b87634bb850da83f47428352c894c533a2a6b6f3979ca4dabcf176554",
+        "bazelrio_org_wpilib_wpiutil_wpiutil-cpp_windowsx86-64",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/wpiutil/wpiutil-cpp/2027.0.0-alpha-8/wpiutil-cpp-2027.0.0-alpha-8-windowsx86-64.zip",
+        sha256 = "7d4b856bb5a60571b3552c75d10eaeff7fadf9bca71552e02d3f296890e56282",
         build_file = "@bzlmodrio-allwpilib//private/cpp/wpiutil:shared.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_wpiutil_wpiutil-cpp_windowsarm64",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/wpiutil/wpiutil-cpp/2026.2.2/wpiutil-cpp-2026.2.2-windowsarm64.zip",
-        sha256 = "6c4e0a9bb4e274ef0f20240b5c11120c1a28abc72212c7529f55d865ac2c9940",
+        "bazelrio_org_wpilib_wpiutil_wpiutil-cpp_windowsarm64",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/wpiutil/wpiutil-cpp/2027.0.0-alpha-8/wpiutil-cpp-2027.0.0-alpha-8-windowsarm64.zip",
+        sha256 = "6f4edff5d6e590db569fedd99ed003a4cde761f6e99e54e208451c08d6706841",
         build_file = "@bzlmodrio-allwpilib//private/cpp/wpiutil:shared.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_wpiutil_wpiutil-cpp_linuxarm32static",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/wpiutil/wpiutil-cpp/2026.2.2/wpiutil-cpp-2026.2.2-linuxarm32static.zip",
-        sha256 = "c94cec63a473762f6d37788002a35949d2030c0272fe2f8e5dcb49d7dfabaa51",
+        "bazelrio_org_wpilib_wpiutil_wpiutil-cpp_linuxarm64static",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/wpiutil/wpiutil-cpp/2027.0.0-alpha-8/wpiutil-cpp-2027.0.0-alpha-8-linuxarm64static.zip",
+        sha256 = "11352462a808798ed3b5cc55f9d5f63e009e412c834dc097e99d949bcbbdc62a",
         build_file = "@bzlmodrio-allwpilib//private/cpp/wpiutil:static.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_wpiutil_wpiutil-cpp_linuxarm64static",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/wpiutil/wpiutil-cpp/2026.2.2/wpiutil-cpp-2026.2.2-linuxarm64static.zip",
-        sha256 = "dca3307d4b2edec176a2602d64a4ca88886fea6954f1bd8f4cc2e9a2b4f40c91",
+        "bazelrio_org_wpilib_wpiutil_wpiutil-cpp_linuxx86-64static",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/wpiutil/wpiutil-cpp/2027.0.0-alpha-8/wpiutil-cpp-2027.0.0-alpha-8-linuxx86-64static.zip",
+        sha256 = "2a4c62841514bce3133b6d0e7d13cb747bab01ac795b91a3488e86795f6091ee",
         build_file = "@bzlmodrio-allwpilib//private/cpp/wpiutil:static.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_wpiutil_wpiutil-cpp_linuxx86-64static",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/wpiutil/wpiutil-cpp/2026.2.2/wpiutil-cpp-2026.2.2-linuxx86-64static.zip",
-        sha256 = "562a6b6e55f107edbc6c0460b719032333287de73f2f68fce219d45b71777283",
+        "bazelrio_org_wpilib_wpiutil_wpiutil-cpp_osxuniversalstatic",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/wpiutil/wpiutil-cpp/2027.0.0-alpha-8/wpiutil-cpp-2027.0.0-alpha-8-osxuniversalstatic.zip",
+        sha256 = "d696871c28a7a2a880d0d8e41030381c547460cef7c972ea1912a19ab3b33713",
         build_file = "@bzlmodrio-allwpilib//private/cpp/wpiutil:static.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_wpiutil_wpiutil-cpp_osxuniversalstatic",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/wpiutil/wpiutil-cpp/2026.2.2/wpiutil-cpp-2026.2.2-osxuniversalstatic.zip",
-        sha256 = "8e2f56f1523c5c534b6a6756a085edd6d8704b444e08a82a2c387250e73a9528",
+        "bazelrio_org_wpilib_wpiutil_wpiutil-cpp_windowsx86-64static",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/wpiutil/wpiutil-cpp/2027.0.0-alpha-8/wpiutil-cpp-2027.0.0-alpha-8-windowsx86-64static.zip",
+        sha256 = "5b8ba91555a2e162fdadf708e5c5ebee72793f57db84c104d7d1842256d8614a",
         build_file = "@bzlmodrio-allwpilib//private/cpp/wpiutil:static.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_wpiutil_wpiutil-cpp_windowsx86-64static",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/wpiutil/wpiutil-cpp/2026.2.2/wpiutil-cpp-2026.2.2-windowsx86-64static.zip",
-        sha256 = "60963b998176a7367523254f23e25152b7c119d30dfbec0d7efef04caaafefd8",
+        "bazelrio_org_wpilib_wpiutil_wpiutil-cpp_windowsarm64static",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/wpiutil/wpiutil-cpp/2027.0.0-alpha-8/wpiutil-cpp-2027.0.0-alpha-8-windowsarm64static.zip",
+        sha256 = "72f88151c6867f278e330982009d3b019edb158d9f4e5999ae97d49045b33335",
         build_file = "@bzlmodrio-allwpilib//private/cpp/wpiutil:static.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_wpiutil_wpiutil-cpp_windowsarm64static",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/wpiutil/wpiutil-cpp/2026.2.2/wpiutil-cpp-2026.2.2-windowsarm64static.zip",
-        sha256 = "e0f239641381e08a0f855652394c8ac20336e30f4d830c078c866c4fe8fc8464",
-        build_file = "@bzlmodrio-allwpilib//private/cpp/wpiutil:static.BUILD.bazel",
-    )
-    maybe(
-        http_archive,
-        "bazelrio_edu_wpi_first_wpiutil_wpiutil-cpp_linuxarm32debug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/wpiutil/wpiutil-cpp/2026.2.2/wpiutil-cpp-2026.2.2-linuxarm32debug.zip",
-        sha256 = "aef338e7ee0aa9c039d1cb2b4310b40340de0a50f17b1c2d3edbb04c9e08038e",
+        "bazelrio_org_wpilib_wpiutil_wpiutil-cpp_linuxarm64debug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/wpiutil/wpiutil-cpp/2027.0.0-alpha-8/wpiutil-cpp-2027.0.0-alpha-8-linuxarm64debug.zip",
+        sha256 = "e291001668d872d48c8279ad6c7f2683bd5416876cbcca0202f877f89580f1f8",
         build_file = "@bzlmodrio-allwpilib//private/cpp/wpiutil:shared.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_wpiutil_wpiutil-cpp_linuxarm64debug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/wpiutil/wpiutil-cpp/2026.2.2/wpiutil-cpp-2026.2.2-linuxarm64debug.zip",
-        sha256 = "e97cba8adcb0bddcd9605841a7a4d947762bbd20ead534692006021cf791836b",
+        "bazelrio_org_wpilib_wpiutil_wpiutil-cpp_linuxx86-64debug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/wpiutil/wpiutil-cpp/2027.0.0-alpha-8/wpiutil-cpp-2027.0.0-alpha-8-linuxx86-64debug.zip",
+        sha256 = "68a925209d3f760bbf0b873781c8a5aec29e88e82371ea5c568bb3cba562e542",
         build_file = "@bzlmodrio-allwpilib//private/cpp/wpiutil:shared.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_wpiutil_wpiutil-cpp_linuxx86-64debug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/wpiutil/wpiutil-cpp/2026.2.2/wpiutil-cpp-2026.2.2-linuxx86-64debug.zip",
-        sha256 = "88dd4d932a2ecbddb289060aa7eeb0f236b934df9b38f00c4a8f77740911ef97",
-        build_file = "@bzlmodrio-allwpilib//private/cpp/wpiutil:shared.BUILD.bazel",
-    )
-    maybe(
-        http_archive,
-        "bazelrio_edu_wpi_first_wpiutil_wpiutil-cpp_osxuniversaldebug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/wpiutil/wpiutil-cpp/2026.2.2/wpiutil-cpp-2026.2.2-osxuniversaldebug.zip",
-        sha256 = "42f790d6314fc67d73c0bebb284d70d74934b5cd324636793152fc976b496b5b",
+        "bazelrio_org_wpilib_wpiutil_wpiutil-cpp_osxuniversaldebug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/wpiutil/wpiutil-cpp/2027.0.0-alpha-8/wpiutil-cpp-2027.0.0-alpha-8-osxuniversaldebug.zip",
+        sha256 = "a7cf4be96e98be79099170ec953a39cc4e971dcd535704716e76dc7ed58843b1",
         build_file = "@bzlmodrio-allwpilib//private/cpp/wpiutil:shared.BUILD.bazel",
         patch_cmds = [
             "install_name_tool -id @rpath/libwpiutil.dylib osx/universal/shared/libwpiutil.dylib",
@@ -157,128 +136,781 @@ def __setup_bzlmodrio_allwpilib_cpp_dependencies(mctx):
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_wpiutil_wpiutil-cpp_windowsx86-64debug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/wpiutil/wpiutil-cpp/2026.2.2/wpiutil-cpp-2026.2.2-windowsx86-64debug.zip",
-        sha256 = "2ef7d990cd10716f9b9493f36beb705662968aee5a7ccf9f84269a6e0c98797a",
+        "bazelrio_org_wpilib_wpiutil_wpiutil-cpp_windowsx86-64debug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/wpiutil/wpiutil-cpp/2027.0.0-alpha-8/wpiutil-cpp-2027.0.0-alpha-8-windowsx86-64debug.zip",
+        sha256 = "4f1b4781e0cb780836fb033c1f0e84d67cacb00dd7c010c1ce8aacccb6d61465",
         build_file = "@bzlmodrio-allwpilib//private/cpp/wpiutil:shared.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_wpiutil_wpiutil-cpp_windowsarm64debug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/wpiutil/wpiutil-cpp/2026.2.2/wpiutil-cpp-2026.2.2-windowsarm64debug.zip",
-        sha256 = "2818189e4ee1403950e8741ac4e3f97745cab7cbe1cac865c72696c892e61a0d",
+        "bazelrio_org_wpilib_wpiutil_wpiutil-cpp_windowsarm64debug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/wpiutil/wpiutil-cpp/2027.0.0-alpha-8/wpiutil-cpp-2027.0.0-alpha-8-windowsarm64debug.zip",
+        sha256 = "520ad95ad9873c62d0ae9457b3a25fa2fda690c2c8ece9f2cf9a3ae7f687966b",
         build_file = "@bzlmodrio-allwpilib//private/cpp/wpiutil:shared.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_wpiutil_wpiutil-cpp_linuxarm32staticdebug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/wpiutil/wpiutil-cpp/2026.2.2/wpiutil-cpp-2026.2.2-linuxarm32staticdebug.zip",
-        sha256 = "307d1eaa17765cb3bb0a65a737480f22c288abeba58b09d894fd1ec4de0b322d",
+        "bazelrio_org_wpilib_wpiutil_wpiutil-cpp_linuxarm64staticdebug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/wpiutil/wpiutil-cpp/2027.0.0-alpha-8/wpiutil-cpp-2027.0.0-alpha-8-linuxarm64staticdebug.zip",
+        sha256 = "553097bd71a1d5b534b8ec5187e29f2f468b2c7bdd437ddd401cbd551192dbdd",
         build_file = "@bzlmodrio-allwpilib//private/cpp/wpiutil:static.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_wpiutil_wpiutil-cpp_linuxarm64staticdebug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/wpiutil/wpiutil-cpp/2026.2.2/wpiutil-cpp-2026.2.2-linuxarm64staticdebug.zip",
-        sha256 = "5cea6d5c7ef53eeb1110b40d4c4e5dfe929c56404983a5b09ec115642ece5060",
+        "bazelrio_org_wpilib_wpiutil_wpiutil-cpp_linuxx86-64staticdebug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/wpiutil/wpiutil-cpp/2027.0.0-alpha-8/wpiutil-cpp-2027.0.0-alpha-8-linuxx86-64staticdebug.zip",
+        sha256 = "023590b8f129b1bc03557ad7ad7d06da42b7f402274806f28258c28d9d3fc531",
         build_file = "@bzlmodrio-allwpilib//private/cpp/wpiutil:static.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_wpiutil_wpiutil-cpp_linuxx86-64staticdebug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/wpiutil/wpiutil-cpp/2026.2.2/wpiutil-cpp-2026.2.2-linuxx86-64staticdebug.zip",
-        sha256 = "ccb91de09c5c6f2dd5eb71c5a88e79c21c96a405223137e4a099a9f96c346532",
+        "bazelrio_org_wpilib_wpiutil_wpiutil-cpp_osxuniversalstaticdebug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/wpiutil/wpiutil-cpp/2027.0.0-alpha-8/wpiutil-cpp-2027.0.0-alpha-8-osxuniversalstaticdebug.zip",
+        sha256 = "66327f0a4723c26662a4344a049e180269fa5bccff93e2b50cc0877806e07e65",
         build_file = "@bzlmodrio-allwpilib//private/cpp/wpiutil:static.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_wpiutil_wpiutil-cpp_osxuniversalstaticdebug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/wpiutil/wpiutil-cpp/2026.2.2/wpiutil-cpp-2026.2.2-osxuniversalstaticdebug.zip",
-        sha256 = "6ca3dc2cdbb2c23a2c17971efdbde08a875b00924560ead97842a23340b99115",
+        "bazelrio_org_wpilib_wpiutil_wpiutil-cpp_windowsx86-64staticdebug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/wpiutil/wpiutil-cpp/2027.0.0-alpha-8/wpiutil-cpp-2027.0.0-alpha-8-windowsx86-64staticdebug.zip",
+        sha256 = "cf6ea3108e83fd5bb970770643fa012de762d61e6336fc9a43d26ac2c34d4013",
         build_file = "@bzlmodrio-allwpilib//private/cpp/wpiutil:static.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_wpiutil_wpiutil-cpp_windowsx86-64staticdebug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/wpiutil/wpiutil-cpp/2026.2.2/wpiutil-cpp-2026.2.2-windowsx86-64staticdebug.zip",
-        sha256 = "4f590304382a334a43b47fbf24659bd5c8a45f9abd122c659313ce739e60acf4",
+        "bazelrio_org_wpilib_wpiutil_wpiutil-cpp_windowsarm64staticdebug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/wpiutil/wpiutil-cpp/2027.0.0-alpha-8/wpiutil-cpp-2027.0.0-alpha-8-windowsarm64staticdebug.zip",
+        sha256 = "b9e15e28ec66057c3870d18df118d03ef2f8b24d5deb6244c8d76f68b7232343",
         build_file = "@bzlmodrio-allwpilib//private/cpp/wpiutil:static.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_wpiutil_wpiutil-cpp_windowsarm64staticdebug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/wpiutil/wpiutil-cpp/2026.2.2/wpiutil-cpp-2026.2.2-windowsarm64staticdebug.zip",
-        sha256 = "d3c749a08569d9a3034f5e358fb17cd4114e36cc6d56c03efb46091f98b73ae0",
-        build_file = "@bzlmodrio-allwpilib//private/cpp/wpiutil:static.BUILD.bazel",
-    )
-    maybe(
-        http_archive,
-        "bazelrio_edu_wpi_first_wpiutil_wpiutil-cpp_linuxathena",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/wpiutil/wpiutil-cpp/2026.2.2/wpiutil-cpp-2026.2.2-linuxathena.zip",
-        sha256 = "565b0a0ab6ff164e78351d12805c26949e0ffd09d8fbf6e827c5c6641765a616",
+        "bazelrio_org_wpilib_wpiutil_wpiutil-cpp_linuxsystemcore",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/wpiutil/wpiutil-cpp/2027.0.0-alpha-8/wpiutil-cpp-2027.0.0-alpha-8-linuxsystemcore.zip",
+        sha256 = "2a02e8e4fca85ebfe4303e38da22b1ff6ff04d6e7c330bb80c0b90469cc6b4b4",
         build_file = "@bzlmodrio-allwpilib//private/cpp/wpiutil:shared.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_wpiutil_wpiutil-cpp_linuxathenastatic",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/wpiutil/wpiutil-cpp/2026.2.2/wpiutil-cpp-2026.2.2-linuxathenastatic.zip",
-        sha256 = "9e6548a7e814bbc3a3e002539a7990dcf036fb97401b1b7fedb074891aa5afc9",
+        "bazelrio_org_wpilib_wpiutil_wpiutil-cpp_linuxsystemcorestatic",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/wpiutil/wpiutil-cpp/2027.0.0-alpha-8/wpiutil-cpp-2027.0.0-alpha-8-linuxsystemcorestatic.zip",
+        sha256 = "ce3f7ed2d0ea3ea259b9ffd6141501427c877c2e6581a131ffa0ca6f60cdda44",
         build_file = "@bzlmodrio-allwpilib//private/cpp/wpiutil:static.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_wpiutil_wpiutil-cpp_linuxathenadebug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/wpiutil/wpiutil-cpp/2026.2.2/wpiutil-cpp-2026.2.2-linuxathenadebug.zip",
-        sha256 = "069bf506d02d70662700a04299fe3e2ed8b972af4cb782089ebf0df18993f831",
+        "bazelrio_org_wpilib_wpiutil_wpiutil-cpp_linuxsystemcoredebug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/wpiutil/wpiutil-cpp/2027.0.0-alpha-8/wpiutil-cpp-2027.0.0-alpha-8-linuxsystemcoredebug.zip",
+        sha256 = "eab233d75b6f5205e7135b9423169438712014fdea7948048f47346b97500cf5",
         build_file = "@bzlmodrio-allwpilib//private/cpp/wpiutil:shared.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_wpiutil_wpiutil-cpp_linuxathenastaticdebug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/wpiutil/wpiutil-cpp/2026.2.2/wpiutil-cpp-2026.2.2-linuxathenastaticdebug.zip",
-        sha256 = "86c36ee60721e9294c818f118abfeed03c547ddd0e78b92282702505eb50362b",
+        "bazelrio_org_wpilib_wpiutil_wpiutil-cpp_linuxsystemcorestaticdebug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/wpiutil/wpiutil-cpp/2027.0.0-alpha-8/wpiutil-cpp-2027.0.0-alpha-8-linuxsystemcorestaticdebug.zip",
+        sha256 = "3a02ab32e61f617408743bfd4a61250f9876ab85e1007a8c48de23b9dc85ada7",
         build_file = "@bzlmodrio-allwpilib//private/cpp/wpiutil:static.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_wpinet_wpinet-cpp_headers",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/wpinet/wpinet-cpp/2026.2.2/wpinet-cpp-2026.2.2-headers.zip",
-        sha256 = "3997b1ad6536e0b6d877b98683ee0f9f9fdfc04af6a1a14799aa6524c485a67e",
+        "bazelrio_org_wpilib_mrclib_mrclib-cpp_headers",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/mrclib/mrclib-cpp/2027.1.0-alpha-1-116-g5288562/mrclib-cpp-2027.1.0-alpha-1-116-g5288562-headers.zip",
+        sha256 = "1020629cbdd8218e9a13f72c1b31b284ee79ecbbc10373d44a938c873783e003",
         build_file_content = cc_library_headers,
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_wpinet_wpinet-cpp_sources",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/wpinet/wpinet-cpp/2026.2.2/wpinet-cpp-2026.2.2-sources.zip",
-        sha256 = "88feb4cf3ceef56c5165134303d32e2d020997a6511401ad4a097bafc8a0d1a1",
+        "bazelrio_org_wpilib_mrclib_mrclib-cpp_linuxarm64",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/mrclib/mrclib-cpp/2027.1.0-alpha-1-116-g5288562/mrclib-cpp-2027.1.0-alpha-1-116-g5288562-linuxarm64.zip",
+        sha256 = "de65721300dcc7d99a19750647c118ad2cf66936375b12f38e16515d80d0c809",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/mrclib:shared.BUILD.bazel",
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_mrclib_mrclib-cpp_linuxx86-64",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/mrclib/mrclib-cpp/2027.1.0-alpha-1-116-g5288562/mrclib-cpp-2027.1.0-alpha-1-116-g5288562-linuxx86-64.zip",
+        sha256 = "5edd36845bbf51bae2dc2dbe0cbce37f11b3990e11ca8d8fd889e83ae89326b0",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/mrclib:shared.BUILD.bazel",
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_mrclib_mrclib-cpp_osxuniversal",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/mrclib/mrclib-cpp/2027.1.0-alpha-1-116-g5288562/mrclib-cpp-2027.1.0-alpha-1-116-g5288562-osxuniversal.zip",
+        sha256 = "13cd4ec2890f40de96e9d942297dfb4ed19861318a3b842910c1d26d1da9822d",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/mrclib:shared.BUILD.bazel",
+        patch_cmds = [
+            "install_name_tool -id @rpath/libmrclib.dylib osx/universal/shared/libmrclib.dylib",
+        ],
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_mrclib_mrclib-cpp_windowsx86-64",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/mrclib/mrclib-cpp/2027.1.0-alpha-1-116-g5288562/mrclib-cpp-2027.1.0-alpha-1-116-g5288562-windowsx86-64.zip",
+        sha256 = "95b7cb77b4a4fed6d610ce6872d705d27178bcd1a5d1326c267c9cbe4fc71d5c",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/mrclib:shared.BUILD.bazel",
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_mrclib_mrclib-cpp_windowsarm64",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/mrclib/mrclib-cpp/2027.1.0-alpha-1-116-g5288562/mrclib-cpp-2027.1.0-alpha-1-116-g5288562-windowsarm64.zip",
+        sha256 = "34c3bfa2a1693e2181554383ba72245eb11a57325c25d1c07ec28f02233d6518",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/mrclib:shared.BUILD.bazel",
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_mrclib_mrclib-cpp_linuxsystemcore",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/mrclib/mrclib-cpp/2027.1.0-alpha-1-116-g5288562/mrclib-cpp-2027.1.0-alpha-1-116-g5288562-linuxsystemcore.zip",
+        sha256 = "505b960fed9f66661fc1f52baa10b85ebcf257bdb9f65dac08b9321169b65dc3",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/mrclib:shared.BUILD.bazel",
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_mrclib_mrclib-cpp_linuxarm64debug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/mrclib/mrclib-cpp/2027.1.0-alpha-1-116-g5288562/mrclib-cpp-2027.1.0-alpha-1-116-g5288562-linuxarm64.zip",
+        sha256 = "de65721300dcc7d99a19750647c118ad2cf66936375b12f38e16515d80d0c809",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/mrclib:shared.BUILD.bazel",
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_mrclib_mrclib-cpp_linuxx86-64debug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/mrclib/mrclib-cpp/2027.1.0-alpha-1-116-g5288562/mrclib-cpp-2027.1.0-alpha-1-116-g5288562-linuxx86-64.zip",
+        sha256 = "5edd36845bbf51bae2dc2dbe0cbce37f11b3990e11ca8d8fd889e83ae89326b0",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/mrclib:shared.BUILD.bazel",
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_mrclib_mrclib-cpp_osxuniversaldebug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/mrclib/mrclib-cpp/2027.1.0-alpha-1-116-g5288562/mrclib-cpp-2027.1.0-alpha-1-116-g5288562-osxuniversal.zip",
+        sha256 = "13cd4ec2890f40de96e9d942297dfb4ed19861318a3b842910c1d26d1da9822d",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/mrclib:shared.BUILD.bazel",
+        patch_cmds = [
+            "install_name_tool -id @rpath/libmrclib.dylib osx/universal/shared/libmrclib.dylib",
+        ],
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_mrclib_mrclib-cpp_windowsx86-64debug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/mrclib/mrclib-cpp/2027.1.0-alpha-1-116-g5288562/mrclib-cpp-2027.1.0-alpha-1-116-g5288562-windowsx86-64.zip",
+        sha256 = "95b7cb77b4a4fed6d610ce6872d705d27178bcd1a5d1326c267c9cbe4fc71d5c",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/mrclib:shared.BUILD.bazel",
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_mrclib_mrclib-cpp_windowsarm64debug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/mrclib/mrclib-cpp/2027.1.0-alpha-1-116-g5288562/mrclib-cpp-2027.1.0-alpha-1-116-g5288562-windowsarm64.zip",
+        sha256 = "34c3bfa2a1693e2181554383ba72245eb11a57325c25d1c07ec28f02233d6518",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/mrclib:shared.BUILD.bazel",
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_mrclib_mrclib-cpp_linuxsystemcoredebug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/mrclib/mrclib-cpp/2027.1.0-alpha-1-116-g5288562/mrclib-cpp-2027.1.0-alpha-1-116-g5288562-linuxsystemcore.zip",
+        sha256 = "505b960fed9f66661fc1f52baa10b85ebcf257bdb9f65dac08b9321169b65dc3",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/mrclib:shared.BUILD.bazel",
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_datalog_datalog-cpp_headers",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/datalog/datalog-cpp/2027.0.0-alpha-8/datalog-cpp-2027.0.0-alpha-8-headers.zip",
+        sha256 = "918b3dbc155ede64d98bec4dc5014023a48a70a720d778142dc16a3ee9352d69",
+        build_file_content = cc_library_headers,
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_datalog_datalog-cpp_sources",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/datalog/datalog-cpp/2027.0.0-alpha-8/datalog-cpp-2027.0.0-alpha-8-sources.zip",
+        sha256 = "11e3016d07c2e2d629281ba557943ed03d90cf23c804175b7033d54863bb9b38",
         build_file_content = cc_library_sources,
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_wpinet_wpinet-cpp_linuxarm32",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/wpinet/wpinet-cpp/2026.2.2/wpinet-cpp-2026.2.2-linuxarm32.zip",
-        sha256 = "9f5ae8a9d7190e1eff41d558d82150a176f52765d625dcf163e3584e1eff1ab7",
+        "bazelrio_org_wpilib_datalog_datalog-cpp_linuxarm64",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/datalog/datalog-cpp/2027.0.0-alpha-8/datalog-cpp-2027.0.0-alpha-8-linuxarm64.zip",
+        sha256 = "b5dc7db0e62dacd95953f3cefef8e4443987839ea460fac979126df0e85dcb8f",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/datalog:shared.BUILD.bazel",
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_datalog_datalog-cpp_linuxx86-64",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/datalog/datalog-cpp/2027.0.0-alpha-8/datalog-cpp-2027.0.0-alpha-8-linuxx86-64.zip",
+        sha256 = "96f1bd18b1393f05941975dea9f2cba8b37de50f02416a4049bfdfa09d084057",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/datalog:shared.BUILD.bazel",
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_datalog_datalog-cpp_osxuniversal",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/datalog/datalog-cpp/2027.0.0-alpha-8/datalog-cpp-2027.0.0-alpha-8-osxuniversal.zip",
+        sha256 = "839b40f59854aa43d9dc827631108b94869b27e3323b195c67867ab5ec7a64b7",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/datalog:shared.BUILD.bazel",
+        patch_cmds = [
+            "install_name_tool -id @rpath/libdatalog.dylib osx/universal/shared/libdatalog.dylib",
+            "install_name_tool -change libwpiutil.dylib @rpath/libwpiutil.dylib osx/universal/shared/libdatalog.dylib",
+        ],
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_datalog_datalog-cpp_windowsx86-64",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/datalog/datalog-cpp/2027.0.0-alpha-8/datalog-cpp-2027.0.0-alpha-8-windowsx86-64.zip",
+        sha256 = "192f07d3ed9b88deb58f361c34785410a9d07f7530c9998923dd6e6001f76c35",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/datalog:shared.BUILD.bazel",
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_datalog_datalog-cpp_windowsarm64",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/datalog/datalog-cpp/2027.0.0-alpha-8/datalog-cpp-2027.0.0-alpha-8-windowsarm64.zip",
+        sha256 = "5aac8c07eb60e8a8c6899ff3f69e7251d599c8f314487ec216f0c01ae6deb08c",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/datalog:shared.BUILD.bazel",
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_datalog_datalog-cpp_linuxarm64static",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/datalog/datalog-cpp/2027.0.0-alpha-8/datalog-cpp-2027.0.0-alpha-8-linuxarm64static.zip",
+        sha256 = "80b0a8b93a99d03e3da8de77aceba988534767831d77afd978e6ea53b9a4663d",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/datalog:static.BUILD.bazel",
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_datalog_datalog-cpp_linuxx86-64static",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/datalog/datalog-cpp/2027.0.0-alpha-8/datalog-cpp-2027.0.0-alpha-8-linuxx86-64static.zip",
+        sha256 = "5ffff2acaaea6ac1a6e2da254bae760f6ebd19d2b44befeed951873e82561174",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/datalog:static.BUILD.bazel",
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_datalog_datalog-cpp_osxuniversalstatic",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/datalog/datalog-cpp/2027.0.0-alpha-8/datalog-cpp-2027.0.0-alpha-8-osxuniversalstatic.zip",
+        sha256 = "c42fe93bb4ea59685f917bf459ed104f49654d5e82689cf7dd58e22f5efb9a18",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/datalog:static.BUILD.bazel",
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_datalog_datalog-cpp_windowsx86-64static",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/datalog/datalog-cpp/2027.0.0-alpha-8/datalog-cpp-2027.0.0-alpha-8-windowsx86-64static.zip",
+        sha256 = "cd0d72ee6918c43012995a5cfedf322b4a82a7aefda8a961e6c092d0b16f432b",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/datalog:static.BUILD.bazel",
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_datalog_datalog-cpp_windowsarm64static",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/datalog/datalog-cpp/2027.0.0-alpha-8/datalog-cpp-2027.0.0-alpha-8-windowsarm64static.zip",
+        sha256 = "979323f4c4ba503405d505baa21f99cbeda71014970ff4b2d7e3f431509faea5",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/datalog:static.BUILD.bazel",
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_datalog_datalog-cpp_linuxarm64debug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/datalog/datalog-cpp/2027.0.0-alpha-8/datalog-cpp-2027.0.0-alpha-8-linuxarm64debug.zip",
+        sha256 = "3c5c33165d54c6cfef2a02a000e03e4e8326c601d4487bc202625e5348fafc65",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/datalog:shared.BUILD.bazel",
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_datalog_datalog-cpp_linuxx86-64debug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/datalog/datalog-cpp/2027.0.0-alpha-8/datalog-cpp-2027.0.0-alpha-8-linuxx86-64debug.zip",
+        sha256 = "5f44cd9f05db547cc8317e77de584adc681def3de3bf2beefa66a0a346778d58",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/datalog:shared.BUILD.bazel",
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_datalog_datalog-cpp_osxuniversaldebug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/datalog/datalog-cpp/2027.0.0-alpha-8/datalog-cpp-2027.0.0-alpha-8-osxuniversaldebug.zip",
+        sha256 = "50986b7636fac737bef7d04900d003ddc2dfd6a54d3ff0e0f7fb7920af68b709",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/datalog:shared.BUILD.bazel",
+        patch_cmds = [
+            "install_name_tool -id @rpath/libdatalog.dylib osx/universal/shared/libdatalog.dylib",
+            "install_name_tool -change libwpiutil.dylib @rpath/libwpiutil.dylib osx/universal/shared/libdatalog.dylib",
+        ],
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_datalog_datalog-cpp_windowsx86-64debug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/datalog/datalog-cpp/2027.0.0-alpha-8/datalog-cpp-2027.0.0-alpha-8-windowsx86-64debug.zip",
+        sha256 = "c401fa6d3eb3869202dbb193b354eaec21db1958750e3a761581abe2c7a55f60",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/datalog:shared.BUILD.bazel",
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_datalog_datalog-cpp_windowsarm64debug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/datalog/datalog-cpp/2027.0.0-alpha-8/datalog-cpp-2027.0.0-alpha-8-windowsarm64debug.zip",
+        sha256 = "ed7d67101a0562b9b2941c581127f2fbaac0acae6ce325dee6ccb7e9993ff6ee",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/datalog:shared.BUILD.bazel",
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_datalog_datalog-cpp_linuxarm64staticdebug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/datalog/datalog-cpp/2027.0.0-alpha-8/datalog-cpp-2027.0.0-alpha-8-linuxarm64staticdebug.zip",
+        sha256 = "42941bb4b492290b32800660af8d070ae4cea5d67c5a3f0e242a1767bd9b020c",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/datalog:static.BUILD.bazel",
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_datalog_datalog-cpp_linuxx86-64staticdebug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/datalog/datalog-cpp/2027.0.0-alpha-8/datalog-cpp-2027.0.0-alpha-8-linuxx86-64staticdebug.zip",
+        sha256 = "21691963b1db02e9638782cd60ce5a1d6ee56fd5ba78980e54bda39f5f7f1e71",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/datalog:static.BUILD.bazel",
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_datalog_datalog-cpp_osxuniversalstaticdebug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/datalog/datalog-cpp/2027.0.0-alpha-8/datalog-cpp-2027.0.0-alpha-8-osxuniversalstaticdebug.zip",
+        sha256 = "53924867dcc238945a5701fc5e00d6cc0d9deebe97499c9ff7b440e33628cd4d",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/datalog:static.BUILD.bazel",
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_datalog_datalog-cpp_windowsx86-64staticdebug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/datalog/datalog-cpp/2027.0.0-alpha-8/datalog-cpp-2027.0.0-alpha-8-windowsx86-64staticdebug.zip",
+        sha256 = "66b53d7c4a5aa3a494ad67c58c27b2bc1617544905ed3d2fe14a670de99272a8",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/datalog:static.BUILD.bazel",
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_datalog_datalog-cpp_windowsarm64staticdebug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/datalog/datalog-cpp/2027.0.0-alpha-8/datalog-cpp-2027.0.0-alpha-8-windowsarm64staticdebug.zip",
+        sha256 = "baea6153e856e2bf65912e920ce10e4f6c90baece25e47f7bf321f1ff59b8796",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/datalog:static.BUILD.bazel",
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_datalog_datalog-cpp_linuxsystemcore",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/datalog/datalog-cpp/2027.0.0-alpha-8/datalog-cpp-2027.0.0-alpha-8-linuxsystemcore.zip",
+        sha256 = "119c5d10a9fa4edd521afa489221a10a3e15931dbaf4ca039862a8720d2d0d9d",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/datalog:shared.BUILD.bazel",
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_datalog_datalog-cpp_linuxsystemcorestatic",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/datalog/datalog-cpp/2027.0.0-alpha-8/datalog-cpp-2027.0.0-alpha-8-linuxsystemcorestatic.zip",
+        sha256 = "19ff0db776d751f15a6a3a6914c11ce5d7f377af56aa7e46f3114536eb21fe1c",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/datalog:static.BUILD.bazel",
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_datalog_datalog-cpp_linuxsystemcoredebug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/datalog/datalog-cpp/2027.0.0-alpha-8/datalog-cpp-2027.0.0-alpha-8-linuxsystemcoredebug.zip",
+        sha256 = "d76e149d4c7fbfc7011a28053a944c45c6889f2f0dbb0e48b47cb7bd49cca0de",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/datalog:shared.BUILD.bazel",
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_datalog_datalog-cpp_linuxsystemcorestaticdebug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/datalog/datalog-cpp/2027.0.0-alpha-8/datalog-cpp-2027.0.0-alpha-8-linuxsystemcorestaticdebug.zip",
+        sha256 = "91738a9df4421856c9ca6da05139c37f8159efd3fc97f06a53f8f5a7a430797d",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/datalog:static.BUILD.bazel",
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_telemetry_telemetry-cpp_headers",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/telemetry/telemetry-cpp/2027.0.0-alpha-8/telemetry-cpp-2027.0.0-alpha-8-headers.zip",
+        sha256 = "a6c326e257c6cf08b25a5b98b106010d8ac8f7ae2fb18f5571fbbd2453b5fbde",
+        build_file_content = cc_library_headers,
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_telemetry_telemetry-cpp_sources",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/telemetry/telemetry-cpp/2027.0.0-alpha-8/telemetry-cpp-2027.0.0-alpha-8-sources.zip",
+        sha256 = "2e0612bff02416c9a19de3a24412921ba4ffb99541746b5906e4624308aef3e1",
+        build_file_content = cc_library_sources,
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_telemetry_telemetry-cpp_linuxarm64",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/telemetry/telemetry-cpp/2027.0.0-alpha-8/telemetry-cpp-2027.0.0-alpha-8-linuxarm64.zip",
+        sha256 = "92113b8d8657d31f69540647922868152923b755278095c95b3c537fd4495628",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/telemetry:shared.BUILD.bazel",
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_telemetry_telemetry-cpp_linuxx86-64",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/telemetry/telemetry-cpp/2027.0.0-alpha-8/telemetry-cpp-2027.0.0-alpha-8-linuxx86-64.zip",
+        sha256 = "b90af09d5367a85b1e2b1b1d59fc6e71f61f41a3636653f08a30cae4b1bcd378",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/telemetry:shared.BUILD.bazel",
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_telemetry_telemetry-cpp_osxuniversal",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/telemetry/telemetry-cpp/2027.0.0-alpha-8/telemetry-cpp-2027.0.0-alpha-8-osxuniversal.zip",
+        sha256 = "9144d82c5148e6951d762bf96b347b8e198d72fdc2c77f542e1f91a724c73cda",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/telemetry:shared.BUILD.bazel",
+        patch_cmds = [
+            "install_name_tool -id @rpath/libtelemetry.dylib osx/universal/shared/libtelemetry.dylib",
+            "install_name_tool -change libwpiutil.dylib @rpath/libwpiutil.dylib osx/universal/shared/libtelemetry.dylib",
+        ],
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_telemetry_telemetry-cpp_windowsx86-64",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/telemetry/telemetry-cpp/2027.0.0-alpha-8/telemetry-cpp-2027.0.0-alpha-8-windowsx86-64.zip",
+        sha256 = "cc7087a413f7fb05e7dd75b7ceeb5f3fef79871e348967c0d4339a5b29ac87be",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/telemetry:shared.BUILD.bazel",
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_telemetry_telemetry-cpp_windowsarm64",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/telemetry/telemetry-cpp/2027.0.0-alpha-8/telemetry-cpp-2027.0.0-alpha-8-windowsarm64.zip",
+        sha256 = "3ec632926a1d185c346cc4d970a3940c36df40d5d7dc65b3aebb8c42208a25fb",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/telemetry:shared.BUILD.bazel",
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_telemetry_telemetry-cpp_linuxarm64static",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/telemetry/telemetry-cpp/2027.0.0-alpha-8/telemetry-cpp-2027.0.0-alpha-8-linuxarm64static.zip",
+        sha256 = "56c0bb0fa5bc354b7eadec8a6f406a89f369155c424d475aca70833b061270a2",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/telemetry:static.BUILD.bazel",
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_telemetry_telemetry-cpp_linuxx86-64static",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/telemetry/telemetry-cpp/2027.0.0-alpha-8/telemetry-cpp-2027.0.0-alpha-8-linuxx86-64static.zip",
+        sha256 = "0a4f14007571b71f12a5bf93a8b54a15306138f6eee865dd4935fe3b2178b695",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/telemetry:static.BUILD.bazel",
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_telemetry_telemetry-cpp_osxuniversalstatic",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/telemetry/telemetry-cpp/2027.0.0-alpha-8/telemetry-cpp-2027.0.0-alpha-8-osxuniversalstatic.zip",
+        sha256 = "331efea8870c846db46f2c9de6dd8eca763b827aaedcec1ba2e30cc0136a2638",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/telemetry:static.BUILD.bazel",
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_telemetry_telemetry-cpp_windowsx86-64static",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/telemetry/telemetry-cpp/2027.0.0-alpha-8/telemetry-cpp-2027.0.0-alpha-8-windowsx86-64static.zip",
+        sha256 = "4e09cbff6dbe943123f3b8a5dbeb8574bd481891ffca6ccc9b8c8a7c58adbbd1",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/telemetry:static.BUILD.bazel",
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_telemetry_telemetry-cpp_windowsarm64static",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/telemetry/telemetry-cpp/2027.0.0-alpha-8/telemetry-cpp-2027.0.0-alpha-8-windowsarm64static.zip",
+        sha256 = "9eff3c24ec417c2f8d6b1b9870010a731e0b9fc877bc13bccf6c25fd500dea6a",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/telemetry:static.BUILD.bazel",
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_telemetry_telemetry-cpp_linuxarm64debug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/telemetry/telemetry-cpp/2027.0.0-alpha-8/telemetry-cpp-2027.0.0-alpha-8-linuxarm64debug.zip",
+        sha256 = "2d3a8a1166e9bd33c8d25148e233d2a1961a35f8af967ad4edc3ae84b115bbf8",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/telemetry:shared.BUILD.bazel",
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_telemetry_telemetry-cpp_linuxx86-64debug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/telemetry/telemetry-cpp/2027.0.0-alpha-8/telemetry-cpp-2027.0.0-alpha-8-linuxx86-64debug.zip",
+        sha256 = "b6de8954509e0e1500582030b7d3e86c7fcd4fcc4195238b9891e046bbee96e6",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/telemetry:shared.BUILD.bazel",
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_telemetry_telemetry-cpp_osxuniversaldebug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/telemetry/telemetry-cpp/2027.0.0-alpha-8/telemetry-cpp-2027.0.0-alpha-8-osxuniversaldebug.zip",
+        sha256 = "9c0630e82a267661b2ea9bb0aad12f43ece3a4e5aeaf2c25aaf1e646ecad60cb",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/telemetry:shared.BUILD.bazel",
+        patch_cmds = [
+            "install_name_tool -id @rpath/libtelemetry.dylib osx/universal/shared/libtelemetry.dylib",
+            "install_name_tool -change libwpiutil.dylib @rpath/libwpiutil.dylib osx/universal/shared/libtelemetry.dylib",
+        ],
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_telemetry_telemetry-cpp_windowsx86-64debug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/telemetry/telemetry-cpp/2027.0.0-alpha-8/telemetry-cpp-2027.0.0-alpha-8-windowsx86-64debug.zip",
+        sha256 = "f580fbe23567ab489afc25331f7e05d7de134fff420d9956456843263ce0dfd8",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/telemetry:shared.BUILD.bazel",
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_telemetry_telemetry-cpp_windowsarm64debug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/telemetry/telemetry-cpp/2027.0.0-alpha-8/telemetry-cpp-2027.0.0-alpha-8-windowsarm64debug.zip",
+        sha256 = "95dd06fa71006dd8a73de6a28d6c3fe1f1b3024718539dd34272e5e273ecde41",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/telemetry:shared.BUILD.bazel",
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_telemetry_telemetry-cpp_linuxarm64staticdebug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/telemetry/telemetry-cpp/2027.0.0-alpha-8/telemetry-cpp-2027.0.0-alpha-8-linuxarm64staticdebug.zip",
+        sha256 = "00278bd1db37dc46f43bdce2911d3d43ee8a5677af809acdb9dbdda24269c351",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/telemetry:static.BUILD.bazel",
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_telemetry_telemetry-cpp_linuxx86-64staticdebug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/telemetry/telemetry-cpp/2027.0.0-alpha-8/telemetry-cpp-2027.0.0-alpha-8-linuxx86-64staticdebug.zip",
+        sha256 = "dd48d673c54951f24445a0d32dda3459a39a51a2c7906a69d2c9ee24c060de94",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/telemetry:static.BUILD.bazel",
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_telemetry_telemetry-cpp_osxuniversalstaticdebug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/telemetry/telemetry-cpp/2027.0.0-alpha-8/telemetry-cpp-2027.0.0-alpha-8-osxuniversalstaticdebug.zip",
+        sha256 = "910fcc71d170499b8e5001dc1d40842b1e73c2e64e687480796ba61cef07bc99",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/telemetry:static.BUILD.bazel",
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_telemetry_telemetry-cpp_windowsx86-64staticdebug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/telemetry/telemetry-cpp/2027.0.0-alpha-8/telemetry-cpp-2027.0.0-alpha-8-windowsx86-64staticdebug.zip",
+        sha256 = "2ab8b316a58fbd07d8a208ddeea358daab8a3d00d38e96c32466fa627ab7369d",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/telemetry:static.BUILD.bazel",
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_telemetry_telemetry-cpp_windowsarm64staticdebug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/telemetry/telemetry-cpp/2027.0.0-alpha-8/telemetry-cpp-2027.0.0-alpha-8-windowsarm64staticdebug.zip",
+        sha256 = "fb2a9c58d3d67936dce7ea42774152b2c903520a411efed784f78627eb76e299",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/telemetry:static.BUILD.bazel",
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_telemetry_telemetry-cpp_linuxsystemcore",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/telemetry/telemetry-cpp/2027.0.0-alpha-8/telemetry-cpp-2027.0.0-alpha-8-linuxsystemcore.zip",
+        sha256 = "3e9c1d844752442b1303e6e53bbfc4565f465cef9bfa2b82bfc2ad5c139021d7",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/telemetry:shared.BUILD.bazel",
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_telemetry_telemetry-cpp_linuxsystemcorestatic",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/telemetry/telemetry-cpp/2027.0.0-alpha-8/telemetry-cpp-2027.0.0-alpha-8-linuxsystemcorestatic.zip",
+        sha256 = "98b1e3475689640d6ef6350287a414cce07d5d0605b66c8bd4641133b98740ee",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/telemetry:static.BUILD.bazel",
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_telemetry_telemetry-cpp_linuxsystemcoredebug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/telemetry/telemetry-cpp/2027.0.0-alpha-8/telemetry-cpp-2027.0.0-alpha-8-linuxsystemcoredebug.zip",
+        sha256 = "52b882fe117b4c7f1a114619f97e9412af89de57438818311d6ddd4ae857f4ab",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/telemetry:shared.BUILD.bazel",
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_telemetry_telemetry-cpp_linuxsystemcorestaticdebug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/telemetry/telemetry-cpp/2027.0.0-alpha-8/telemetry-cpp-2027.0.0-alpha-8-linuxsystemcorestaticdebug.zip",
+        sha256 = "ae7cbdbe4a5a9bac3d17a7cf3c9a58a6c227e19a88dce92abbc9e6c0e5636f47",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/telemetry:static.BUILD.bazel",
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_tunables_tunables-cpp_headers",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/tunables/tunables-cpp/2027.0.0-alpha-8/tunables-cpp-2027.0.0-alpha-8-headers.zip",
+        sha256 = "4538b44ca503ce366635cfb7ce1fa0dc644ba9c844ee9538149196c7522213d8",
+        build_file_content = cc_library_headers,
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_tunables_tunables-cpp_sources",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/tunables/tunables-cpp/2027.0.0-alpha-8/tunables-cpp-2027.0.0-alpha-8-sources.zip",
+        sha256 = "39b3ee4ca80cd87ae0721c859b7877e8823a54dfed17821c13c9b2b3da6057c9",
+        build_file_content = cc_library_sources,
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_tunables_tunables-cpp_linuxarm64",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/tunables/tunables-cpp/2027.0.0-alpha-8/tunables-cpp-2027.0.0-alpha-8-linuxarm64.zip",
+        sha256 = "3e791458d22e2c039cf8ccdad47f01a98e3b5b1cf46345d50890d8c6d4bf6a09",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/tunables:shared.BUILD.bazel",
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_tunables_tunables-cpp_linuxx86-64",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/tunables/tunables-cpp/2027.0.0-alpha-8/tunables-cpp-2027.0.0-alpha-8-linuxx86-64.zip",
+        sha256 = "b2d2f4936b77a0a7e6a6357ca906a46d4bdccd92c3394f8997e77603546a2174",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/tunables:shared.BUILD.bazel",
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_tunables_tunables-cpp_osxuniversal",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/tunables/tunables-cpp/2027.0.0-alpha-8/tunables-cpp-2027.0.0-alpha-8-osxuniversal.zip",
+        sha256 = "bb0d6420b243d233eaaa92e62f9074446767c8a00c988ee9ad2fbcf35d443eec",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/tunables:shared.BUILD.bazel",
+        patch_cmds = [
+            "install_name_tool -id @rpath/libtunables.dylib osx/universal/shared/libtunables.dylib",
+            "install_name_tool -change libwpiutil.dylib @rpath/libwpiutil.dylib osx/universal/shared/libtunables.dylib",
+        ],
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_tunables_tunables-cpp_windowsx86-64",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/tunables/tunables-cpp/2027.0.0-alpha-8/tunables-cpp-2027.0.0-alpha-8-windowsx86-64.zip",
+        sha256 = "2c1462998be16174b32678b01945d4dd5676e4601974f5fef3bad97422a04691",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/tunables:shared.BUILD.bazel",
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_tunables_tunables-cpp_windowsarm64",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/tunables/tunables-cpp/2027.0.0-alpha-8/tunables-cpp-2027.0.0-alpha-8-windowsarm64.zip",
+        sha256 = "ab984c9a9b3a828745294755fbc3afe9ac66025efadd358b05c10cffbe0c7156",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/tunables:shared.BUILD.bazel",
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_tunables_tunables-cpp_linuxarm64static",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/tunables/tunables-cpp/2027.0.0-alpha-8/tunables-cpp-2027.0.0-alpha-8-linuxarm64static.zip",
+        sha256 = "d3f9606be13f0085849d002b92ae7c7d4820915f146c6dd62b48a8d7a284a88e",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/tunables:static.BUILD.bazel",
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_tunables_tunables-cpp_linuxx86-64static",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/tunables/tunables-cpp/2027.0.0-alpha-8/tunables-cpp-2027.0.0-alpha-8-linuxx86-64static.zip",
+        sha256 = "01081f9746ff43a22fc5cbbb447ff2b6425e59eed860a1477919a6e82b8bba31",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/tunables:static.BUILD.bazel",
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_tunables_tunables-cpp_osxuniversalstatic",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/tunables/tunables-cpp/2027.0.0-alpha-8/tunables-cpp-2027.0.0-alpha-8-osxuniversalstatic.zip",
+        sha256 = "c2b083bb19886e8862bfa5b8b9d80b8dd18b6def5da5a6f562734a95b9ad0966",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/tunables:static.BUILD.bazel",
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_tunables_tunables-cpp_windowsx86-64static",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/tunables/tunables-cpp/2027.0.0-alpha-8/tunables-cpp-2027.0.0-alpha-8-windowsx86-64static.zip",
+        sha256 = "7027b2a55c3da47250d0050c0a4981691706ee6fde6077c209df0c25b33aead5",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/tunables:static.BUILD.bazel",
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_tunables_tunables-cpp_windowsarm64static",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/tunables/tunables-cpp/2027.0.0-alpha-8/tunables-cpp-2027.0.0-alpha-8-windowsarm64static.zip",
+        sha256 = "ca2310a7a7e2907478a296735961c297740f0ffba4b142c959a8aaa77369bb97",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/tunables:static.BUILD.bazel",
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_tunables_tunables-cpp_linuxarm64debug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/tunables/tunables-cpp/2027.0.0-alpha-8/tunables-cpp-2027.0.0-alpha-8-linuxarm64debug.zip",
+        sha256 = "faca514e2fd02207d266cbdf80836fabc8613711bf5c34a278f3ebc0d95c0385",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/tunables:shared.BUILD.bazel",
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_tunables_tunables-cpp_linuxx86-64debug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/tunables/tunables-cpp/2027.0.0-alpha-8/tunables-cpp-2027.0.0-alpha-8-linuxx86-64debug.zip",
+        sha256 = "6c581ba7af73316f6a0d95fdcad053b12e18df0af06459efd8528ad84d752981",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/tunables:shared.BUILD.bazel",
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_tunables_tunables-cpp_osxuniversaldebug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/tunables/tunables-cpp/2027.0.0-alpha-8/tunables-cpp-2027.0.0-alpha-8-osxuniversaldebug.zip",
+        sha256 = "0edffad847a3cedbe5300b1181c4586ddae2e7848de331b4dd7d6a6a72d4a0e0",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/tunables:shared.BUILD.bazel",
+        patch_cmds = [
+            "install_name_tool -id @rpath/libtunables.dylib osx/universal/shared/libtunables.dylib",
+            "install_name_tool -change libwpiutil.dylib @rpath/libwpiutil.dylib osx/universal/shared/libtunables.dylib",
+        ],
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_tunables_tunables-cpp_windowsx86-64debug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/tunables/tunables-cpp/2027.0.0-alpha-8/tunables-cpp-2027.0.0-alpha-8-windowsx86-64debug.zip",
+        sha256 = "e41dabb09e80ac0a4fdf462b1d8b6ee80f3307e7cc3610e512e2e981efdc2837",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/tunables:shared.BUILD.bazel",
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_tunables_tunables-cpp_windowsarm64debug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/tunables/tunables-cpp/2027.0.0-alpha-8/tunables-cpp-2027.0.0-alpha-8-windowsarm64debug.zip",
+        sha256 = "00b0e304cf2fe4457defc87c2eb49fb278bfb3f8676f16d5568243fb2c273704",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/tunables:shared.BUILD.bazel",
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_tunables_tunables-cpp_linuxarm64staticdebug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/tunables/tunables-cpp/2027.0.0-alpha-8/tunables-cpp-2027.0.0-alpha-8-linuxarm64staticdebug.zip",
+        sha256 = "4cf6ff18033cee2ea87e5abe9da1367bd40f3e850b7ad243350d6fedb0f951f5",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/tunables:static.BUILD.bazel",
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_tunables_tunables-cpp_linuxx86-64staticdebug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/tunables/tunables-cpp/2027.0.0-alpha-8/tunables-cpp-2027.0.0-alpha-8-linuxx86-64staticdebug.zip",
+        sha256 = "b06775b87e9ad5ed4b0f6fbe42478db7f21132c45f24e793d265dc30e622d664",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/tunables:static.BUILD.bazel",
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_tunables_tunables-cpp_osxuniversalstaticdebug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/tunables/tunables-cpp/2027.0.0-alpha-8/tunables-cpp-2027.0.0-alpha-8-osxuniversalstaticdebug.zip",
+        sha256 = "f9c5242dc32abf9de82c8bec17f1e0ca358d4fb7d426ed39920b48905f808b4f",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/tunables:static.BUILD.bazel",
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_tunables_tunables-cpp_windowsx86-64staticdebug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/tunables/tunables-cpp/2027.0.0-alpha-8/tunables-cpp-2027.0.0-alpha-8-windowsx86-64staticdebug.zip",
+        sha256 = "26067e0d934502e024bf7c3700459d1bdb4422bf243579e45d782e5446ea4a79",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/tunables:static.BUILD.bazel",
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_tunables_tunables-cpp_windowsarm64staticdebug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/tunables/tunables-cpp/2027.0.0-alpha-8/tunables-cpp-2027.0.0-alpha-8-windowsarm64staticdebug.zip",
+        sha256 = "5a57e002263ca2c165bb33bf1abd3fb5c5091d0f5a172e5ca4b9dfc1c55275ee",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/tunables:static.BUILD.bazel",
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_tunables_tunables-cpp_linuxsystemcore",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/tunables/tunables-cpp/2027.0.0-alpha-8/tunables-cpp-2027.0.0-alpha-8-linuxsystemcore.zip",
+        sha256 = "d90cc5e51e0ed718f71181a74f92dcf697f593b796a72329504f2d8df3c90634",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/tunables:shared.BUILD.bazel",
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_tunables_tunables-cpp_linuxsystemcorestatic",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/tunables/tunables-cpp/2027.0.0-alpha-8/tunables-cpp-2027.0.0-alpha-8-linuxsystemcorestatic.zip",
+        sha256 = "57b022d9cad575ca1a940e8b9efdc872c8a421d65f312f13bc9469491747bba5",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/tunables:static.BUILD.bazel",
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_tunables_tunables-cpp_linuxsystemcoredebug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/tunables/tunables-cpp/2027.0.0-alpha-8/tunables-cpp-2027.0.0-alpha-8-linuxsystemcoredebug.zip",
+        sha256 = "f3e73efb59dd32eee485772630fef652bd69426094dafe7da4d2f42999260e9f",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/tunables:shared.BUILD.bazel",
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_tunables_tunables-cpp_linuxsystemcorestaticdebug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/tunables/tunables-cpp/2027.0.0-alpha-8/tunables-cpp-2027.0.0-alpha-8-linuxsystemcorestaticdebug.zip",
+        sha256 = "99860b121516008afba961436ebe6f9eb14095dfd9ff2525d8f55032b507df5a",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/tunables:static.BUILD.bazel",
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_wpinet_wpinet-cpp_headers",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/wpinet/wpinet-cpp/2027.0.0-alpha-8/wpinet-cpp-2027.0.0-alpha-8-headers.zip",
+        sha256 = "151f22f6c0f2b4a7b174cc4a3957695c8b90c6ab095e66fd92985a3174c55ed0",
+        build_file_content = cc_library_headers,
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_wpinet_wpinet-cpp_sources",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/wpinet/wpinet-cpp/2027.0.0-alpha-8/wpinet-cpp-2027.0.0-alpha-8-sources.zip",
+        sha256 = "e50270f5b147d7d50fe5d9393a08eb00c6a3e0e4e954dc37123e8c3199138723",
+        build_file_content = cc_library_sources,
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_wpinet_wpinet-cpp_linuxarm64",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/wpinet/wpinet-cpp/2027.0.0-alpha-8/wpinet-cpp-2027.0.0-alpha-8-linuxarm64.zip",
+        sha256 = "97cfd3bfda3d0c33ec930c587e765217686e5a3e48fc862edd06c9089d223add",
         build_file = "@bzlmodrio-allwpilib//private/cpp/wpinet:shared.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_wpinet_wpinet-cpp_linuxarm64",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/wpinet/wpinet-cpp/2026.2.2/wpinet-cpp-2026.2.2-linuxarm64.zip",
-        sha256 = "177b8092b8efac60543f6235eb007b72c2769d292b1736b03a6fa10e275c72db",
+        "bazelrio_org_wpilib_wpinet_wpinet-cpp_linuxx86-64",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/wpinet/wpinet-cpp/2027.0.0-alpha-8/wpinet-cpp-2027.0.0-alpha-8-linuxx86-64.zip",
+        sha256 = "7a0ca32d89026506eeb7c127fb5609e8e2136a2b524c5d192bea3d0208573205",
         build_file = "@bzlmodrio-allwpilib//private/cpp/wpinet:shared.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_wpinet_wpinet-cpp_linuxx86-64",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/wpinet/wpinet-cpp/2026.2.2/wpinet-cpp-2026.2.2-linuxx86-64.zip",
-        sha256 = "e300c608d1cd5f7ab3292ddfec691155e3d2be3930b4657f3bf83f3dfe87625c",
-        build_file = "@bzlmodrio-allwpilib//private/cpp/wpinet:shared.BUILD.bazel",
-    )
-    maybe(
-        http_archive,
-        "bazelrio_edu_wpi_first_wpinet_wpinet-cpp_osxuniversal",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/wpinet/wpinet-cpp/2026.2.2/wpinet-cpp-2026.2.2-osxuniversal.zip",
-        sha256 = "526fb149ecf90e0edc1e1bf932c4d8010909d3dff54bc6719f1081a0972f4ec5",
+        "bazelrio_org_wpilib_wpinet_wpinet-cpp_osxuniversal",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/wpinet/wpinet-cpp/2027.0.0-alpha-8/wpinet-cpp-2027.0.0-alpha-8-osxuniversal.zip",
+        sha256 = "d82ae35c7abc76afc30afe89837b5caa95e66b04e203fb37ae65f5045bc8e326",
         build_file = "@bzlmodrio-allwpilib//private/cpp/wpinet:shared.BUILD.bazel",
         patch_cmds = [
             "install_name_tool -id @rpath/libwpinet.dylib osx/universal/shared/libwpinet.dylib",
@@ -287,86 +919,72 @@ def __setup_bzlmodrio_allwpilib_cpp_dependencies(mctx):
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_wpinet_wpinet-cpp_windowsx86-64",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/wpinet/wpinet-cpp/2026.2.2/wpinet-cpp-2026.2.2-windowsx86-64.zip",
-        sha256 = "f5761a7d642c5a21a566dc7eddb76f05774a90aa40fd846c9a630f61e33bf9e1",
+        "bazelrio_org_wpilib_wpinet_wpinet-cpp_windowsx86-64",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/wpinet/wpinet-cpp/2027.0.0-alpha-8/wpinet-cpp-2027.0.0-alpha-8-windowsx86-64.zip",
+        sha256 = "5b91661afc0dc8470c9842418ff79c90ba19a717ae04fbd301d2ec96e12aa3aa",
         build_file = "@bzlmodrio-allwpilib//private/cpp/wpinet:shared.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_wpinet_wpinet-cpp_windowsarm64",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/wpinet/wpinet-cpp/2026.2.2/wpinet-cpp-2026.2.2-windowsarm64.zip",
-        sha256 = "b31b98ad37de8ef7442db443d94e509ed44449e8ee2977ae54a68ce70596f025",
+        "bazelrio_org_wpilib_wpinet_wpinet-cpp_windowsarm64",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/wpinet/wpinet-cpp/2027.0.0-alpha-8/wpinet-cpp-2027.0.0-alpha-8-windowsarm64.zip",
+        sha256 = "5666650997595102de70d0d503a655266cf4496bfb74712d1f02af77f787a582",
         build_file = "@bzlmodrio-allwpilib//private/cpp/wpinet:shared.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_wpinet_wpinet-cpp_linuxarm32static",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/wpinet/wpinet-cpp/2026.2.2/wpinet-cpp-2026.2.2-linuxarm32static.zip",
-        sha256 = "92ae64f1bd9166cae426d8add9230f85291246a6112667ad80afb89ad47d240e",
+        "bazelrio_org_wpilib_wpinet_wpinet-cpp_linuxarm64static",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/wpinet/wpinet-cpp/2027.0.0-alpha-8/wpinet-cpp-2027.0.0-alpha-8-linuxarm64static.zip",
+        sha256 = "7a6a20202ed1eae042d740c58fcc6b460c9b1534ebfcd949a38673981cd8f024",
         build_file = "@bzlmodrio-allwpilib//private/cpp/wpinet:static.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_wpinet_wpinet-cpp_linuxarm64static",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/wpinet/wpinet-cpp/2026.2.2/wpinet-cpp-2026.2.2-linuxarm64static.zip",
-        sha256 = "95c1b4514a2c24edf60d0fb39b663a93c76a2f3665ae6c94792c44c146ba2f77",
+        "bazelrio_org_wpilib_wpinet_wpinet-cpp_linuxx86-64static",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/wpinet/wpinet-cpp/2027.0.0-alpha-8/wpinet-cpp-2027.0.0-alpha-8-linuxx86-64static.zip",
+        sha256 = "602ddb9e177b3f8d4694877f455c193cc74079f0cda624a8417ce317d1b27eb4",
         build_file = "@bzlmodrio-allwpilib//private/cpp/wpinet:static.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_wpinet_wpinet-cpp_linuxx86-64static",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/wpinet/wpinet-cpp/2026.2.2/wpinet-cpp-2026.2.2-linuxx86-64static.zip",
-        sha256 = "70de4b0bc3f674394d69f9ae83468760d0227750378c8c6ceddea5e7f183f837",
+        "bazelrio_org_wpilib_wpinet_wpinet-cpp_osxuniversalstatic",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/wpinet/wpinet-cpp/2027.0.0-alpha-8/wpinet-cpp-2027.0.0-alpha-8-osxuniversalstatic.zip",
+        sha256 = "96e4ec031b36a49af66ffef3c004f8b04ec8691570d8541d47547661f3c504ca",
         build_file = "@bzlmodrio-allwpilib//private/cpp/wpinet:static.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_wpinet_wpinet-cpp_osxuniversalstatic",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/wpinet/wpinet-cpp/2026.2.2/wpinet-cpp-2026.2.2-osxuniversalstatic.zip",
-        sha256 = "41aa65b927bffd9fc5f6037891aed38f9bce44591c6cead01db83ab669a48d0f",
+        "bazelrio_org_wpilib_wpinet_wpinet-cpp_windowsx86-64static",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/wpinet/wpinet-cpp/2027.0.0-alpha-8/wpinet-cpp-2027.0.0-alpha-8-windowsx86-64static.zip",
+        sha256 = "684a02a491607839708c16f56aecb95cb05dd62b41a79e6cc0ae90800239437a",
         build_file = "@bzlmodrio-allwpilib//private/cpp/wpinet:static.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_wpinet_wpinet-cpp_windowsx86-64static",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/wpinet/wpinet-cpp/2026.2.2/wpinet-cpp-2026.2.2-windowsx86-64static.zip",
-        sha256 = "cfda96780c8b2ccdbc51343b5b85a0e7ab657a524289514352055257a03e2491",
+        "bazelrio_org_wpilib_wpinet_wpinet-cpp_windowsarm64static",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/wpinet/wpinet-cpp/2027.0.0-alpha-8/wpinet-cpp-2027.0.0-alpha-8-windowsarm64static.zip",
+        sha256 = "5a5af5ccd11df0ad09a81f6fa4c9526fbead8869f4a90fc80522e300a72451fb",
         build_file = "@bzlmodrio-allwpilib//private/cpp/wpinet:static.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_wpinet_wpinet-cpp_windowsarm64static",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/wpinet/wpinet-cpp/2026.2.2/wpinet-cpp-2026.2.2-windowsarm64static.zip",
-        sha256 = "44dbd9f8cfe1a9bee3b681db8d834a1283d961d3c46cf54a887453da3467038a",
-        build_file = "@bzlmodrio-allwpilib//private/cpp/wpinet:static.BUILD.bazel",
-    )
-    maybe(
-        http_archive,
-        "bazelrio_edu_wpi_first_wpinet_wpinet-cpp_linuxarm32debug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/wpinet/wpinet-cpp/2026.2.2/wpinet-cpp-2026.2.2-linuxarm32debug.zip",
-        sha256 = "d01f15290806cb7e3788ed6ff88cae6925320988b2ea53f52fa67676fdaa94f8",
+        "bazelrio_org_wpilib_wpinet_wpinet-cpp_linuxarm64debug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/wpinet/wpinet-cpp/2027.0.0-alpha-8/wpinet-cpp-2027.0.0-alpha-8-linuxarm64debug.zip",
+        sha256 = "f0ac85b59b6d92cd0b0302d0b6368aad3f35fe105564d0325d72d8e6b2ff7bba",
         build_file = "@bzlmodrio-allwpilib//private/cpp/wpinet:shared.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_wpinet_wpinet-cpp_linuxarm64debug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/wpinet/wpinet-cpp/2026.2.2/wpinet-cpp-2026.2.2-linuxarm64debug.zip",
-        sha256 = "10536d6f5cebd12de484d0ef438c337b40e6eb4868ac29536e4ce76ea0ca1586",
+        "bazelrio_org_wpilib_wpinet_wpinet-cpp_linuxx86-64debug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/wpinet/wpinet-cpp/2027.0.0-alpha-8/wpinet-cpp-2027.0.0-alpha-8-linuxx86-64debug.zip",
+        sha256 = "8cff42ef3606fb705c3238487b7747422a89ae953568f24f41c9c13679975bf9",
         build_file = "@bzlmodrio-allwpilib//private/cpp/wpinet:shared.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_wpinet_wpinet-cpp_linuxx86-64debug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/wpinet/wpinet-cpp/2026.2.2/wpinet-cpp-2026.2.2-linuxx86-64debug.zip",
-        sha256 = "e2c480f7d2dc22277675a537523e663f0b6891ee1916282841e94c66c364d840",
-        build_file = "@bzlmodrio-allwpilib//private/cpp/wpinet:shared.BUILD.bazel",
-    )
-    maybe(
-        http_archive,
-        "bazelrio_edu_wpi_first_wpinet_wpinet-cpp_osxuniversaldebug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/wpinet/wpinet-cpp/2026.2.2/wpinet-cpp-2026.2.2-osxuniversaldebug.zip",
-        sha256 = "317f3d07b3c2a0b27816ea8f5e20a1587cd1be3818ec9f8a3d6496b708945edc",
+        "bazelrio_org_wpilib_wpinet_wpinet-cpp_osxuniversaldebug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/wpinet/wpinet-cpp/2027.0.0-alpha-8/wpinet-cpp-2027.0.0-alpha-8-osxuniversaldebug.zip",
+        sha256 = "249cf8107b9484e2b107eca4b72efb98be9da7d492ff7db5078fd8f280df4e0d",
         build_file = "@bzlmodrio-allwpilib//private/cpp/wpinet:shared.BUILD.bazel",
         patch_cmds = [
             "install_name_tool -id @rpath/libwpinet.dylib osx/universal/shared/libwpinet.dylib",
@@ -375,1004 +993,1090 @@ def __setup_bzlmodrio_allwpilib_cpp_dependencies(mctx):
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_wpinet_wpinet-cpp_windowsx86-64debug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/wpinet/wpinet-cpp/2026.2.2/wpinet-cpp-2026.2.2-windowsx86-64debug.zip",
-        sha256 = "3331cca4caab33c82c2d2e3af673ed565fb3e69a1062790935ced47fad1a8ff2",
+        "bazelrio_org_wpilib_wpinet_wpinet-cpp_windowsx86-64debug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/wpinet/wpinet-cpp/2027.0.0-alpha-8/wpinet-cpp-2027.0.0-alpha-8-windowsx86-64debug.zip",
+        sha256 = "88b6d11ed6c612f4a1416d268ff832a1983af8ac795856b7ec039c8b508d011c",
         build_file = "@bzlmodrio-allwpilib//private/cpp/wpinet:shared.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_wpinet_wpinet-cpp_windowsarm64debug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/wpinet/wpinet-cpp/2026.2.2/wpinet-cpp-2026.2.2-windowsarm64debug.zip",
-        sha256 = "b7a0c52e106faa91dc2c6dc6c128782d60e64142ce5e366346913d49929fe160",
+        "bazelrio_org_wpilib_wpinet_wpinet-cpp_windowsarm64debug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/wpinet/wpinet-cpp/2027.0.0-alpha-8/wpinet-cpp-2027.0.0-alpha-8-windowsarm64debug.zip",
+        sha256 = "c16ff06c559547b7f3bb92d3ba7fbb482c1169634ca18c2662bf92bb1cf79f80",
         build_file = "@bzlmodrio-allwpilib//private/cpp/wpinet:shared.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_wpinet_wpinet-cpp_linuxarm32staticdebug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/wpinet/wpinet-cpp/2026.2.2/wpinet-cpp-2026.2.2-linuxarm32staticdebug.zip",
-        sha256 = "6a3911480d5285ac0514e3f18885aa4202109df69694a06d0028e5953f7f049d",
+        "bazelrio_org_wpilib_wpinet_wpinet-cpp_linuxarm64staticdebug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/wpinet/wpinet-cpp/2027.0.0-alpha-8/wpinet-cpp-2027.0.0-alpha-8-linuxarm64staticdebug.zip",
+        sha256 = "f467ad48e2d74d979d6ec6bbf54c9ca3c78c088841adf1cdc460e7573f50ac07",
         build_file = "@bzlmodrio-allwpilib//private/cpp/wpinet:static.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_wpinet_wpinet-cpp_linuxarm64staticdebug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/wpinet/wpinet-cpp/2026.2.2/wpinet-cpp-2026.2.2-linuxarm64staticdebug.zip",
-        sha256 = "6e93b64b867d8f8e2a1b87b37618bc835d264558ed64521817b61d9f7884fe91",
+        "bazelrio_org_wpilib_wpinet_wpinet-cpp_linuxx86-64staticdebug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/wpinet/wpinet-cpp/2027.0.0-alpha-8/wpinet-cpp-2027.0.0-alpha-8-linuxx86-64staticdebug.zip",
+        sha256 = "e481f4e86f401c2fcccd439ab1a03d361c5b3f644288a02de85911ea23f42c18",
         build_file = "@bzlmodrio-allwpilib//private/cpp/wpinet:static.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_wpinet_wpinet-cpp_linuxx86-64staticdebug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/wpinet/wpinet-cpp/2026.2.2/wpinet-cpp-2026.2.2-linuxx86-64staticdebug.zip",
-        sha256 = "1df51e7be0bf4c5df2bc7eb2bc552bbb93af46fcfd714576072b0b8f9e80ec95",
+        "bazelrio_org_wpilib_wpinet_wpinet-cpp_osxuniversalstaticdebug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/wpinet/wpinet-cpp/2027.0.0-alpha-8/wpinet-cpp-2027.0.0-alpha-8-osxuniversalstaticdebug.zip",
+        sha256 = "7453799e82efef25e01053eb1495392e2295fce978ce406b1d42a299eb9bb120",
         build_file = "@bzlmodrio-allwpilib//private/cpp/wpinet:static.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_wpinet_wpinet-cpp_osxuniversalstaticdebug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/wpinet/wpinet-cpp/2026.2.2/wpinet-cpp-2026.2.2-osxuniversalstaticdebug.zip",
-        sha256 = "ced8485d5ecf857a682a19d47a314c19b75467f9cb5028ec37b41b63ff5e063e",
+        "bazelrio_org_wpilib_wpinet_wpinet-cpp_windowsx86-64staticdebug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/wpinet/wpinet-cpp/2027.0.0-alpha-8/wpinet-cpp-2027.0.0-alpha-8-windowsx86-64staticdebug.zip",
+        sha256 = "a38d9ad28f82de42e2f96df53987832f0aeae19e26722a3860d6c8ea7275c9d1",
         build_file = "@bzlmodrio-allwpilib//private/cpp/wpinet:static.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_wpinet_wpinet-cpp_windowsx86-64staticdebug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/wpinet/wpinet-cpp/2026.2.2/wpinet-cpp-2026.2.2-windowsx86-64staticdebug.zip",
-        sha256 = "41ecabe53c0a3807fe292bcdbbe1b3d643fab76e26bfbd803e3fc06bec8836ac",
+        "bazelrio_org_wpilib_wpinet_wpinet-cpp_windowsarm64staticdebug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/wpinet/wpinet-cpp/2027.0.0-alpha-8/wpinet-cpp-2027.0.0-alpha-8-windowsarm64staticdebug.zip",
+        sha256 = "051d51a74b01bb98fbc138cc40e9f7378e8f8255488bca98fd596cab6ab16b87",
         build_file = "@bzlmodrio-allwpilib//private/cpp/wpinet:static.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_wpinet_wpinet-cpp_windowsarm64staticdebug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/wpinet/wpinet-cpp/2026.2.2/wpinet-cpp-2026.2.2-windowsarm64staticdebug.zip",
-        sha256 = "39f1c85ee9bcf4ffc01ac2751656e5b58af88cf399327ac4d72be46d7ec1fc3d",
-        build_file = "@bzlmodrio-allwpilib//private/cpp/wpinet:static.BUILD.bazel",
-    )
-    maybe(
-        http_archive,
-        "bazelrio_edu_wpi_first_wpinet_wpinet-cpp_linuxathena",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/wpinet/wpinet-cpp/2026.2.2/wpinet-cpp-2026.2.2-linuxathena.zip",
-        sha256 = "b6c69865bb420763dd242ae424efd6b4b7279c75d741b026d3d7aecbc68a945f",
+        "bazelrio_org_wpilib_wpinet_wpinet-cpp_linuxsystemcore",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/wpinet/wpinet-cpp/2027.0.0-alpha-8/wpinet-cpp-2027.0.0-alpha-8-linuxsystemcore.zip",
+        sha256 = "ab7e41e6037136079280f5230f87e10b9c64985cce883bc1317f9b93fdac1019",
         build_file = "@bzlmodrio-allwpilib//private/cpp/wpinet:shared.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_wpinet_wpinet-cpp_linuxathenastatic",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/wpinet/wpinet-cpp/2026.2.2/wpinet-cpp-2026.2.2-linuxathenastatic.zip",
-        sha256 = "8a5dda68dd21a340a61688239b9bcb8b0013851e8635061f8991e00720713b0c",
+        "bazelrio_org_wpilib_wpinet_wpinet-cpp_linuxsystemcorestatic",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/wpinet/wpinet-cpp/2027.0.0-alpha-8/wpinet-cpp-2027.0.0-alpha-8-linuxsystemcorestatic.zip",
+        sha256 = "f57f67d2f0adfce89ecd7c10e888df162ea13c9a52314a7ca17c5f9fb8210e49",
         build_file = "@bzlmodrio-allwpilib//private/cpp/wpinet:static.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_wpinet_wpinet-cpp_linuxathenadebug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/wpinet/wpinet-cpp/2026.2.2/wpinet-cpp-2026.2.2-linuxathenadebug.zip",
-        sha256 = "5e1281c044d0c65282392471a1f428589fb9ab7810c513522c9e8b5dc93789fe",
+        "bazelrio_org_wpilib_wpinet_wpinet-cpp_linuxsystemcoredebug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/wpinet/wpinet-cpp/2027.0.0-alpha-8/wpinet-cpp-2027.0.0-alpha-8-linuxsystemcoredebug.zip",
+        sha256 = "ffca62c498501baf11d95cb30c247395c3429511df2196c94e9b988ee76c9d58",
         build_file = "@bzlmodrio-allwpilib//private/cpp/wpinet:shared.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_wpinet_wpinet-cpp_linuxathenastaticdebug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/wpinet/wpinet-cpp/2026.2.2/wpinet-cpp-2026.2.2-linuxathenastaticdebug.zip",
-        sha256 = "ceaee044c8ef5041d5f9a1688de13bd4fb992904da13ca3d962de3597a1809e8",
+        "bazelrio_org_wpilib_wpinet_wpinet-cpp_linuxsystemcorestaticdebug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/wpinet/wpinet-cpp/2027.0.0-alpha-8/wpinet-cpp-2027.0.0-alpha-8-linuxsystemcorestaticdebug.zip",
+        sha256 = "be370c11996cf51c14fe2634e8928258f45fd0c5fb0e067870f7047fa44d8945",
         build_file = "@bzlmodrio-allwpilib//private/cpp/wpinet:static.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_wpimath_wpimath-cpp_headers",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/wpimath/wpimath-cpp/2026.2.2/wpimath-cpp-2026.2.2-headers.zip",
-        sha256 = "c5f4e724b55249349396222cc1b733d310705d89b5eeceaac4461f0d715d6793",
+        "bazelrio_org_wpilib_wpimath_wpimath-cpp_headers",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/wpimath/wpimath-cpp/2027.0.0-alpha-8/wpimath-cpp-2027.0.0-alpha-8-headers.zip",
+        sha256 = "5de3ba845f5da514a0a92589b831d6f18d4de3ea60d25c285150ba4972340e02",
         build_file_content = cc_library_headers,
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_wpimath_wpimath-cpp_sources",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/wpimath/wpimath-cpp/2026.2.2/wpimath-cpp-2026.2.2-sources.zip",
-        sha256 = "25c59aa0b0812f9a6932cba3ec04f4f3c169cf079d7fb602ac7cf6ad5d07a318",
+        "bazelrio_org_wpilib_wpimath_wpimath-cpp_sources",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/wpimath/wpimath-cpp/2027.0.0-alpha-8/wpimath-cpp-2027.0.0-alpha-8-sources.zip",
+        sha256 = "4e7e68ead45e20d7bca4daf61d87a04a7df8353175eae70d8856848578cc5378",
         build_file_content = cc_library_sources,
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_wpimath_wpimath-cpp_linuxarm32",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/wpimath/wpimath-cpp/2026.2.2/wpimath-cpp-2026.2.2-linuxarm32.zip",
-        sha256 = "d7b4d799d9564b30912182ac0cccd40051bbd5e71720a8fdaf5fd0bc1a5fb554",
+        "bazelrio_org_wpilib_wpimath_wpimath-cpp_linuxarm64",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/wpimath/wpimath-cpp/2027.0.0-alpha-8/wpimath-cpp-2027.0.0-alpha-8-linuxarm64.zip",
+        sha256 = "47d5856b191b3a99b95c02400d95c9b909c493ff7efd67a51924e15504b86bc7",
         build_file = "@bzlmodrio-allwpilib//private/cpp/wpimath:shared.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_wpimath_wpimath-cpp_linuxarm64",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/wpimath/wpimath-cpp/2026.2.2/wpimath-cpp-2026.2.2-linuxarm64.zip",
-        sha256 = "af74375c917d99a79508a4e85a360ea0374f379e9414d6565f76a3a7222ea94c",
+        "bazelrio_org_wpilib_wpimath_wpimath-cpp_linuxx86-64",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/wpimath/wpimath-cpp/2027.0.0-alpha-8/wpimath-cpp-2027.0.0-alpha-8-linuxx86-64.zip",
+        sha256 = "17d9872ffe943c2a35d4ac7c044f06f095146225078a7cf011b90cb070174b75",
         build_file = "@bzlmodrio-allwpilib//private/cpp/wpimath:shared.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_wpimath_wpimath-cpp_linuxx86-64",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/wpimath/wpimath-cpp/2026.2.2/wpimath-cpp-2026.2.2-linuxx86-64.zip",
-        sha256 = "bd5d1af6f772f28740d4647e6b8160db27da3d3fff2f5aa916919764c56b8e28",
-        build_file = "@bzlmodrio-allwpilib//private/cpp/wpimath:shared.BUILD.bazel",
-    )
-    maybe(
-        http_archive,
-        "bazelrio_edu_wpi_first_wpimath_wpimath-cpp_osxuniversal",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/wpimath/wpimath-cpp/2026.2.2/wpimath-cpp-2026.2.2-osxuniversal.zip",
-        sha256 = "bf633d98188a1b6a46895438aa2c5ea550bb3dc06a1337c5069adff18640249b",
+        "bazelrio_org_wpilib_wpimath_wpimath-cpp_osxuniversal",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/wpimath/wpimath-cpp/2027.0.0-alpha-8/wpimath-cpp-2027.0.0-alpha-8-osxuniversal.zip",
+        sha256 = "cf5eb280fa6db28372b015cbc0e05b12273a84b8a70d47f55e7c82fd2c4df44c",
         build_file = "@bzlmodrio-allwpilib//private/cpp/wpimath:shared.BUILD.bazel",
         patch_cmds = [
             "install_name_tool -id @rpath/libwpimath.dylib osx/universal/shared/libwpimath.dylib",
+            "install_name_tool -change libtelemetry.dylib @rpath/libtelemetry.dylib osx/universal/shared/libwpimath.dylib",
+            "install_name_tool -change libtunables.dylib @rpath/libtunables.dylib osx/universal/shared/libwpimath.dylib",
             "install_name_tool -change libwpiutil.dylib @rpath/libwpiutil.dylib osx/universal/shared/libwpimath.dylib",
         ],
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_wpimath_wpimath-cpp_windowsx86-64",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/wpimath/wpimath-cpp/2026.2.2/wpimath-cpp-2026.2.2-windowsx86-64.zip",
-        sha256 = "6d03864a1027694eac9d666d1e4746a5052250b57bc029dd0f177bd35ad439cd",
+        "bazelrio_org_wpilib_wpimath_wpimath-cpp_windowsx86-64",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/wpimath/wpimath-cpp/2027.0.0-alpha-8/wpimath-cpp-2027.0.0-alpha-8-windowsx86-64.zip",
+        sha256 = "88b0ad3c6d35217444dc7c6965a4b594b1f6fc294e393e65f00b62c7829edb86",
         build_file = "@bzlmodrio-allwpilib//private/cpp/wpimath:shared.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_wpimath_wpimath-cpp_windowsarm64",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/wpimath/wpimath-cpp/2026.2.2/wpimath-cpp-2026.2.2-windowsarm64.zip",
-        sha256 = "eba1b95b4f0f18cf624c5620fdf56ff7b076ae471982da78ed08650e120603ed",
+        "bazelrio_org_wpilib_wpimath_wpimath-cpp_windowsarm64",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/wpimath/wpimath-cpp/2027.0.0-alpha-8/wpimath-cpp-2027.0.0-alpha-8-windowsarm64.zip",
+        sha256 = "cb739dc71d737f3701328ccf0f3a9532e0822014864487604787995d103e22a7",
         build_file = "@bzlmodrio-allwpilib//private/cpp/wpimath:shared.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_wpimath_wpimath-cpp_linuxarm32static",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/wpimath/wpimath-cpp/2026.2.2/wpimath-cpp-2026.2.2-linuxarm32static.zip",
-        sha256 = "0363f9b090ee9dd11ec02a112a8d5f0e3675e6e8bea5b69a7f0b8bdb4f3f187a",
+        "bazelrio_org_wpilib_wpimath_wpimath-cpp_linuxarm64static",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/wpimath/wpimath-cpp/2027.0.0-alpha-8/wpimath-cpp-2027.0.0-alpha-8-linuxarm64static.zip",
+        sha256 = "6419fcaab7c6d787420fbce30f0e6a6863e21e5b27bdf2e220cbdaa549704766",
         build_file = "@bzlmodrio-allwpilib//private/cpp/wpimath:static.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_wpimath_wpimath-cpp_linuxarm64static",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/wpimath/wpimath-cpp/2026.2.2/wpimath-cpp-2026.2.2-linuxarm64static.zip",
-        sha256 = "de59dbd6aa38a7757029c0fb2bd4a656df7d831115f92d68aacaaf1c80bb3359",
+        "bazelrio_org_wpilib_wpimath_wpimath-cpp_linuxx86-64static",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/wpimath/wpimath-cpp/2027.0.0-alpha-8/wpimath-cpp-2027.0.0-alpha-8-linuxx86-64static.zip",
+        sha256 = "b9399a135f2693aa5d3114c38e97ab7e85038227bd0faa49f20f0b39af5e5b41",
         build_file = "@bzlmodrio-allwpilib//private/cpp/wpimath:static.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_wpimath_wpimath-cpp_linuxx86-64static",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/wpimath/wpimath-cpp/2026.2.2/wpimath-cpp-2026.2.2-linuxx86-64static.zip",
-        sha256 = "2a430c28ded2237d0c5057b2cb2ce51b90cabc323476054c5a85b557c26efa9e",
+        "bazelrio_org_wpilib_wpimath_wpimath-cpp_osxuniversalstatic",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/wpimath/wpimath-cpp/2027.0.0-alpha-8/wpimath-cpp-2027.0.0-alpha-8-osxuniversalstatic.zip",
+        sha256 = "50485c606b793b33a2908be8eb400f4a3f577721f2b1c4aacb740c672939ca70",
         build_file = "@bzlmodrio-allwpilib//private/cpp/wpimath:static.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_wpimath_wpimath-cpp_osxuniversalstatic",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/wpimath/wpimath-cpp/2026.2.2/wpimath-cpp-2026.2.2-osxuniversalstatic.zip",
-        sha256 = "30830f18e0adfb77e8e92346a1c13a5028dded80c9067bee0d9feac40608feb3",
+        "bazelrio_org_wpilib_wpimath_wpimath-cpp_windowsx86-64static",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/wpimath/wpimath-cpp/2027.0.0-alpha-8/wpimath-cpp-2027.0.0-alpha-8-windowsx86-64static.zip",
+        sha256 = "ebb037de7766f16e2fc6b905f5414b66e3a565b38718b93b3ae78e8697096a65",
         build_file = "@bzlmodrio-allwpilib//private/cpp/wpimath:static.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_wpimath_wpimath-cpp_windowsx86-64static",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/wpimath/wpimath-cpp/2026.2.2/wpimath-cpp-2026.2.2-windowsx86-64static.zip",
-        sha256 = "887264d4018bb762323d3d9626c1007d57e5091bae3ac5512036a61f198afcce",
+        "bazelrio_org_wpilib_wpimath_wpimath-cpp_windowsarm64static",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/wpimath/wpimath-cpp/2027.0.0-alpha-8/wpimath-cpp-2027.0.0-alpha-8-windowsarm64static.zip",
+        sha256 = "4293ca5212c72007ee2db52904aca017eae9c95fbcaba6fdb6d5087d20c2ca10",
         build_file = "@bzlmodrio-allwpilib//private/cpp/wpimath:static.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_wpimath_wpimath-cpp_windowsarm64static",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/wpimath/wpimath-cpp/2026.2.2/wpimath-cpp-2026.2.2-windowsarm64static.zip",
-        sha256 = "d992805b837556fc4d96c18e4ef6980991db9f4a662ee9276a9ec64c15a95685",
-        build_file = "@bzlmodrio-allwpilib//private/cpp/wpimath:static.BUILD.bazel",
-    )
-    maybe(
-        http_archive,
-        "bazelrio_edu_wpi_first_wpimath_wpimath-cpp_linuxarm32debug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/wpimath/wpimath-cpp/2026.2.2/wpimath-cpp-2026.2.2-linuxarm32debug.zip",
-        sha256 = "ab5535c16fd6ae75d1a58ad01b2f942ac4d56f0c9d8ea3702247ec7fcb5c82e1",
+        "bazelrio_org_wpilib_wpimath_wpimath-cpp_linuxarm64debug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/wpimath/wpimath-cpp/2027.0.0-alpha-8/wpimath-cpp-2027.0.0-alpha-8-linuxarm64debug.zip",
+        sha256 = "4d60f3d9c2ef5fedc76e6457494fd95772fa20b8cf936636c9662651d1448221",
         build_file = "@bzlmodrio-allwpilib//private/cpp/wpimath:shared.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_wpimath_wpimath-cpp_linuxarm64debug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/wpimath/wpimath-cpp/2026.2.2/wpimath-cpp-2026.2.2-linuxarm64debug.zip",
-        sha256 = "106fde6c45dda7b91a6f3bcefee31c50e658340a0b292590700d6d8e8dacc069",
+        "bazelrio_org_wpilib_wpimath_wpimath-cpp_linuxx86-64debug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/wpimath/wpimath-cpp/2027.0.0-alpha-8/wpimath-cpp-2027.0.0-alpha-8-linuxx86-64debug.zip",
+        sha256 = "265d7d1d11d3d85f8c3f28a9c28aeda07dd0c07f85e6f9168eb57fd0c1a1f136",
         build_file = "@bzlmodrio-allwpilib//private/cpp/wpimath:shared.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_wpimath_wpimath-cpp_linuxx86-64debug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/wpimath/wpimath-cpp/2026.2.2/wpimath-cpp-2026.2.2-linuxx86-64debug.zip",
-        sha256 = "1004f92bceb5443697dcf74ac4c5e6832c6241ab06e6c7bad020898c4cd9b213",
-        build_file = "@bzlmodrio-allwpilib//private/cpp/wpimath:shared.BUILD.bazel",
-    )
-    maybe(
-        http_archive,
-        "bazelrio_edu_wpi_first_wpimath_wpimath-cpp_osxuniversaldebug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/wpimath/wpimath-cpp/2026.2.2/wpimath-cpp-2026.2.2-osxuniversaldebug.zip",
-        sha256 = "8687ce58b005c1c18cec735f2dfb611ed6ea90a8730bc7d3e0962c03e7e838ba",
+        "bazelrio_org_wpilib_wpimath_wpimath-cpp_osxuniversaldebug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/wpimath/wpimath-cpp/2027.0.0-alpha-8/wpimath-cpp-2027.0.0-alpha-8-osxuniversaldebug.zip",
+        sha256 = "9f9295d970f065422530f177a19c793b445d0c1b9b0f25354478eceba66aea52",
         build_file = "@bzlmodrio-allwpilib//private/cpp/wpimath:shared.BUILD.bazel",
         patch_cmds = [
             "install_name_tool -id @rpath/libwpimath.dylib osx/universal/shared/libwpimath.dylib",
+            "install_name_tool -change libtelemetry.dylib @rpath/libtelemetry.dylib osx/universal/shared/libwpimath.dylib",
+            "install_name_tool -change libtunables.dylib @rpath/libtunables.dylib osx/universal/shared/libwpimath.dylib",
             "install_name_tool -change libwpiutil.dylib @rpath/libwpiutil.dylib osx/universal/shared/libwpimath.dylib",
         ],
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_wpimath_wpimath-cpp_windowsx86-64debug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/wpimath/wpimath-cpp/2026.2.2/wpimath-cpp-2026.2.2-windowsx86-64debug.zip",
-        sha256 = "46dcb66f5a4378f5c80d0933aa66ec4ec82f2cb693b98c35cd070e60c1021cf2",
+        "bazelrio_org_wpilib_wpimath_wpimath-cpp_windowsx86-64debug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/wpimath/wpimath-cpp/2027.0.0-alpha-8/wpimath-cpp-2027.0.0-alpha-8-windowsx86-64debug.zip",
+        sha256 = "4fc7e9d884f822dce9cb9fe1475654b71a9765333d975195349464fe1fbcf305",
         build_file = "@bzlmodrio-allwpilib//private/cpp/wpimath:shared.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_wpimath_wpimath-cpp_windowsarm64debug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/wpimath/wpimath-cpp/2026.2.2/wpimath-cpp-2026.2.2-windowsarm64debug.zip",
-        sha256 = "d6bbb5cde98a55ced9905c00fc87fb22e38d02f37da45bfc73233821ee4bf3d4",
+        "bazelrio_org_wpilib_wpimath_wpimath-cpp_windowsarm64debug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/wpimath/wpimath-cpp/2027.0.0-alpha-8/wpimath-cpp-2027.0.0-alpha-8-windowsarm64debug.zip",
+        sha256 = "13b9567901068cc4e5602127105b1662fb7a2577b69ac05dcb1fbb0af7241f57",
         build_file = "@bzlmodrio-allwpilib//private/cpp/wpimath:shared.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_wpimath_wpimath-cpp_linuxarm32staticdebug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/wpimath/wpimath-cpp/2026.2.2/wpimath-cpp-2026.2.2-linuxarm32staticdebug.zip",
-        sha256 = "daf7ab0a7c28010945b9f0236ff21c81d156de393b12b59fa2eb9f67da2ebd38",
+        "bazelrio_org_wpilib_wpimath_wpimath-cpp_linuxarm64staticdebug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/wpimath/wpimath-cpp/2027.0.0-alpha-8/wpimath-cpp-2027.0.0-alpha-8-linuxarm64staticdebug.zip",
+        sha256 = "fcfdee9890797b26b9d1b56381d815d9af1643f0c7f402b4b62306ed4ac6210d",
         build_file = "@bzlmodrio-allwpilib//private/cpp/wpimath:static.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_wpimath_wpimath-cpp_linuxarm64staticdebug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/wpimath/wpimath-cpp/2026.2.2/wpimath-cpp-2026.2.2-linuxarm64staticdebug.zip",
-        sha256 = "4c8a6367f93075e1f65f814294c477c9acfa54ab12fde1bf094635e69fcba51a",
+        "bazelrio_org_wpilib_wpimath_wpimath-cpp_linuxx86-64staticdebug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/wpimath/wpimath-cpp/2027.0.0-alpha-8/wpimath-cpp-2027.0.0-alpha-8-linuxx86-64staticdebug.zip",
+        sha256 = "19322ad314ffbe8f23e359383fb735b7824db68f0e64f5c85d45d8c3d9f14a12",
         build_file = "@bzlmodrio-allwpilib//private/cpp/wpimath:static.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_wpimath_wpimath-cpp_linuxx86-64staticdebug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/wpimath/wpimath-cpp/2026.2.2/wpimath-cpp-2026.2.2-linuxx86-64staticdebug.zip",
-        sha256 = "c085fd20127390db5d2324c7a178bf8144f6f65d91cb02b27c549750b1049309",
+        "bazelrio_org_wpilib_wpimath_wpimath-cpp_osxuniversalstaticdebug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/wpimath/wpimath-cpp/2027.0.0-alpha-8/wpimath-cpp-2027.0.0-alpha-8-osxuniversalstaticdebug.zip",
+        sha256 = "ff56aa85d2b7e7d4db290b86662a7e4eee70a8aff89f32ade214bdbf38636776",
         build_file = "@bzlmodrio-allwpilib//private/cpp/wpimath:static.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_wpimath_wpimath-cpp_osxuniversalstaticdebug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/wpimath/wpimath-cpp/2026.2.2/wpimath-cpp-2026.2.2-osxuniversalstaticdebug.zip",
-        sha256 = "4d1c724503982ecec2bcff7dfd1e022417b58a4a21f64763f7404298d83c5ee4",
+        "bazelrio_org_wpilib_wpimath_wpimath-cpp_windowsx86-64staticdebug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/wpimath/wpimath-cpp/2027.0.0-alpha-8/wpimath-cpp-2027.0.0-alpha-8-windowsx86-64staticdebug.zip",
+        sha256 = "48741d90dd1c5c0a84904c810b8f2fe5466211de2aae7a0caffbdbe7add7eccf",
         build_file = "@bzlmodrio-allwpilib//private/cpp/wpimath:static.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_wpimath_wpimath-cpp_windowsx86-64staticdebug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/wpimath/wpimath-cpp/2026.2.2/wpimath-cpp-2026.2.2-windowsx86-64staticdebug.zip",
-        sha256 = "f57ea2f1c9a2e611d0474b6a618e9a5cc6bdcb389c371fa7b88353c75ef70963",
+        "bazelrio_org_wpilib_wpimath_wpimath-cpp_windowsarm64staticdebug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/wpimath/wpimath-cpp/2027.0.0-alpha-8/wpimath-cpp-2027.0.0-alpha-8-windowsarm64staticdebug.zip",
+        sha256 = "bef04773ed228d1df183280e283ade7c82c8e3808acfc8d174e667c7f6554e62",
         build_file = "@bzlmodrio-allwpilib//private/cpp/wpimath:static.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_wpimath_wpimath-cpp_windowsarm64staticdebug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/wpimath/wpimath-cpp/2026.2.2/wpimath-cpp-2026.2.2-windowsarm64staticdebug.zip",
-        sha256 = "9da7c2fdae0fef445b0f4d8d1207bbfe1b2ae4b665bd987901c5f8bf0e114743",
-        build_file = "@bzlmodrio-allwpilib//private/cpp/wpimath:static.BUILD.bazel",
-    )
-    maybe(
-        http_archive,
-        "bazelrio_edu_wpi_first_wpimath_wpimath-cpp_linuxathena",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/wpimath/wpimath-cpp/2026.2.2/wpimath-cpp-2026.2.2-linuxathena.zip",
-        sha256 = "de05d9ab4b9768210f81a570def69ebacb3474de5138d1a59fe92327ca09cc09",
+        "bazelrio_org_wpilib_wpimath_wpimath-cpp_linuxsystemcore",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/wpimath/wpimath-cpp/2027.0.0-alpha-8/wpimath-cpp-2027.0.0-alpha-8-linuxsystemcore.zip",
+        sha256 = "67bbc01b67e2a0cf6f3d4d75ea408f84930fb7e63efad1ade3ae06e3e199f016",
         build_file = "@bzlmodrio-allwpilib//private/cpp/wpimath:shared.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_wpimath_wpimath-cpp_linuxathenastatic",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/wpimath/wpimath-cpp/2026.2.2/wpimath-cpp-2026.2.2-linuxathenastatic.zip",
-        sha256 = "9e5642638f6eda94ec02a151e8c9cf83536d0da2f490c23ef91e1e3bcc51de90",
+        "bazelrio_org_wpilib_wpimath_wpimath-cpp_linuxsystemcorestatic",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/wpimath/wpimath-cpp/2027.0.0-alpha-8/wpimath-cpp-2027.0.0-alpha-8-linuxsystemcorestatic.zip",
+        sha256 = "3a0306a359a2eceb596e600e780c8b114104da01d5bedaac667f71f20128f106",
         build_file = "@bzlmodrio-allwpilib//private/cpp/wpimath:static.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_wpimath_wpimath-cpp_linuxathenadebug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/wpimath/wpimath-cpp/2026.2.2/wpimath-cpp-2026.2.2-linuxathenadebug.zip",
-        sha256 = "9eaab03ebc207b36e1d4a91904c47664c2d9ef5fd623ceb39f0fcbdf74da346b",
+        "bazelrio_org_wpilib_wpimath_wpimath-cpp_linuxsystemcoredebug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/wpimath/wpimath-cpp/2027.0.0-alpha-8/wpimath-cpp-2027.0.0-alpha-8-linuxsystemcoredebug.zip",
+        sha256 = "0d59e53a9621eab65dbc6dc8d5f4e51de7ff72913c293e0e8f3846a52b2c45ff",
         build_file = "@bzlmodrio-allwpilib//private/cpp/wpimath:shared.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_wpimath_wpimath-cpp_linuxathenastaticdebug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/wpimath/wpimath-cpp/2026.2.2/wpimath-cpp-2026.2.2-linuxathenastaticdebug.zip",
-        sha256 = "9d52208aefdb897c454f50400b5202012faa454f1a6102a8889856d13b8662b4",
+        "bazelrio_org_wpilib_wpimath_wpimath-cpp_linuxsystemcorestaticdebug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/wpimath/wpimath-cpp/2027.0.0-alpha-8/wpimath-cpp-2027.0.0-alpha-8-linuxsystemcorestaticdebug.zip",
+        sha256 = "7ebab40e72666108ea44287611c146609f2e642e58431c74b41aa30fe9afd96a",
         build_file = "@bzlmodrio-allwpilib//private/cpp/wpimath:static.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_apriltag_apriltag-cpp_headers",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/apriltag/apriltag-cpp/2026.2.2/apriltag-cpp-2026.2.2-headers.zip",
-        sha256 = "190e80b20ee46b30c7d1d737f220952d09548cca60bb48bc7f1fb0c7fdec3453",
+        "bazelrio_org_wpilib_apriltag_apriltag-cpp_headers",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/apriltag/apriltag-cpp/2027.0.0-alpha-8/apriltag-cpp-2027.0.0-alpha-8-headers.zip",
+        sha256 = "a8fc361c417d9318b0aeaf5df903aa0883560e26153cda96bdb0ae65756dec76",
         build_file_content = cc_library_headers,
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_apriltag_apriltag-cpp_sources",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/apriltag/apriltag-cpp/2026.2.2/apriltag-cpp-2026.2.2-sources.zip",
-        sha256 = "b118a288eab2eaaeaa195be2083e5365b57dfce23c37262212b3c9e02b1256e9",
+        "bazelrio_org_wpilib_apriltag_apriltag-cpp_sources",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/apriltag/apriltag-cpp/2027.0.0-alpha-8/apriltag-cpp-2027.0.0-alpha-8-sources.zip",
+        sha256 = "c9e3f1942635c1f5f688bcc9ed0564c9ca94b629e2b8ced0401f290b9fa43e04",
         build_file_content = cc_library_sources,
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_apriltag_apriltag-cpp_linuxarm32",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/apriltag/apriltag-cpp/2026.2.2/apriltag-cpp-2026.2.2-linuxarm32.zip",
-        sha256 = "db39f6d8435470bd905876e32d0c0bc4def7da520eb695264d49818491fdeee2",
+        "bazelrio_org_wpilib_apriltag_apriltag-cpp_linuxarm64",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/apriltag/apriltag-cpp/2027.0.0-alpha-8/apriltag-cpp-2027.0.0-alpha-8-linuxarm64.zip",
+        sha256 = "f8d3dacd5db7bb1ac9ebd9506610e4d659fc3aab7390d0d4dabcd9d42caa3d04",
         build_file = "@bzlmodrio-allwpilib//private/cpp/apriltag:shared.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_apriltag_apriltag-cpp_linuxarm64",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/apriltag/apriltag-cpp/2026.2.2/apriltag-cpp-2026.2.2-linuxarm64.zip",
-        sha256 = "d51162ca09960145563f185fdec8516b822052ba6fb0a800cb84faddb1cb2500",
+        "bazelrio_org_wpilib_apriltag_apriltag-cpp_linuxx86-64",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/apriltag/apriltag-cpp/2027.0.0-alpha-8/apriltag-cpp-2027.0.0-alpha-8-linuxx86-64.zip",
+        sha256 = "da437202de8778525f00ab3ef54ddf91b193d4bbd4361b9c6fd26277ed09ad3a",
         build_file = "@bzlmodrio-allwpilib//private/cpp/apriltag:shared.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_apriltag_apriltag-cpp_linuxx86-64",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/apriltag/apriltag-cpp/2026.2.2/apriltag-cpp-2026.2.2-linuxx86-64.zip",
-        sha256 = "3792243c61f8e9c83861e3a94973352ef2ca264f2a954c67624f98022b11ace6",
-        build_file = "@bzlmodrio-allwpilib//private/cpp/apriltag:shared.BUILD.bazel",
-    )
-    maybe(
-        http_archive,
-        "bazelrio_edu_wpi_first_apriltag_apriltag-cpp_osxuniversal",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/apriltag/apriltag-cpp/2026.2.2/apriltag-cpp-2026.2.2-osxuniversal.zip",
-        sha256 = "6454243a9db1df5e8b2ced99fbf704205db677eaaef0db2b350e4a42ef6df916",
+        "bazelrio_org_wpilib_apriltag_apriltag-cpp_osxuniversal",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/apriltag/apriltag-cpp/2027.0.0-alpha-8/apriltag-cpp-2027.0.0-alpha-8-osxuniversal.zip",
+        sha256 = "6c441f57d33e43ab85dd5f1091ca8a7ece8c89dae95322aa61a4d3eb3edc0e12",
         build_file = "@bzlmodrio-allwpilib//private/cpp/apriltag:shared.BUILD.bazel",
         patch_cmds = [
             "install_name_tool -id @rpath/libapriltag.dylib osx/universal/shared/libapriltag.dylib",
+            "install_name_tool -change libtelemetry.dylib @rpath/libtelemetry.dylib osx/universal/shared/libapriltag.dylib",
+            "install_name_tool -change libtunables.dylib @rpath/libtunables.dylib osx/universal/shared/libapriltag.dylib",
             "install_name_tool -change libwpimath.dylib @rpath/libwpimath.dylib osx/universal/shared/libapriltag.dylib",
             "install_name_tool -change libwpiutil.dylib @rpath/libwpiutil.dylib osx/universal/shared/libapriltag.dylib",
         ],
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_apriltag_apriltag-cpp_windowsx86-64",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/apriltag/apriltag-cpp/2026.2.2/apriltag-cpp-2026.2.2-windowsx86-64.zip",
-        sha256 = "a5aefcde9a716abd95e49685e1ad022c5e830d5d2a5baa0cd24f102969599c23",
+        "bazelrio_org_wpilib_apriltag_apriltag-cpp_windowsx86-64",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/apriltag/apriltag-cpp/2027.0.0-alpha-8/apriltag-cpp-2027.0.0-alpha-8-windowsx86-64.zip",
+        sha256 = "fa0e31e4defd511277e8934686a0556b9157019dd3a79be0cb70a684947deecd",
         build_file = "@bzlmodrio-allwpilib//private/cpp/apriltag:shared.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_apriltag_apriltag-cpp_windowsarm64",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/apriltag/apriltag-cpp/2026.2.2/apriltag-cpp-2026.2.2-windowsarm64.zip",
-        sha256 = "fa4d2c4289ac864171f9db82484a1336d322e74045b5b961a2cb2fb73f13730c",
+        "bazelrio_org_wpilib_apriltag_apriltag-cpp_windowsarm64",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/apriltag/apriltag-cpp/2027.0.0-alpha-8/apriltag-cpp-2027.0.0-alpha-8-windowsarm64.zip",
+        sha256 = "f97aea6eaca577e3409d5f1f48878e9ee51b7455bb76ff9a51c169bc02af0707",
         build_file = "@bzlmodrio-allwpilib//private/cpp/apriltag:shared.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_apriltag_apriltag-cpp_linuxarm32static",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/apriltag/apriltag-cpp/2026.2.2/apriltag-cpp-2026.2.2-linuxarm32static.zip",
-        sha256 = "16c0ddb3103665a247a28ccb6a3a4b87727383b25dc1005d03d8a44716780ecf",
+        "bazelrio_org_wpilib_apriltag_apriltag-cpp_linuxarm64static",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/apriltag/apriltag-cpp/2027.0.0-alpha-8/apriltag-cpp-2027.0.0-alpha-8-linuxarm64static.zip",
+        sha256 = "11d20e6462ec75054ee1d5cd1c483f6271c1f591f196e2bd1f209a9e8e08d5d8",
         build_file = "@bzlmodrio-allwpilib//private/cpp/apriltag:static.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_apriltag_apriltag-cpp_linuxarm64static",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/apriltag/apriltag-cpp/2026.2.2/apriltag-cpp-2026.2.2-linuxarm64static.zip",
-        sha256 = "8e0c29bed25d6bcdf9a3ae76563b14f5592840c8bf32ef170499723b202f20b1",
+        "bazelrio_org_wpilib_apriltag_apriltag-cpp_linuxx86-64static",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/apriltag/apriltag-cpp/2027.0.0-alpha-8/apriltag-cpp-2027.0.0-alpha-8-linuxx86-64static.zip",
+        sha256 = "7458e5c8c9e645c98c13433a1849ec101a67b596e9b331e91ab6da69ece61bc3",
         build_file = "@bzlmodrio-allwpilib//private/cpp/apriltag:static.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_apriltag_apriltag-cpp_linuxx86-64static",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/apriltag/apriltag-cpp/2026.2.2/apriltag-cpp-2026.2.2-linuxx86-64static.zip",
-        sha256 = "ae5287c53efcece0ec03937cef022124688c27a114f5248e71b6af3109fbd8cc",
+        "bazelrio_org_wpilib_apriltag_apriltag-cpp_osxuniversalstatic",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/apriltag/apriltag-cpp/2027.0.0-alpha-8/apriltag-cpp-2027.0.0-alpha-8-osxuniversalstatic.zip",
+        sha256 = "cef1199b411b7ac82c0d90ef8a6207431c9fece5e2e3fb2663a0b5f941be7d5a",
         build_file = "@bzlmodrio-allwpilib//private/cpp/apriltag:static.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_apriltag_apriltag-cpp_osxuniversalstatic",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/apriltag/apriltag-cpp/2026.2.2/apriltag-cpp-2026.2.2-osxuniversalstatic.zip",
-        sha256 = "9b5e24f75ae966b328274d2ca2d07beacbb83120cd462715b99d2e39729deda6",
+        "bazelrio_org_wpilib_apriltag_apriltag-cpp_windowsx86-64static",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/apriltag/apriltag-cpp/2027.0.0-alpha-8/apriltag-cpp-2027.0.0-alpha-8-windowsx86-64static.zip",
+        sha256 = "bf152836d9bdd9e0e2ade3f42078d6297d909e7e690054607ce8b027f119b08e",
         build_file = "@bzlmodrio-allwpilib//private/cpp/apriltag:static.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_apriltag_apriltag-cpp_windowsx86-64static",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/apriltag/apriltag-cpp/2026.2.2/apriltag-cpp-2026.2.2-windowsx86-64static.zip",
-        sha256 = "53afe97dd1a9a489754b5c85a0f45eca2fd7f519a2457419c13e714f4e5949a1",
+        "bazelrio_org_wpilib_apriltag_apriltag-cpp_windowsarm64static",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/apriltag/apriltag-cpp/2027.0.0-alpha-8/apriltag-cpp-2027.0.0-alpha-8-windowsarm64static.zip",
+        sha256 = "6718c9eca4e5379243cc82ec554a238f0743d9fabeb8bb40c28d1f90680c5cd7",
         build_file = "@bzlmodrio-allwpilib//private/cpp/apriltag:static.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_apriltag_apriltag-cpp_windowsarm64static",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/apriltag/apriltag-cpp/2026.2.2/apriltag-cpp-2026.2.2-windowsarm64static.zip",
-        sha256 = "f17b20f33cb4ec01c4974dd4d2c4756db65ea8519543baa3e69fe071abc19db8",
-        build_file = "@bzlmodrio-allwpilib//private/cpp/apriltag:static.BUILD.bazel",
-    )
-    maybe(
-        http_archive,
-        "bazelrio_edu_wpi_first_apriltag_apriltag-cpp_linuxarm32debug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/apriltag/apriltag-cpp/2026.2.2/apriltag-cpp-2026.2.2-linuxarm32debug.zip",
-        sha256 = "706e9a545087927c9496296091ea4ad0b2e7ab0b7486d8d811ca80431f73c519",
+        "bazelrio_org_wpilib_apriltag_apriltag-cpp_linuxarm64debug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/apriltag/apriltag-cpp/2027.0.0-alpha-8/apriltag-cpp-2027.0.0-alpha-8-linuxarm64debug.zip",
+        sha256 = "37444b512b3a98fa495c7d048b563ceb9955d00c3be01a5523734d7546495297",
         build_file = "@bzlmodrio-allwpilib//private/cpp/apriltag:shared.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_apriltag_apriltag-cpp_linuxarm64debug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/apriltag/apriltag-cpp/2026.2.2/apriltag-cpp-2026.2.2-linuxarm64debug.zip",
-        sha256 = "ee13c2227260580127aba46f10101867bfdd99896bed1539fbdd424354fd44f5",
+        "bazelrio_org_wpilib_apriltag_apriltag-cpp_linuxx86-64debug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/apriltag/apriltag-cpp/2027.0.0-alpha-8/apriltag-cpp-2027.0.0-alpha-8-linuxx86-64debug.zip",
+        sha256 = "7cc5cbae846bd401760f721f591106d239606cae2158485e6f217570f9cfde55",
         build_file = "@bzlmodrio-allwpilib//private/cpp/apriltag:shared.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_apriltag_apriltag-cpp_linuxx86-64debug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/apriltag/apriltag-cpp/2026.2.2/apriltag-cpp-2026.2.2-linuxx86-64debug.zip",
-        sha256 = "9345c7ddc279a71296e24fc07b2d7b80f32a3f530a86da9a4806070d626ab369",
-        build_file = "@bzlmodrio-allwpilib//private/cpp/apriltag:shared.BUILD.bazel",
-    )
-    maybe(
-        http_archive,
-        "bazelrio_edu_wpi_first_apriltag_apriltag-cpp_osxuniversaldebug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/apriltag/apriltag-cpp/2026.2.2/apriltag-cpp-2026.2.2-osxuniversaldebug.zip",
-        sha256 = "9d138170f009c1ea638142de009a144d4d3631b5c8bd9cadd7a9c4b1e4d9bb4e",
+        "bazelrio_org_wpilib_apriltag_apriltag-cpp_osxuniversaldebug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/apriltag/apriltag-cpp/2027.0.0-alpha-8/apriltag-cpp-2027.0.0-alpha-8-osxuniversaldebug.zip",
+        sha256 = "1d553b52c988f80ec718f4a5efb1df9962ad6894ab4efc92187091e3996403f7",
         build_file = "@bzlmodrio-allwpilib//private/cpp/apriltag:shared.BUILD.bazel",
         patch_cmds = [
             "install_name_tool -id @rpath/libapriltag.dylib osx/universal/shared/libapriltag.dylib",
+            "install_name_tool -change libtelemetry.dylib @rpath/libtelemetry.dylib osx/universal/shared/libapriltag.dylib",
+            "install_name_tool -change libtunables.dylib @rpath/libtunables.dylib osx/universal/shared/libapriltag.dylib",
             "install_name_tool -change libwpimath.dylib @rpath/libwpimath.dylib osx/universal/shared/libapriltag.dylib",
             "install_name_tool -change libwpiutil.dylib @rpath/libwpiutil.dylib osx/universal/shared/libapriltag.dylib",
         ],
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_apriltag_apriltag-cpp_windowsx86-64debug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/apriltag/apriltag-cpp/2026.2.2/apriltag-cpp-2026.2.2-windowsx86-64debug.zip",
-        sha256 = "ca7761a3d057ec623caba6ff6f7195d9e5e432388617f4e3bb6fc93462ad743d",
+        "bazelrio_org_wpilib_apriltag_apriltag-cpp_windowsx86-64debug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/apriltag/apriltag-cpp/2027.0.0-alpha-8/apriltag-cpp-2027.0.0-alpha-8-windowsx86-64debug.zip",
+        sha256 = "033e2306a292dff06be631840532055a5a56e0cf0bdfbda89d56c632641b14fa",
         build_file = "@bzlmodrio-allwpilib//private/cpp/apriltag:shared.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_apriltag_apriltag-cpp_windowsarm64debug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/apriltag/apriltag-cpp/2026.2.2/apriltag-cpp-2026.2.2-windowsarm64debug.zip",
-        sha256 = "d279a56d57357d1cf3335d441c0969eb19786caeb231f9256f78332212132ffe",
+        "bazelrio_org_wpilib_apriltag_apriltag-cpp_windowsarm64debug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/apriltag/apriltag-cpp/2027.0.0-alpha-8/apriltag-cpp-2027.0.0-alpha-8-windowsarm64debug.zip",
+        sha256 = "c49c7a98b0d98f92ac334cb7fd13ec92e7fb0b9520d6f95551e7f0f12264fcc0",
         build_file = "@bzlmodrio-allwpilib//private/cpp/apriltag:shared.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_apriltag_apriltag-cpp_linuxarm32staticdebug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/apriltag/apriltag-cpp/2026.2.2/apriltag-cpp-2026.2.2-linuxarm32staticdebug.zip",
-        sha256 = "d0602b98b8a64605c70267568ee77a0931123a581a487a6ac796c78ab62055f9",
+        "bazelrio_org_wpilib_apriltag_apriltag-cpp_linuxarm64staticdebug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/apriltag/apriltag-cpp/2027.0.0-alpha-8/apriltag-cpp-2027.0.0-alpha-8-linuxarm64staticdebug.zip",
+        sha256 = "535873d046425b0a9e83d0d08577560d32c23a25c309c2bf7beb5ee902716a5c",
         build_file = "@bzlmodrio-allwpilib//private/cpp/apriltag:static.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_apriltag_apriltag-cpp_linuxarm64staticdebug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/apriltag/apriltag-cpp/2026.2.2/apriltag-cpp-2026.2.2-linuxarm64staticdebug.zip",
-        sha256 = "56ac368bfbf5bc13277a956e184af19fcaa2cac2cafdbf4239dfc50aefe4a8bb",
+        "bazelrio_org_wpilib_apriltag_apriltag-cpp_linuxx86-64staticdebug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/apriltag/apriltag-cpp/2027.0.0-alpha-8/apriltag-cpp-2027.0.0-alpha-8-linuxx86-64staticdebug.zip",
+        sha256 = "183a8a3e44de2405c376e3a5578a3b805c69169d0cf5a3884d6216a104606545",
         build_file = "@bzlmodrio-allwpilib//private/cpp/apriltag:static.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_apriltag_apriltag-cpp_linuxx86-64staticdebug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/apriltag/apriltag-cpp/2026.2.2/apriltag-cpp-2026.2.2-linuxx86-64staticdebug.zip",
-        sha256 = "81409dd8685fdcfd175fadfb783849732c803a7f51eb8a7998553871a9792040",
+        "bazelrio_org_wpilib_apriltag_apriltag-cpp_osxuniversalstaticdebug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/apriltag/apriltag-cpp/2027.0.0-alpha-8/apriltag-cpp-2027.0.0-alpha-8-osxuniversalstaticdebug.zip",
+        sha256 = "55ace3dfa297ad9a8f8d21fa77ddd221f7798177855dfaf459451774eed6f9d1",
         build_file = "@bzlmodrio-allwpilib//private/cpp/apriltag:static.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_apriltag_apriltag-cpp_osxuniversalstaticdebug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/apriltag/apriltag-cpp/2026.2.2/apriltag-cpp-2026.2.2-osxuniversalstaticdebug.zip",
-        sha256 = "57dbc65f4ede8b86ef4bf63cca8b2a7f680ab1733c4f308caf727dd6ba4592ec",
+        "bazelrio_org_wpilib_apriltag_apriltag-cpp_windowsx86-64staticdebug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/apriltag/apriltag-cpp/2027.0.0-alpha-8/apriltag-cpp-2027.0.0-alpha-8-windowsx86-64staticdebug.zip",
+        sha256 = "f47d3a73e8bef06587940af7a33dacfd3ffcea97d70d13cb518a0db2d42f1b0a",
         build_file = "@bzlmodrio-allwpilib//private/cpp/apriltag:static.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_apriltag_apriltag-cpp_windowsx86-64staticdebug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/apriltag/apriltag-cpp/2026.2.2/apriltag-cpp-2026.2.2-windowsx86-64staticdebug.zip",
-        sha256 = "28e421dc5ea2c5e67e1c5acb4924c47950f310ac149dd0ecd4238a8fd9a60df0",
+        "bazelrio_org_wpilib_apriltag_apriltag-cpp_windowsarm64staticdebug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/apriltag/apriltag-cpp/2027.0.0-alpha-8/apriltag-cpp-2027.0.0-alpha-8-windowsarm64staticdebug.zip",
+        sha256 = "810c91d4836ea16b9715f316ad5ce9923b1bad0d37b9ce0ae2b6776824d89dbe",
         build_file = "@bzlmodrio-allwpilib//private/cpp/apriltag:static.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_apriltag_apriltag-cpp_windowsarm64staticdebug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/apriltag/apriltag-cpp/2026.2.2/apriltag-cpp-2026.2.2-windowsarm64staticdebug.zip",
-        sha256 = "c0ccbf406e207a0bd04c139f90c4e4a756c25dddb7e1bc4efe9236ce29614958",
-        build_file = "@bzlmodrio-allwpilib//private/cpp/apriltag:static.BUILD.bazel",
-    )
-    maybe(
-        http_archive,
-        "bazelrio_edu_wpi_first_apriltag_apriltag-cpp_linuxathena",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/apriltag/apriltag-cpp/2026.2.2/apriltag-cpp-2026.2.2-linuxathena.zip",
-        sha256 = "babe72db946d961596b9705e276dddb1075b28ff4bb4bee528694ff1b44eda68",
+        "bazelrio_org_wpilib_apriltag_apriltag-cpp_linuxsystemcore",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/apriltag/apriltag-cpp/2027.0.0-alpha-8/apriltag-cpp-2027.0.0-alpha-8-linuxsystemcore.zip",
+        sha256 = "2f14bd4801beaa6ee7acf932342b9a32ea69a2f8d014b5bacce491c702eaec90",
         build_file = "@bzlmodrio-allwpilib//private/cpp/apriltag:shared.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_apriltag_apriltag-cpp_linuxathenastatic",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/apriltag/apriltag-cpp/2026.2.2/apriltag-cpp-2026.2.2-linuxathenastatic.zip",
-        sha256 = "15d3dbcd0d3b7cfb2272684cc33db98bde36e4cc9548f63bac7a7d0e16cdd78e",
+        "bazelrio_org_wpilib_apriltag_apriltag-cpp_linuxsystemcorestatic",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/apriltag/apriltag-cpp/2027.0.0-alpha-8/apriltag-cpp-2027.0.0-alpha-8-linuxsystemcorestatic.zip",
+        sha256 = "8eb9a12b32c1b59f33480f91eab3d648af791b8deb3f9b6872b83b7d92cf881c",
         build_file = "@bzlmodrio-allwpilib//private/cpp/apriltag:static.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_apriltag_apriltag-cpp_linuxathenadebug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/apriltag/apriltag-cpp/2026.2.2/apriltag-cpp-2026.2.2-linuxathenadebug.zip",
-        sha256 = "dbec5671ab9944fe017b00c1355cd56f60b7ed76c12308d51c082a58b4261433",
+        "bazelrio_org_wpilib_apriltag_apriltag-cpp_linuxsystemcoredebug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/apriltag/apriltag-cpp/2027.0.0-alpha-8/apriltag-cpp-2027.0.0-alpha-8-linuxsystemcoredebug.zip",
+        sha256 = "069f342d3a5f641819032d0b4970ecb443910fcf49c3b577127735f249fe2dc4",
         build_file = "@bzlmodrio-allwpilib//private/cpp/apriltag:shared.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_apriltag_apriltag-cpp_linuxathenastaticdebug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/apriltag/apriltag-cpp/2026.2.2/apriltag-cpp-2026.2.2-linuxathenastaticdebug.zip",
-        sha256 = "cf836691b7d0a28201b4c8d2d3778ba0604cafa839f1c1f26aaa905007847170",
+        "bazelrio_org_wpilib_apriltag_apriltag-cpp_linuxsystemcorestaticdebug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/apriltag/apriltag-cpp/2027.0.0-alpha-8/apriltag-cpp-2027.0.0-alpha-8-linuxsystemcorestaticdebug.zip",
+        sha256 = "dce9cd2467ae0cd35c926857b7fbb0694528dbc0c0388699e5de742bdf7ec330",
         build_file = "@bzlmodrio-allwpilib//private/cpp/apriltag:static.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_hal_hal-cpp_headers",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/hal/hal-cpp/2026.2.2/hal-cpp-2026.2.2-headers.zip",
-        sha256 = "41799bcd07cb2d426ff3630bdf6e6e8e781b98c8329ca4ce19291f69ae6f4a9f",
+        "bazelrio_org_wpilib_fields_fields-cpp_headers",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/fields/fields-cpp/2027.0.0-alpha-8/fields-cpp-2027.0.0-alpha-8-headers.zip",
+        sha256 = "75caeeacd5d602b4fc78342b4ac7abd8e61de474f2e6533ac2fdf4c03d594113",
         build_file_content = cc_library_headers,
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_hal_hal-cpp_sources",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/hal/hal-cpp/2026.2.2/hal-cpp-2026.2.2-sources.zip",
-        sha256 = "0390707bce46c8c18d72b8def6d2c2224275cabbc53b53a9c7e8da2f0027a7c8",
+        "bazelrio_org_wpilib_fields_fields-cpp_sources",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/fields/fields-cpp/2027.0.0-alpha-8/fields-cpp-2027.0.0-alpha-8-sources.zip",
+        sha256 = "6d0e8c71be857d68dbfbfbd8a6a3e21cd2f71f6fad769695094fea0d552122ec",
         build_file_content = cc_library_sources,
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_hal_hal-cpp_linuxarm32",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/hal/hal-cpp/2026.2.2/hal-cpp-2026.2.2-linuxarm32.zip",
-        sha256 = "8343198908ab7a6c8f3ecf4619b2762d377ec3515194cbeca80408f7e188e9da",
-        build_file = "@bzlmodrio-allwpilib//private/cpp/hal:shared.BUILD.bazel",
+        "bazelrio_org_wpilib_fields_fields-cpp_linuxarm64",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/fields/fields-cpp/2027.0.0-alpha-8/fields-cpp-2027.0.0-alpha-8-linuxarm64.zip",
+        sha256 = "3eb3edbc81dc15c45fae11828df7144888caa4862f71ade76ff0bace12383adf",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/fields:shared.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_hal_hal-cpp_linuxarm64",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/hal/hal-cpp/2026.2.2/hal-cpp-2026.2.2-linuxarm64.zip",
-        sha256 = "d296c4e8bdc483f1b3ea139c7924a97187812a0fce38bc0b2b708cb3fe3d08b9",
-        build_file = "@bzlmodrio-allwpilib//private/cpp/hal:shared.BUILD.bazel",
+        "bazelrio_org_wpilib_fields_fields-cpp_linuxx86-64",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/fields/fields-cpp/2027.0.0-alpha-8/fields-cpp-2027.0.0-alpha-8-linuxx86-64.zip",
+        sha256 = "e7fa67c3a6d407c50a6b918ec9d848f311f5b1dbf708063f0a85b34e1cdfd417",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/fields:shared.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_hal_hal-cpp_linuxx86-64",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/hal/hal-cpp/2026.2.2/hal-cpp-2026.2.2-linuxx86-64.zip",
-        sha256 = "facccba12d3a58cc845afa914510f744a73f2318a2eddea8af3f5c1350b6bfef",
-        build_file = "@bzlmodrio-allwpilib//private/cpp/hal:shared.BUILD.bazel",
-    )
-    maybe(
-        http_archive,
-        "bazelrio_edu_wpi_first_hal_hal-cpp_osxuniversal",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/hal/hal-cpp/2026.2.2/hal-cpp-2026.2.2-osxuniversal.zip",
-        sha256 = "c1b0be3f6167cc3acf8a3fcb45a6f67483674aa4d5bcf40130a448a150f7f767",
-        build_file = "@bzlmodrio-allwpilib//private/cpp/hal:shared.BUILD.bazel",
+        "bazelrio_org_wpilib_fields_fields-cpp_osxuniversal",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/fields/fields-cpp/2027.0.0-alpha-8/fields-cpp-2027.0.0-alpha-8-osxuniversal.zip",
+        sha256 = "77bb7829c708c7e21f2c337daf9cc4591242a2c4df076ecd8448418e26a30aaf",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/fields:shared.BUILD.bazel",
         patch_cmds = [
-            "install_name_tool -id @rpath/libwpiHal.dylib osx/universal/shared/libwpiHal.dylib",
-            "install_name_tool -change libwpiutil.dylib @rpath/libwpiutil.dylib osx/universal/shared/libwpiHal.dylib",
+            "install_name_tool -id @rpath/libfields.dylib osx/universal/shared/libfields.dylib",
+            "install_name_tool -change libtelemetry.dylib @rpath/libtelemetry.dylib osx/universal/shared/libfields.dylib",
+            "install_name_tool -change libtunables.dylib @rpath/libtunables.dylib osx/universal/shared/libfields.dylib",
+            "install_name_tool -change libwpimath.dylib @rpath/libwpimath.dylib osx/universal/shared/libfields.dylib",
+            "install_name_tool -change libwpiutil.dylib @rpath/libwpiutil.dylib osx/universal/shared/libfields.dylib",
         ],
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_hal_hal-cpp_windowsx86-64",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/hal/hal-cpp/2026.2.2/hal-cpp-2026.2.2-windowsx86-64.zip",
-        sha256 = "2a52ff9f1bc4e7ad4c6e271b293eb7359f70730dbebc03fd7f7696e42692dbf5",
-        build_file = "@bzlmodrio-allwpilib//private/cpp/hal:shared.BUILD.bazel",
+        "bazelrio_org_wpilib_fields_fields-cpp_windowsx86-64",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/fields/fields-cpp/2027.0.0-alpha-8/fields-cpp-2027.0.0-alpha-8-windowsx86-64.zip",
+        sha256 = "187a8e7531cb95d56c2880bb0a60a0d9f6a81b2e93a6eb4561446622e7f8a5c1",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/fields:shared.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_hal_hal-cpp_windowsarm64",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/hal/hal-cpp/2026.2.2/hal-cpp-2026.2.2-windowsarm64.zip",
-        sha256 = "6a60865744a30cb3799a861fda1463a618541b8e790d12c49f5c3a952aff4724",
-        build_file = "@bzlmodrio-allwpilib//private/cpp/hal:shared.BUILD.bazel",
+        "bazelrio_org_wpilib_fields_fields-cpp_windowsarm64",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/fields/fields-cpp/2027.0.0-alpha-8/fields-cpp-2027.0.0-alpha-8-windowsarm64.zip",
+        sha256 = "05be6c9f05f2deab8ea1efefa865bd8fbe4af0d2d94d9670e04f924fbe06db3f",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/fields:shared.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_hal_hal-cpp_linuxarm32static",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/hal/hal-cpp/2026.2.2/hal-cpp-2026.2.2-linuxarm32static.zip",
-        sha256 = "63740843cd5c64bc8162c85ec6ecd3a1ab658d7b9a62f1ffe3c80bf1b28e0d5f",
-        build_file = "@bzlmodrio-allwpilib//private/cpp/hal:static.BUILD.bazel",
+        "bazelrio_org_wpilib_fields_fields-cpp_linuxarm64static",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/fields/fields-cpp/2027.0.0-alpha-8/fields-cpp-2027.0.0-alpha-8-linuxarm64static.zip",
+        sha256 = "82d7e5f64cb60aa4d276d89e1bb4bdf68f26df7bd74ea24f41c6095e097a2b46",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/fields:static.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_hal_hal-cpp_linuxarm64static",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/hal/hal-cpp/2026.2.2/hal-cpp-2026.2.2-linuxarm64static.zip",
-        sha256 = "f61038c6fae77a20ccbbb16eb634cd1e33e82b3ea545f0da96dd8de2573c2790",
-        build_file = "@bzlmodrio-allwpilib//private/cpp/hal:static.BUILD.bazel",
+        "bazelrio_org_wpilib_fields_fields-cpp_linuxx86-64static",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/fields/fields-cpp/2027.0.0-alpha-8/fields-cpp-2027.0.0-alpha-8-linuxx86-64static.zip",
+        sha256 = "1cd4ee5a6d58775098cc70b0db7a7af8d8a22d013db653310d670123ebf81d4a",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/fields:static.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_hal_hal-cpp_linuxx86-64static",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/hal/hal-cpp/2026.2.2/hal-cpp-2026.2.2-linuxx86-64static.zip",
-        sha256 = "3ddf5224d65ac4875f013214c968028863006713ccec68ff6319ddb8464f0cad",
-        build_file = "@bzlmodrio-allwpilib//private/cpp/hal:static.BUILD.bazel",
+        "bazelrio_org_wpilib_fields_fields-cpp_osxuniversalstatic",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/fields/fields-cpp/2027.0.0-alpha-8/fields-cpp-2027.0.0-alpha-8-osxuniversalstatic.zip",
+        sha256 = "c5d03349c132e676fc3b4c35e75aeea505f1c877ba8cee34ab62de4e49150c22",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/fields:static.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_hal_hal-cpp_osxuniversalstatic",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/hal/hal-cpp/2026.2.2/hal-cpp-2026.2.2-osxuniversalstatic.zip",
-        sha256 = "5f316be568cdac437b024dd965b7c18a1ba6feff00cd8dccb1f28374faa56ada",
-        build_file = "@bzlmodrio-allwpilib//private/cpp/hal:static.BUILD.bazel",
+        "bazelrio_org_wpilib_fields_fields-cpp_windowsx86-64static",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/fields/fields-cpp/2027.0.0-alpha-8/fields-cpp-2027.0.0-alpha-8-windowsx86-64static.zip",
+        sha256 = "819f9207e32208f6e573c6657c92982caee6a0f083b83b0c1925a9759595effa",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/fields:static.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_hal_hal-cpp_windowsx86-64static",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/hal/hal-cpp/2026.2.2/hal-cpp-2026.2.2-windowsx86-64static.zip",
-        sha256 = "d05c491f2f31b99025acc34c5fa9a41143da112345c33ffe04c693ddf8d813d3",
-        build_file = "@bzlmodrio-allwpilib//private/cpp/hal:static.BUILD.bazel",
+        "bazelrio_org_wpilib_fields_fields-cpp_windowsarm64static",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/fields/fields-cpp/2027.0.0-alpha-8/fields-cpp-2027.0.0-alpha-8-windowsarm64static.zip",
+        sha256 = "1d829cc9855f26643bc08302b907a1c6bf954433d690313607ce4399fc8561dd",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/fields:static.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_hal_hal-cpp_windowsarm64static",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/hal/hal-cpp/2026.2.2/hal-cpp-2026.2.2-windowsarm64static.zip",
-        sha256 = "585e24e098f05b693750b147e0e6e265c2e9d4ab811cbc00df019522e0c83ea7",
-        build_file = "@bzlmodrio-allwpilib//private/cpp/hal:static.BUILD.bazel",
+        "bazelrio_org_wpilib_fields_fields-cpp_linuxarm64debug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/fields/fields-cpp/2027.0.0-alpha-8/fields-cpp-2027.0.0-alpha-8-linuxarm64debug.zip",
+        sha256 = "f4a27ef9173c4f63946918b926bc82193d7e00a1c71fdd0ab0863fd074c91914",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/fields:shared.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_hal_hal-cpp_linuxarm32debug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/hal/hal-cpp/2026.2.2/hal-cpp-2026.2.2-linuxarm32debug.zip",
-        sha256 = "fc03db0694ea4f8c105569be100b56278953db08efc5b68e90affe7b9f256c2a",
-        build_file = "@bzlmodrio-allwpilib//private/cpp/hal:shared.BUILD.bazel",
+        "bazelrio_org_wpilib_fields_fields-cpp_linuxx86-64debug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/fields/fields-cpp/2027.0.0-alpha-8/fields-cpp-2027.0.0-alpha-8-linuxx86-64debug.zip",
+        sha256 = "08dbeb884a95833afafdd0a83f789fdf159440a16536792162f188f66eabe4ba",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/fields:shared.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_hal_hal-cpp_linuxarm64debug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/hal/hal-cpp/2026.2.2/hal-cpp-2026.2.2-linuxarm64debug.zip",
-        sha256 = "e2040b26bd0289fe6800099c5696fb70b743898cfe41c4c469267105f81987d1",
-        build_file = "@bzlmodrio-allwpilib//private/cpp/hal:shared.BUILD.bazel",
-    )
-    maybe(
-        http_archive,
-        "bazelrio_edu_wpi_first_hal_hal-cpp_linuxx86-64debug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/hal/hal-cpp/2026.2.2/hal-cpp-2026.2.2-linuxx86-64debug.zip",
-        sha256 = "1463cff0edff239601d3d402e5e44c67f1d7c32797f01227234ad18fa4979443",
-        build_file = "@bzlmodrio-allwpilib//private/cpp/hal:shared.BUILD.bazel",
-    )
-    maybe(
-        http_archive,
-        "bazelrio_edu_wpi_first_hal_hal-cpp_osxuniversaldebug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/hal/hal-cpp/2026.2.2/hal-cpp-2026.2.2-osxuniversaldebug.zip",
-        sha256 = "8ff3b72828cfc8336428980ba5fe411f07b2ecbfef3b045c6a436aa6d4ba35bd",
-        build_file = "@bzlmodrio-allwpilib//private/cpp/hal:shared.BUILD.bazel",
+        "bazelrio_org_wpilib_fields_fields-cpp_osxuniversaldebug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/fields/fields-cpp/2027.0.0-alpha-8/fields-cpp-2027.0.0-alpha-8-osxuniversaldebug.zip",
+        sha256 = "33567259a49297b329605567033927b47f098c3fcbc33750e0949f72a8eb3f46",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/fields:shared.BUILD.bazel",
         patch_cmds = [
-            "install_name_tool -id @rpath/libwpiHal.dylib osx/universal/shared/libwpiHal.dylib",
-            "install_name_tool -change libwpiutil.dylib @rpath/libwpiutil.dylib osx/universal/shared/libwpiHal.dylib",
+            "install_name_tool -id @rpath/libfields.dylib osx/universal/shared/libfields.dylib",
+            "install_name_tool -change libtelemetry.dylib @rpath/libtelemetry.dylib osx/universal/shared/libfields.dylib",
+            "install_name_tool -change libtunables.dylib @rpath/libtunables.dylib osx/universal/shared/libfields.dylib",
+            "install_name_tool -change libwpimath.dylib @rpath/libwpimath.dylib osx/universal/shared/libfields.dylib",
+            "install_name_tool -change libwpiutil.dylib @rpath/libwpiutil.dylib osx/universal/shared/libfields.dylib",
         ],
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_hal_hal-cpp_windowsx86-64debug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/hal/hal-cpp/2026.2.2/hal-cpp-2026.2.2-windowsx86-64debug.zip",
-        sha256 = "90e1a07ceaceba0feff42e2b82a0d96aef5843f245a21e2c93824dc55a176d8e",
-        build_file = "@bzlmodrio-allwpilib//private/cpp/hal:shared.BUILD.bazel",
+        "bazelrio_org_wpilib_fields_fields-cpp_windowsx86-64debug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/fields/fields-cpp/2027.0.0-alpha-8/fields-cpp-2027.0.0-alpha-8-windowsx86-64debug.zip",
+        sha256 = "a2136f2e0958b23bbfcda6b67736cec051c0e3bf1f4419648c1a9d9dc8b47eed",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/fields:shared.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_hal_hal-cpp_windowsarm64debug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/hal/hal-cpp/2026.2.2/hal-cpp-2026.2.2-windowsarm64debug.zip",
-        sha256 = "7e1a5685c7713b83d523fc3ce9d4600edccc0ad8cf64ee03b33da2b129f7b881",
-        build_file = "@bzlmodrio-allwpilib//private/cpp/hal:shared.BUILD.bazel",
+        "bazelrio_org_wpilib_fields_fields-cpp_windowsarm64debug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/fields/fields-cpp/2027.0.0-alpha-8/fields-cpp-2027.0.0-alpha-8-windowsarm64debug.zip",
+        sha256 = "f47b596a76a36b5872e33f1b7927ab63f18cfbbfe7d335a3acad319fdd5dff63",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/fields:shared.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_hal_hal-cpp_linuxarm32staticdebug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/hal/hal-cpp/2026.2.2/hal-cpp-2026.2.2-linuxarm32staticdebug.zip",
-        sha256 = "a57076ee5826bd958b3e5bcc72928e9cb0e7e058c247e0c49b5790ca21baea49",
-        build_file = "@bzlmodrio-allwpilib//private/cpp/hal:static.BUILD.bazel",
+        "bazelrio_org_wpilib_fields_fields-cpp_linuxarm64staticdebug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/fields/fields-cpp/2027.0.0-alpha-8/fields-cpp-2027.0.0-alpha-8-linuxarm64staticdebug.zip",
+        sha256 = "e21d09ec1c220023d705b6ebbba85d2f7e894f3a78a8be8887479a23aba2ccc8",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/fields:static.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_hal_hal-cpp_linuxarm64staticdebug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/hal/hal-cpp/2026.2.2/hal-cpp-2026.2.2-linuxarm64staticdebug.zip",
-        sha256 = "bbc70565543fcd8dec7de04cd5390225e76f8fc0b333a5ba9fd37862a3347862",
-        build_file = "@bzlmodrio-allwpilib//private/cpp/hal:static.BUILD.bazel",
+        "bazelrio_org_wpilib_fields_fields-cpp_linuxx86-64staticdebug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/fields/fields-cpp/2027.0.0-alpha-8/fields-cpp-2027.0.0-alpha-8-linuxx86-64staticdebug.zip",
+        sha256 = "59949427a196177459da197c94ef9dc9247365eb69d3118058af3712730d5663",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/fields:static.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_hal_hal-cpp_linuxx86-64staticdebug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/hal/hal-cpp/2026.2.2/hal-cpp-2026.2.2-linuxx86-64staticdebug.zip",
-        sha256 = "a2c768858ce145b072bc7d802587dd6d246c32edb3cdc4b1a891d966f32920ee",
-        build_file = "@bzlmodrio-allwpilib//private/cpp/hal:static.BUILD.bazel",
+        "bazelrio_org_wpilib_fields_fields-cpp_osxuniversalstaticdebug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/fields/fields-cpp/2027.0.0-alpha-8/fields-cpp-2027.0.0-alpha-8-osxuniversalstaticdebug.zip",
+        sha256 = "b70c306dd3639e26a658f179030f68ed1f9f1c68489291fdb7ae4f1c40100790",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/fields:static.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_hal_hal-cpp_osxuniversalstaticdebug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/hal/hal-cpp/2026.2.2/hal-cpp-2026.2.2-osxuniversalstaticdebug.zip",
-        sha256 = "79c757561b1586ff8965c65f47e047f52774046b63f3471d472c5cda7bb9a3ee",
-        build_file = "@bzlmodrio-allwpilib//private/cpp/hal:static.BUILD.bazel",
+        "bazelrio_org_wpilib_fields_fields-cpp_windowsx86-64staticdebug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/fields/fields-cpp/2027.0.0-alpha-8/fields-cpp-2027.0.0-alpha-8-windowsx86-64staticdebug.zip",
+        sha256 = "980b38e6521bb9abf43ad20f1b5c54617813e41eb727d587b0a4c915f0c19c34",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/fields:static.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_hal_hal-cpp_windowsx86-64staticdebug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/hal/hal-cpp/2026.2.2/hal-cpp-2026.2.2-windowsx86-64staticdebug.zip",
-        sha256 = "ae5b43dd5d1373cd1f8a815f4d14b765a8891851f2afe7055bd0aab72746a915",
-        build_file = "@bzlmodrio-allwpilib//private/cpp/hal:static.BUILD.bazel",
+        "bazelrio_org_wpilib_fields_fields-cpp_windowsarm64staticdebug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/fields/fields-cpp/2027.0.0-alpha-8/fields-cpp-2027.0.0-alpha-8-windowsarm64staticdebug.zip",
+        sha256 = "af2eb06d72e91e3b95c3e67475d98029d805f088aaedc43ba7d255f3dd7bd740",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/fields:static.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_hal_hal-cpp_windowsarm64staticdebug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/hal/hal-cpp/2026.2.2/hal-cpp-2026.2.2-windowsarm64staticdebug.zip",
-        sha256 = "de5d52744a49ce2869880ce7cfd81d357edfe6a54247eef85b0be06c82d5ffa1",
-        build_file = "@bzlmodrio-allwpilib//private/cpp/hal:static.BUILD.bazel",
+        "bazelrio_org_wpilib_fields_fields-cpp_linuxsystemcore",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/fields/fields-cpp/2027.0.0-alpha-8/fields-cpp-2027.0.0-alpha-8-linuxsystemcore.zip",
+        sha256 = "28911c23e688f2fe1691cc919156c8cf36cbe155e0030d5c03267a5623c4a304",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/fields:shared.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_hal_hal-cpp_linuxathena",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/hal/hal-cpp/2026.2.2/hal-cpp-2026.2.2-linuxathena.zip",
-        sha256 = "bdf5b4b1f90b5fec650e4a1c54fbe733b5992ac21767a7ebed9f77d84d58f134",
-        build_file = "@bzlmodrio-allwpilib//private/cpp/hal:shared.BUILD.bazel",
+        "bazelrio_org_wpilib_fields_fields-cpp_linuxsystemcorestatic",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/fields/fields-cpp/2027.0.0-alpha-8/fields-cpp-2027.0.0-alpha-8-linuxsystemcorestatic.zip",
+        sha256 = "364fb24660793a7e67dcde7632bf7ed915793691009fbc0c87c2f652acbcaafc",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/fields:static.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_hal_hal-cpp_linuxathenastatic",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/hal/hal-cpp/2026.2.2/hal-cpp-2026.2.2-linuxathenastatic.zip",
-        sha256 = "47ec245c9e0cd8bf3a269f324681f1f1cc5b7322be8ba9d3a7f693a0d319ece7",
-        build_file = "@bzlmodrio-allwpilib//private/cpp/hal:static.BUILD.bazel",
+        "bazelrio_org_wpilib_fields_fields-cpp_linuxsystemcoredebug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/fields/fields-cpp/2027.0.0-alpha-8/fields-cpp-2027.0.0-alpha-8-linuxsystemcoredebug.zip",
+        sha256 = "4c80ab000092dcd52617fe09d3e4213f4440b5b6b357c151e612360d39d1ff83",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/fields:shared.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_hal_hal-cpp_linuxathenadebug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/hal/hal-cpp/2026.2.2/hal-cpp-2026.2.2-linuxathenadebug.zip",
-        sha256 = "f9c5f9a664ba9c9d92d6b6a68334cab0d1def0771b9e416b69d270f08448b515",
-        build_file = "@bzlmodrio-allwpilib//private/cpp/hal:shared.BUILD.bazel",
+        "bazelrio_org_wpilib_fields_fields-cpp_linuxsystemcorestaticdebug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/fields/fields-cpp/2027.0.0-alpha-8/fields-cpp-2027.0.0-alpha-8-linuxsystemcorestaticdebug.zip",
+        sha256 = "42bafe246961ab02ed2c9f51205937691a967006251ff1c344211cbcb82982be",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/fields:static.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_hal_hal-cpp_linuxathenastaticdebug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/hal/hal-cpp/2026.2.2/hal-cpp-2026.2.2-linuxathenastaticdebug.zip",
-        sha256 = "5b751c1483a66fdc98cba89e1c780d26b201a54cabb8f5c4d4a57c619e8edda8",
-        build_file = "@bzlmodrio-allwpilib//private/cpp/hal:static.BUILD.bazel",
-    )
-    maybe(
-        http_archive,
-        "bazelrio_edu_wpi_first_ntcore_ntcore-cpp_headers",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/ntcore/ntcore-cpp/2026.2.2/ntcore-cpp-2026.2.2-headers.zip",
-        sha256 = "dd84eebfe0c0b66fa972bb375f15ba9b46b5986c2f6ce8f34d77171928a220b7",
+        "bazelrio_org_wpilib_ntcore_ntcore-cpp_headers",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/ntcore/ntcore-cpp/2027.0.0-alpha-8/ntcore-cpp-2027.0.0-alpha-8-headers.zip",
+        sha256 = "4bb6e3ab53410f10e769c38102029d08ecaaf01425ab181929458f2f7a0f2b43",
         build_file_content = cc_library_headers,
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_ntcore_ntcore-cpp_sources",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/ntcore/ntcore-cpp/2026.2.2/ntcore-cpp-2026.2.2-sources.zip",
-        sha256 = "b04d0b18fca04acaeab027713195f81046114090d9657736c0a6df885e70a137",
+        "bazelrio_org_wpilib_ntcore_ntcore-cpp_sources",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/ntcore/ntcore-cpp/2027.0.0-alpha-8/ntcore-cpp-2027.0.0-alpha-8-sources.zip",
+        sha256 = "0b6011cdc4c715c9856b705c3221f03071cc159603671acb1bb425458eacd3a4",
         build_file_content = cc_library_sources,
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_ntcore_ntcore-cpp_linuxarm32",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/ntcore/ntcore-cpp/2026.2.2/ntcore-cpp-2026.2.2-linuxarm32.zip",
-        sha256 = "1400bf27c0eac91197487551c3580e39bb6a989b09e1fe0dd2bae54fc5b5bee8",
+        "bazelrio_org_wpilib_ntcore_ntcore-cpp_linuxarm64",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/ntcore/ntcore-cpp/2027.0.0-alpha-8/ntcore-cpp-2027.0.0-alpha-8-linuxarm64.zip",
+        sha256 = "5d539cb04bc53858b21d26aad1ca4ea9f6453e35359bdf9e063f82c05b96b5e8",
         build_file = "@bzlmodrio-allwpilib//private/cpp/ntcore:shared.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_ntcore_ntcore-cpp_linuxarm64",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/ntcore/ntcore-cpp/2026.2.2/ntcore-cpp-2026.2.2-linuxarm64.zip",
-        sha256 = "b7ac50cc430395697f0aaffd356319cd63163ee3978d5a7cdfddfb9831e06119",
+        "bazelrio_org_wpilib_ntcore_ntcore-cpp_linuxx86-64",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/ntcore/ntcore-cpp/2027.0.0-alpha-8/ntcore-cpp-2027.0.0-alpha-8-linuxx86-64.zip",
+        sha256 = "af3ed838b551c65e0b3c0e708824999dfb1dbbaafcc952a7c0245062efe0a5b2",
         build_file = "@bzlmodrio-allwpilib//private/cpp/ntcore:shared.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_ntcore_ntcore-cpp_linuxx86-64",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/ntcore/ntcore-cpp/2026.2.2/ntcore-cpp-2026.2.2-linuxx86-64.zip",
-        sha256 = "2cf4d446b56a69ccf1961f4f302d41a6c50258d13c8d9dc28bc10a3365517e3f",
-        build_file = "@bzlmodrio-allwpilib//private/cpp/ntcore:shared.BUILD.bazel",
-    )
-    maybe(
-        http_archive,
-        "bazelrio_edu_wpi_first_ntcore_ntcore-cpp_osxuniversal",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/ntcore/ntcore-cpp/2026.2.2/ntcore-cpp-2026.2.2-osxuniversal.zip",
-        sha256 = "135ca27e362486bc78ae8d85bf0a2f2c7c8c25c968a0be7951a232888bbb65fe",
+        "bazelrio_org_wpilib_ntcore_ntcore-cpp_osxuniversal",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/ntcore/ntcore-cpp/2027.0.0-alpha-8/ntcore-cpp-2027.0.0-alpha-8-osxuniversal.zip",
+        sha256 = "d76eea7c8760a9f485a0444d341035c2161debcb15c5efe8d9f7bbb905910960",
         build_file = "@bzlmodrio-allwpilib//private/cpp/ntcore:shared.BUILD.bazel",
         patch_cmds = [
             "install_name_tool -id @rpath/libntcore.dylib osx/universal/shared/libntcore.dylib",
+            "install_name_tool -change libdatalog.dylib @rpath/libdatalog.dylib osx/universal/shared/libntcore.dylib",
             "install_name_tool -change libwpinet.dylib @rpath/libwpinet.dylib osx/universal/shared/libntcore.dylib",
             "install_name_tool -change libwpiutil.dylib @rpath/libwpiutil.dylib osx/universal/shared/libntcore.dylib",
         ],
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_ntcore_ntcore-cpp_windowsx86-64",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/ntcore/ntcore-cpp/2026.2.2/ntcore-cpp-2026.2.2-windowsx86-64.zip",
-        sha256 = "6c4418f0b4663d079f11c4841801e7d99d30023730e68d1a1f2f6f66dceeec4b",
+        "bazelrio_org_wpilib_ntcore_ntcore-cpp_windowsx86-64",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/ntcore/ntcore-cpp/2027.0.0-alpha-8/ntcore-cpp-2027.0.0-alpha-8-windowsx86-64.zip",
+        sha256 = "15f6c6c27d141ae85633ffed818dabe82d53ee5c16fd3cee4f42a23145fe097d",
         build_file = "@bzlmodrio-allwpilib//private/cpp/ntcore:shared.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_ntcore_ntcore-cpp_windowsarm64",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/ntcore/ntcore-cpp/2026.2.2/ntcore-cpp-2026.2.2-windowsarm64.zip",
-        sha256 = "ab4bf22f2b07fc407eecb291604e884bbed398044229e5dc3c7f172a3c9677f5",
+        "bazelrio_org_wpilib_ntcore_ntcore-cpp_windowsarm64",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/ntcore/ntcore-cpp/2027.0.0-alpha-8/ntcore-cpp-2027.0.0-alpha-8-windowsarm64.zip",
+        sha256 = "5307e7fc14e37872d587341280a6a0af362c533da5d0a60a3158400a60e8f963",
         build_file = "@bzlmodrio-allwpilib//private/cpp/ntcore:shared.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_ntcore_ntcore-cpp_linuxarm32static",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/ntcore/ntcore-cpp/2026.2.2/ntcore-cpp-2026.2.2-linuxarm32static.zip",
-        sha256 = "e3d70e5523516923aa79265d54dbeb0089caad2d0bce5c4c1de6b342a206209c",
+        "bazelrio_org_wpilib_ntcore_ntcore-cpp_linuxarm64static",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/ntcore/ntcore-cpp/2027.0.0-alpha-8/ntcore-cpp-2027.0.0-alpha-8-linuxarm64static.zip",
+        sha256 = "f89775bb5d0909857f68f6f01d09d6c989477055118e1347b5f1ea84e86de957",
         build_file = "@bzlmodrio-allwpilib//private/cpp/ntcore:static.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_ntcore_ntcore-cpp_linuxarm64static",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/ntcore/ntcore-cpp/2026.2.2/ntcore-cpp-2026.2.2-linuxarm64static.zip",
-        sha256 = "46588423efa43b34e984e930ad46429636fca1ec6dad937202514284cd0a5d5e",
+        "bazelrio_org_wpilib_ntcore_ntcore-cpp_linuxx86-64static",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/ntcore/ntcore-cpp/2027.0.0-alpha-8/ntcore-cpp-2027.0.0-alpha-8-linuxx86-64static.zip",
+        sha256 = "186d101c6c5c1efb7900c9c02188985baf54c53ec9432820f5856fb7e7df0200",
         build_file = "@bzlmodrio-allwpilib//private/cpp/ntcore:static.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_ntcore_ntcore-cpp_linuxx86-64static",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/ntcore/ntcore-cpp/2026.2.2/ntcore-cpp-2026.2.2-linuxx86-64static.zip",
-        sha256 = "22f8e15464497e1dcb02c6e93450d918859ca730dabd66ed3905a032cc806808",
+        "bazelrio_org_wpilib_ntcore_ntcore-cpp_osxuniversalstatic",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/ntcore/ntcore-cpp/2027.0.0-alpha-8/ntcore-cpp-2027.0.0-alpha-8-osxuniversalstatic.zip",
+        sha256 = "ddddb591dcedb7fc032141137eebbfcc9c50feee1e7fb2f5a57a8608291ba1f6",
         build_file = "@bzlmodrio-allwpilib//private/cpp/ntcore:static.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_ntcore_ntcore-cpp_osxuniversalstatic",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/ntcore/ntcore-cpp/2026.2.2/ntcore-cpp-2026.2.2-osxuniversalstatic.zip",
-        sha256 = "c400b00da8221eacb74e96aec50b7d7c77a3700e68923f2b54a290646b3703bc",
+        "bazelrio_org_wpilib_ntcore_ntcore-cpp_windowsx86-64static",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/ntcore/ntcore-cpp/2027.0.0-alpha-8/ntcore-cpp-2027.0.0-alpha-8-windowsx86-64static.zip",
+        sha256 = "7a8c578e96f8286308b359b878343710494f4128feb7bf438bf4ca8f02dc909f",
         build_file = "@bzlmodrio-allwpilib//private/cpp/ntcore:static.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_ntcore_ntcore-cpp_windowsx86-64static",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/ntcore/ntcore-cpp/2026.2.2/ntcore-cpp-2026.2.2-windowsx86-64static.zip",
-        sha256 = "8b5f1222b246659f2e5cb1c14587ca58836748d64aeb3fa6df8ea05b28b030c3",
+        "bazelrio_org_wpilib_ntcore_ntcore-cpp_windowsarm64static",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/ntcore/ntcore-cpp/2027.0.0-alpha-8/ntcore-cpp-2027.0.0-alpha-8-windowsarm64static.zip",
+        sha256 = "b97ad1d91dfef8c59e91a043679df1cb157165fb280dd97476c7b8327608e162",
         build_file = "@bzlmodrio-allwpilib//private/cpp/ntcore:static.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_ntcore_ntcore-cpp_windowsarm64static",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/ntcore/ntcore-cpp/2026.2.2/ntcore-cpp-2026.2.2-windowsarm64static.zip",
-        sha256 = "8028ff89873beb3b636ecc358eb5bfaded9135f28829db74fce9fe233674f485",
-        build_file = "@bzlmodrio-allwpilib//private/cpp/ntcore:static.BUILD.bazel",
-    )
-    maybe(
-        http_archive,
-        "bazelrio_edu_wpi_first_ntcore_ntcore-cpp_linuxarm32debug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/ntcore/ntcore-cpp/2026.2.2/ntcore-cpp-2026.2.2-linuxarm32debug.zip",
-        sha256 = "5aceca887bb0859df49798b4e63fa05c7e5ed63de7374380913f33b29abe218e",
+        "bazelrio_org_wpilib_ntcore_ntcore-cpp_linuxarm64debug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/ntcore/ntcore-cpp/2027.0.0-alpha-8/ntcore-cpp-2027.0.0-alpha-8-linuxarm64debug.zip",
+        sha256 = "940cd90ad04a2b6601b7d3cc900d8a5f17c87f02b4b214f5f10066dcfc8e470b",
         build_file = "@bzlmodrio-allwpilib//private/cpp/ntcore:shared.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_ntcore_ntcore-cpp_linuxarm64debug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/ntcore/ntcore-cpp/2026.2.2/ntcore-cpp-2026.2.2-linuxarm64debug.zip",
-        sha256 = "dbcad08e59d0d91f303735f1f38d0c70489ca355d515e428ea1e4d527aff02c9",
+        "bazelrio_org_wpilib_ntcore_ntcore-cpp_linuxx86-64debug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/ntcore/ntcore-cpp/2027.0.0-alpha-8/ntcore-cpp-2027.0.0-alpha-8-linuxx86-64debug.zip",
+        sha256 = "44464bf908b52fde57499da8cf4a7e09d9da6394524f91421d0f6454619b1075",
         build_file = "@bzlmodrio-allwpilib//private/cpp/ntcore:shared.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_ntcore_ntcore-cpp_linuxx86-64debug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/ntcore/ntcore-cpp/2026.2.2/ntcore-cpp-2026.2.2-linuxx86-64debug.zip",
-        sha256 = "9f11a1e4903cccd05c7f28c717eb4b83e5e84c290355873135402a2f30bb4a08",
-        build_file = "@bzlmodrio-allwpilib//private/cpp/ntcore:shared.BUILD.bazel",
-    )
-    maybe(
-        http_archive,
-        "bazelrio_edu_wpi_first_ntcore_ntcore-cpp_osxuniversaldebug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/ntcore/ntcore-cpp/2026.2.2/ntcore-cpp-2026.2.2-osxuniversaldebug.zip",
-        sha256 = "f577d647b7aee449860256c968df697d3e0112ae59be70526f2a2cee1e16862a",
+        "bazelrio_org_wpilib_ntcore_ntcore-cpp_osxuniversaldebug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/ntcore/ntcore-cpp/2027.0.0-alpha-8/ntcore-cpp-2027.0.0-alpha-8-osxuniversaldebug.zip",
+        sha256 = "019b976701b550e139f6a271d6a4317952d26ce4d89d026af29cf02aff04969c",
         build_file = "@bzlmodrio-allwpilib//private/cpp/ntcore:shared.BUILD.bazel",
         patch_cmds = [
             "install_name_tool -id @rpath/libntcore.dylib osx/universal/shared/libntcore.dylib",
+            "install_name_tool -change libdatalog.dylib @rpath/libdatalog.dylib osx/universal/shared/libntcore.dylib",
             "install_name_tool -change libwpinet.dylib @rpath/libwpinet.dylib osx/universal/shared/libntcore.dylib",
             "install_name_tool -change libwpiutil.dylib @rpath/libwpiutil.dylib osx/universal/shared/libntcore.dylib",
         ],
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_ntcore_ntcore-cpp_windowsx86-64debug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/ntcore/ntcore-cpp/2026.2.2/ntcore-cpp-2026.2.2-windowsx86-64debug.zip",
-        sha256 = "f75502cc82030c8ad2f6402cf001c559a2986599d16f48a9b085c8225f0eb41a",
+        "bazelrio_org_wpilib_ntcore_ntcore-cpp_windowsx86-64debug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/ntcore/ntcore-cpp/2027.0.0-alpha-8/ntcore-cpp-2027.0.0-alpha-8-windowsx86-64debug.zip",
+        sha256 = "f93195ec18d706d233b005a3c7896cc3e0a9562b7284ae5f820410b198a03b97",
         build_file = "@bzlmodrio-allwpilib//private/cpp/ntcore:shared.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_ntcore_ntcore-cpp_windowsarm64debug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/ntcore/ntcore-cpp/2026.2.2/ntcore-cpp-2026.2.2-windowsarm64debug.zip",
-        sha256 = "1f25321451e26bf849a6797fe01db02497fe3b02e14a7c1f71865c8a6f9a50b3",
+        "bazelrio_org_wpilib_ntcore_ntcore-cpp_windowsarm64debug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/ntcore/ntcore-cpp/2027.0.0-alpha-8/ntcore-cpp-2027.0.0-alpha-8-windowsarm64debug.zip",
+        sha256 = "370afb28de11e75b0469ad451ea10112515beca45ebb7cb32031556e875d5b15",
         build_file = "@bzlmodrio-allwpilib//private/cpp/ntcore:shared.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_ntcore_ntcore-cpp_linuxarm32staticdebug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/ntcore/ntcore-cpp/2026.2.2/ntcore-cpp-2026.2.2-linuxarm32staticdebug.zip",
-        sha256 = "f8e585172bc51bcaa10cdbd9d9266649ded850eddb83de4e4116d94de1af2b2a",
+        "bazelrio_org_wpilib_ntcore_ntcore-cpp_linuxarm64staticdebug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/ntcore/ntcore-cpp/2027.0.0-alpha-8/ntcore-cpp-2027.0.0-alpha-8-linuxarm64staticdebug.zip",
+        sha256 = "fe78616ae632a8f22709d019c3e2b48496f14f42bedc9a103aadd2df81623096",
         build_file = "@bzlmodrio-allwpilib//private/cpp/ntcore:static.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_ntcore_ntcore-cpp_linuxarm64staticdebug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/ntcore/ntcore-cpp/2026.2.2/ntcore-cpp-2026.2.2-linuxarm64staticdebug.zip",
-        sha256 = "b7ee874e7339ff2f56cdad5c7a07eefc009645fe7dc40c320b868e33e3e2b51f",
+        "bazelrio_org_wpilib_ntcore_ntcore-cpp_linuxx86-64staticdebug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/ntcore/ntcore-cpp/2027.0.0-alpha-8/ntcore-cpp-2027.0.0-alpha-8-linuxx86-64staticdebug.zip",
+        sha256 = "faac4b02d73df58f8e3404441153bed2a46de9089090b353a38048bd6ecfb041",
         build_file = "@bzlmodrio-allwpilib//private/cpp/ntcore:static.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_ntcore_ntcore-cpp_linuxx86-64staticdebug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/ntcore/ntcore-cpp/2026.2.2/ntcore-cpp-2026.2.2-linuxx86-64staticdebug.zip",
-        sha256 = "a3f2d9590d00bba58879e2591e573fc78de448ff8094b24ad855199ee825fb17",
+        "bazelrio_org_wpilib_ntcore_ntcore-cpp_osxuniversalstaticdebug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/ntcore/ntcore-cpp/2027.0.0-alpha-8/ntcore-cpp-2027.0.0-alpha-8-osxuniversalstaticdebug.zip",
+        sha256 = "7c22bb2aa5a5a7cf4667c9bb79385d59cc7832e035dab5f177c4199e4e823334",
         build_file = "@bzlmodrio-allwpilib//private/cpp/ntcore:static.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_ntcore_ntcore-cpp_osxuniversalstaticdebug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/ntcore/ntcore-cpp/2026.2.2/ntcore-cpp-2026.2.2-osxuniversalstaticdebug.zip",
-        sha256 = "bc36f0e633005b358a783b73473fc869950cf4eff6c2930d6c40efbb38e5644f",
+        "bazelrio_org_wpilib_ntcore_ntcore-cpp_windowsx86-64staticdebug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/ntcore/ntcore-cpp/2027.0.0-alpha-8/ntcore-cpp-2027.0.0-alpha-8-windowsx86-64staticdebug.zip",
+        sha256 = "8de2dd1168f01c4ac3b5fe1d466ebf9dd6e01d37e1f4d9c666d3042feadb933f",
         build_file = "@bzlmodrio-allwpilib//private/cpp/ntcore:static.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_ntcore_ntcore-cpp_windowsx86-64staticdebug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/ntcore/ntcore-cpp/2026.2.2/ntcore-cpp-2026.2.2-windowsx86-64staticdebug.zip",
-        sha256 = "7c7993c681829f5d2ea8b4a5478d5f4a0d7e6916536cafdd00093c8ea8e2cc49",
+        "bazelrio_org_wpilib_ntcore_ntcore-cpp_windowsarm64staticdebug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/ntcore/ntcore-cpp/2027.0.0-alpha-8/ntcore-cpp-2027.0.0-alpha-8-windowsarm64staticdebug.zip",
+        sha256 = "4e914d9f31f18e5348f3d1d5e533fe648c651ac197d6c3a4de0eec81f3fe2b86",
         build_file = "@bzlmodrio-allwpilib//private/cpp/ntcore:static.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_ntcore_ntcore-cpp_windowsarm64staticdebug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/ntcore/ntcore-cpp/2026.2.2/ntcore-cpp-2026.2.2-windowsarm64staticdebug.zip",
-        sha256 = "695fc7497a5da459e01ccfe6319974869d9f7576544d588c4c778c04895dc0b6",
-        build_file = "@bzlmodrio-allwpilib//private/cpp/ntcore:static.BUILD.bazel",
-    )
-    maybe(
-        http_archive,
-        "bazelrio_edu_wpi_first_ntcore_ntcore-cpp_linuxathena",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/ntcore/ntcore-cpp/2026.2.2/ntcore-cpp-2026.2.2-linuxathena.zip",
-        sha256 = "4a170e6e6220b24b3511a79a3e1efae1e61d82ddea0afc4ff81128725ba26b9d",
+        "bazelrio_org_wpilib_ntcore_ntcore-cpp_linuxsystemcore",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/ntcore/ntcore-cpp/2027.0.0-alpha-8/ntcore-cpp-2027.0.0-alpha-8-linuxsystemcore.zip",
+        sha256 = "ee6b17c785cceea75026ba0f437b9f2471e5c6df670742bb0b5add2885e02ca7",
         build_file = "@bzlmodrio-allwpilib//private/cpp/ntcore:shared.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_ntcore_ntcore-cpp_linuxathenastatic",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/ntcore/ntcore-cpp/2026.2.2/ntcore-cpp-2026.2.2-linuxathenastatic.zip",
-        sha256 = "e17efbcbe1ea1d491095b285985b43dbacdc5bebd546721c0dde541e84bfe015",
+        "bazelrio_org_wpilib_ntcore_ntcore-cpp_linuxsystemcorestatic",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/ntcore/ntcore-cpp/2027.0.0-alpha-8/ntcore-cpp-2027.0.0-alpha-8-linuxsystemcorestatic.zip",
+        sha256 = "177c3814b5eb48f70a3acbb32bd2ad18a168d9a1e2794c7317b17e4e84e1b416",
         build_file = "@bzlmodrio-allwpilib//private/cpp/ntcore:static.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_ntcore_ntcore-cpp_linuxathenadebug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/ntcore/ntcore-cpp/2026.2.2/ntcore-cpp-2026.2.2-linuxathenadebug.zip",
-        sha256 = "4468474b40ca60dac0f27faade1bbd70488ff0e465d93ed27238dcffd376e6c5",
+        "bazelrio_org_wpilib_ntcore_ntcore-cpp_linuxsystemcoredebug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/ntcore/ntcore-cpp/2027.0.0-alpha-8/ntcore-cpp-2027.0.0-alpha-8-linuxsystemcoredebug.zip",
+        sha256 = "b1828189ceb8819ebdeb21e896942f906476a96f28c32e716c1b1be4c29b5374",
         build_file = "@bzlmodrio-allwpilib//private/cpp/ntcore:shared.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_ntcore_ntcore-cpp_linuxathenastaticdebug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/ntcore/ntcore-cpp/2026.2.2/ntcore-cpp-2026.2.2-linuxathenastaticdebug.zip",
-        sha256 = "3cf10aaa93952e4e52f8236b0df24c089d5c68d98fbff402be75c4acf9e7a5d8",
+        "bazelrio_org_wpilib_ntcore_ntcore-cpp_linuxsystemcorestaticdebug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/ntcore/ntcore-cpp/2027.0.0-alpha-8/ntcore-cpp-2027.0.0-alpha-8-linuxsystemcorestaticdebug.zip",
+        sha256 = "aa47f85a2ed654234c7592fe198984f12cd2165e2deaa3ab407b67e00e570926",
         build_file = "@bzlmodrio-allwpilib//private/cpp/ntcore:static.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_cscore_cscore-cpp_headers",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/cscore/cscore-cpp/2026.2.2/cscore-cpp-2026.2.2-headers.zip",
-        sha256 = "056e9ce436010d5aecb45c0df9d59eda13d3b6268aa4b8292fcc206bd0b5185a",
+        "bazelrio_org_wpilib_hal_hal-cpp_headers",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/hal/hal-cpp/2027.0.0-alpha-8/hal-cpp-2027.0.0-alpha-8-headers.zip",
+        sha256 = "c274de2e1dded6b518fbe66f68c234bd8d889c3e5f283cf185d2f6797289066e",
         build_file_content = cc_library_headers,
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_cscore_cscore-cpp_sources",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/cscore/cscore-cpp/2026.2.2/cscore-cpp-2026.2.2-sources.zip",
-        sha256 = "7cee113fccc2d076086edb8a99dd02663f189081b003e73b1bcab46bd775c5ba",
+        "bazelrio_org_wpilib_hal_hal-cpp_sources",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/hal/hal-cpp/2027.0.0-alpha-8/hal-cpp-2027.0.0-alpha-8-sources.zip",
+        sha256 = "c4639a77a18f36e975c2cabf23310dc9e8ae37798f07bc119bd93fbb6103094f",
         build_file_content = cc_library_sources,
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_cscore_cscore-cpp_linuxarm32",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/cscore/cscore-cpp/2026.2.2/cscore-cpp-2026.2.2-linuxarm32.zip",
-        sha256 = "b378c8937beb3d31bfb2d6f3f92b63889df93b932a43fe39815b7978aa255af9",
+        "bazelrio_org_wpilib_hal_hal-cpp_linuxarm64",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/hal/hal-cpp/2027.0.0-alpha-8/hal-cpp-2027.0.0-alpha-8-linuxarm64.zip",
+        sha256 = "30538acdf074cce1670c61b2ac0e41153fc6fd8a10840f9b36888594ff4a0f04",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/hal:shared.BUILD.bazel",
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_hal_hal-cpp_linuxx86-64",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/hal/hal-cpp/2027.0.0-alpha-8/hal-cpp-2027.0.0-alpha-8-linuxx86-64.zip",
+        sha256 = "1c48f6fdde57e895aadc387237d61076d4931ee8ecfd668f599d7668e2bae2a0",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/hal:shared.BUILD.bazel",
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_hal_hal-cpp_osxuniversal",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/hal/hal-cpp/2027.0.0-alpha-8/hal-cpp-2027.0.0-alpha-8-osxuniversal.zip",
+        sha256 = "b44dffe1d7818138c9666a22408f5df9e176c19fdfe5d7ade52998cffbf05bc4",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/hal:shared.BUILD.bazel",
+        patch_cmds = [
+            "install_name_tool -id @rpath/libwpiHal.dylib osx/universal/shared/libwpiHal.dylib",
+            "install_name_tool -change libdatalog.dylib @rpath/libdatalog.dylib osx/universal/shared/libwpiHal.dylib",
+            "install_name_tool -change libntcore.dylib @rpath/libntcore.dylib osx/universal/shared/libwpiHal.dylib",
+            "install_name_tool -change libwpinet.dylib @rpath/libwpinet.dylib osx/universal/shared/libwpiHal.dylib",
+            "install_name_tool -change libwpiutil.dylib @rpath/libwpiutil.dylib osx/universal/shared/libwpiHal.dylib",
+        ],
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_hal_hal-cpp_windowsx86-64",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/hal/hal-cpp/2027.0.0-alpha-8/hal-cpp-2027.0.0-alpha-8-windowsx86-64.zip",
+        sha256 = "949d2401f4faed52b74d7e07427f24a0eb9838eead7a156014a0289e5f2fa6b2",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/hal:shared.BUILD.bazel",
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_hal_hal-cpp_windowsarm64",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/hal/hal-cpp/2027.0.0-alpha-8/hal-cpp-2027.0.0-alpha-8-windowsarm64.zip",
+        sha256 = "e968fb99c5382096c4377ca1a0259197f0e15ae5da26860e8939955e05c148c7",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/hal:shared.BUILD.bazel",
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_hal_hal-cpp_linuxarm64static",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/hal/hal-cpp/2027.0.0-alpha-8/hal-cpp-2027.0.0-alpha-8-linuxarm64static.zip",
+        sha256 = "ccb37bfb88baf4471c9b720130d024a4c22b1ac256f468c5fc5b1888b5f0f2f2",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/hal:static.BUILD.bazel",
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_hal_hal-cpp_linuxx86-64static",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/hal/hal-cpp/2027.0.0-alpha-8/hal-cpp-2027.0.0-alpha-8-linuxx86-64static.zip",
+        sha256 = "601c6f90f33b46922930e4bbcea4266e10d901665d41c6d87bbebc405523d8f9",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/hal:static.BUILD.bazel",
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_hal_hal-cpp_osxuniversalstatic",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/hal/hal-cpp/2027.0.0-alpha-8/hal-cpp-2027.0.0-alpha-8-osxuniversalstatic.zip",
+        sha256 = "73a0cd383ff5c503882f5c2ef6823f00583d3cc92be41fa2a938ad2eeea01e28",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/hal:static.BUILD.bazel",
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_hal_hal-cpp_windowsx86-64static",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/hal/hal-cpp/2027.0.0-alpha-8/hal-cpp-2027.0.0-alpha-8-windowsx86-64static.zip",
+        sha256 = "b307695de9867e7f85520daac6bb4b4737001d1b20285db6cb82673cafd75769",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/hal:static.BUILD.bazel",
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_hal_hal-cpp_windowsarm64static",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/hal/hal-cpp/2027.0.0-alpha-8/hal-cpp-2027.0.0-alpha-8-windowsarm64static.zip",
+        sha256 = "dc53a086391f2f39f6d811020129609e2bb1be5ada1ae431c4e55ed224b88717",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/hal:static.BUILD.bazel",
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_hal_hal-cpp_linuxarm64debug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/hal/hal-cpp/2027.0.0-alpha-8/hal-cpp-2027.0.0-alpha-8-linuxarm64debug.zip",
+        sha256 = "705d1753796a454f9eb575231847bedfbf9ceb95009e7ac62b2eb4221e19f2b6",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/hal:shared.BUILD.bazel",
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_hal_hal-cpp_linuxx86-64debug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/hal/hal-cpp/2027.0.0-alpha-8/hal-cpp-2027.0.0-alpha-8-linuxx86-64debug.zip",
+        sha256 = "cca4da065c5840e36bf87eed85ac2894415e7a2a9bfd4153e548ddfd0ed50a07",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/hal:shared.BUILD.bazel",
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_hal_hal-cpp_osxuniversaldebug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/hal/hal-cpp/2027.0.0-alpha-8/hal-cpp-2027.0.0-alpha-8-osxuniversaldebug.zip",
+        sha256 = "3397133ef2bf5d9ecc0d2cec40efa6a66484f4dff5006ce8146c0c4beebd5f27",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/hal:shared.BUILD.bazel",
+        patch_cmds = [
+            "install_name_tool -id @rpath/libwpiHal.dylib osx/universal/shared/libwpiHal.dylib",
+            "install_name_tool -change libdatalog.dylib @rpath/libdatalog.dylib osx/universal/shared/libwpiHal.dylib",
+            "install_name_tool -change libntcore.dylib @rpath/libntcore.dylib osx/universal/shared/libwpiHal.dylib",
+            "install_name_tool -change libwpinet.dylib @rpath/libwpinet.dylib osx/universal/shared/libwpiHal.dylib",
+            "install_name_tool -change libwpiutil.dylib @rpath/libwpiutil.dylib osx/universal/shared/libwpiHal.dylib",
+        ],
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_hal_hal-cpp_windowsx86-64debug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/hal/hal-cpp/2027.0.0-alpha-8/hal-cpp-2027.0.0-alpha-8-windowsx86-64debug.zip",
+        sha256 = "185e3eca0b427d6d440818abe0f57a9e4086648905577ac3738788247756028a",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/hal:shared.BUILD.bazel",
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_hal_hal-cpp_windowsarm64debug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/hal/hal-cpp/2027.0.0-alpha-8/hal-cpp-2027.0.0-alpha-8-windowsarm64debug.zip",
+        sha256 = "b1fce404dc2988408777b37bc6f98af6a622ccdc79da92a182278287a93950e6",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/hal:shared.BUILD.bazel",
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_hal_hal-cpp_linuxarm64staticdebug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/hal/hal-cpp/2027.0.0-alpha-8/hal-cpp-2027.0.0-alpha-8-linuxarm64staticdebug.zip",
+        sha256 = "60e4ee015af0123dd12c3dd75933d11ed4162cb34f50e191b699e069c193ebb4",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/hal:static.BUILD.bazel",
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_hal_hal-cpp_linuxx86-64staticdebug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/hal/hal-cpp/2027.0.0-alpha-8/hal-cpp-2027.0.0-alpha-8-linuxx86-64staticdebug.zip",
+        sha256 = "76d70d891144c0e082adb4c3fd2cf71dd77114733d7ad52e8ded55c37886603d",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/hal:static.BUILD.bazel",
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_hal_hal-cpp_osxuniversalstaticdebug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/hal/hal-cpp/2027.0.0-alpha-8/hal-cpp-2027.0.0-alpha-8-osxuniversalstaticdebug.zip",
+        sha256 = "53c1ad839fca4b586bce93529c2e0d9a90bcf84bb21bdf0b1c0dbb3a37a4409c",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/hal:static.BUILD.bazel",
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_hal_hal-cpp_windowsx86-64staticdebug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/hal/hal-cpp/2027.0.0-alpha-8/hal-cpp-2027.0.0-alpha-8-windowsx86-64staticdebug.zip",
+        sha256 = "733ebaeea45cd96b0a16cb10938698f132aa7537dee1db67a4f8b6df0461b015",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/hal:static.BUILD.bazel",
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_hal_hal-cpp_windowsarm64staticdebug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/hal/hal-cpp/2027.0.0-alpha-8/hal-cpp-2027.0.0-alpha-8-windowsarm64staticdebug.zip",
+        sha256 = "18db8dd544b4ff9e464a6f4d59d4452711047ecfe39e5a53d097c1ed3444c750",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/hal:static.BUILD.bazel",
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_hal_hal-cpp_linuxsystemcore",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/hal/hal-cpp/2027.0.0-alpha-8/hal-cpp-2027.0.0-alpha-8-linuxsystemcore.zip",
+        sha256 = "83212738741975c251e75107990fd123ff4aee488e40bfa3137de0da19869f93",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/hal:shared.BUILD.bazel",
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_hal_hal-cpp_linuxsystemcorestatic",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/hal/hal-cpp/2027.0.0-alpha-8/hal-cpp-2027.0.0-alpha-8-linuxsystemcorestatic.zip",
+        sha256 = "8f68ccaf87d7127c374c51355366f0f384eb339a91130d998422d69e05b6af5a",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/hal:static.BUILD.bazel",
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_hal_hal-cpp_linuxsystemcoredebug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/hal/hal-cpp/2027.0.0-alpha-8/hal-cpp-2027.0.0-alpha-8-linuxsystemcoredebug.zip",
+        sha256 = "9a1416de2b3172967e54a3114ebaf212faba13fbcbcfc18b5bd0f3a56fc89eb6",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/hal:shared.BUILD.bazel",
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_hal_hal-cpp_linuxsystemcorestaticdebug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/hal/hal-cpp/2027.0.0-alpha-8/hal-cpp-2027.0.0-alpha-8-linuxsystemcorestaticdebug.zip",
+        sha256 = "a84f9b7b04952d94cd93c4779a960abd8eb5f75c7f54883ec8de37fab14f6954",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/hal:static.BUILD.bazel",
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_cscore_cscore-cpp_headers",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/cscore/cscore-cpp/2027.0.0-alpha-8/cscore-cpp-2027.0.0-alpha-8-headers.zip",
+        sha256 = "42dfa2dbbb40e91cc7954442a7de05c76034468f4b08c5ddb7c1afa9a8c78470",
+        build_file_content = cc_library_headers,
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_cscore_cscore-cpp_sources",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/cscore/cscore-cpp/2027.0.0-alpha-8/cscore-cpp-2027.0.0-alpha-8-sources.zip",
+        sha256 = "76f8a59d5c1b4fb77532c8dc0075f1a664026beb67297aaa360b8ae9e2ccc88a",
+        build_file_content = cc_library_sources,
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_cscore_cscore-cpp_linuxarm64",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/cscore/cscore-cpp/2027.0.0-alpha-8/cscore-cpp-2027.0.0-alpha-8-linuxarm64.zip",
+        sha256 = "84b4e1be83156aa83c739f52561d102782ca33b42a0b50ae150f7d011cf35861",
         build_file = "@bzlmodrio-allwpilib//private/cpp/cscore:shared.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_cscore_cscore-cpp_linuxarm64",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/cscore/cscore-cpp/2026.2.2/cscore-cpp-2026.2.2-linuxarm64.zip",
-        sha256 = "c5d62a1531c05153260c0cb7ff11126517c1d40470299b180527528f78378e68",
+        "bazelrio_org_wpilib_cscore_cscore-cpp_linuxx86-64",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/cscore/cscore-cpp/2027.0.0-alpha-8/cscore-cpp-2027.0.0-alpha-8-linuxx86-64.zip",
+        sha256 = "009560edbd650f049316a26672cf9482d71228a9459f924b17767416eed3a803",
         build_file = "@bzlmodrio-allwpilib//private/cpp/cscore:shared.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_cscore_cscore-cpp_linuxx86-64",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/cscore/cscore-cpp/2026.2.2/cscore-cpp-2026.2.2-linuxx86-64.zip",
-        sha256 = "efb8584a992187d3c6465693a67b2918eb133ed93ca77837a95e7f1a921896a2",
-        build_file = "@bzlmodrio-allwpilib//private/cpp/cscore:shared.BUILD.bazel",
-    )
-    maybe(
-        http_archive,
-        "bazelrio_edu_wpi_first_cscore_cscore-cpp_osxuniversal",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/cscore/cscore-cpp/2026.2.2/cscore-cpp-2026.2.2-osxuniversal.zip",
-        sha256 = "ec95cbcc5c787bdd7c81ea91373ae1c056f9477de4e154e3122ee59af491a7ad",
+        "bazelrio_org_wpilib_cscore_cscore-cpp_osxuniversal",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/cscore/cscore-cpp/2027.0.0-alpha-8/cscore-cpp-2027.0.0-alpha-8-osxuniversal.zip",
+        sha256 = "feab0473e5b604182521574b8f3db8d4964890a0ff0669c864d7d7d6046159d1",
         build_file = "@bzlmodrio-allwpilib//private/cpp/cscore:shared.BUILD.bazel",
         patch_cmds = [
             "install_name_tool -id @rpath/libcscore.dylib osx/universal/shared/libcscore.dylib",
@@ -1382,86 +2086,72 @@ def __setup_bzlmodrio_allwpilib_cpp_dependencies(mctx):
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_cscore_cscore-cpp_windowsx86-64",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/cscore/cscore-cpp/2026.2.2/cscore-cpp-2026.2.2-windowsx86-64.zip",
-        sha256 = "1d0fcd28f478afc6127102c526efedb9895b2933745bdeaacb23e74e33b120b6",
+        "bazelrio_org_wpilib_cscore_cscore-cpp_windowsx86-64",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/cscore/cscore-cpp/2027.0.0-alpha-8/cscore-cpp-2027.0.0-alpha-8-windowsx86-64.zip",
+        sha256 = "cf13bd190ac8f05db55d41d9e113889f385ce84d7a9a4411e3eceea0908a0dd7",
         build_file = "@bzlmodrio-allwpilib//private/cpp/cscore:shared.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_cscore_cscore-cpp_windowsarm64",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/cscore/cscore-cpp/2026.2.2/cscore-cpp-2026.2.2-windowsarm64.zip",
-        sha256 = "f12b79a6fa7909ca64d2fbded6a56dc64e1fa28eadf16ce460f38371f6770d4f",
+        "bazelrio_org_wpilib_cscore_cscore-cpp_windowsarm64",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/cscore/cscore-cpp/2027.0.0-alpha-8/cscore-cpp-2027.0.0-alpha-8-windowsarm64.zip",
+        sha256 = "a31c8fbb42fdd81f35b71c0591b8564f5a73f63e93322649c7cfe5184448e617",
         build_file = "@bzlmodrio-allwpilib//private/cpp/cscore:shared.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_cscore_cscore-cpp_linuxarm32static",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/cscore/cscore-cpp/2026.2.2/cscore-cpp-2026.2.2-linuxarm32static.zip",
-        sha256 = "e0b119aa4f2a39fdb746a493119447aa0f9f10ed75a41b2965ea8c5ba5f3729b",
+        "bazelrio_org_wpilib_cscore_cscore-cpp_linuxarm64static",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/cscore/cscore-cpp/2027.0.0-alpha-8/cscore-cpp-2027.0.0-alpha-8-linuxarm64static.zip",
+        sha256 = "7a58da11ddf1016c2c380231f36aa6c6671d7845c06a121b350f66d588ad237e",
         build_file = "@bzlmodrio-allwpilib//private/cpp/cscore:static.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_cscore_cscore-cpp_linuxarm64static",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/cscore/cscore-cpp/2026.2.2/cscore-cpp-2026.2.2-linuxarm64static.zip",
-        sha256 = "7efd5946b21ae830e15ee2ae99524990f934b6c4014d727f484ca25449285695",
+        "bazelrio_org_wpilib_cscore_cscore-cpp_linuxx86-64static",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/cscore/cscore-cpp/2027.0.0-alpha-8/cscore-cpp-2027.0.0-alpha-8-linuxx86-64static.zip",
+        sha256 = "d714d9eea2d2c89c0c2057c66c3b2bcf3efb1f5892a8611e9cadfd4aee2c98cf",
         build_file = "@bzlmodrio-allwpilib//private/cpp/cscore:static.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_cscore_cscore-cpp_linuxx86-64static",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/cscore/cscore-cpp/2026.2.2/cscore-cpp-2026.2.2-linuxx86-64static.zip",
-        sha256 = "4196a832b62485cb9d2ea3cc89ccf222852f3586cca15cd123d42754b93ee60f",
+        "bazelrio_org_wpilib_cscore_cscore-cpp_osxuniversalstatic",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/cscore/cscore-cpp/2027.0.0-alpha-8/cscore-cpp-2027.0.0-alpha-8-osxuniversalstatic.zip",
+        sha256 = "f07d51e2f764c0b58ce61fa092116d7211da33f601934b9a75e319b8f280c85a",
         build_file = "@bzlmodrio-allwpilib//private/cpp/cscore:static.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_cscore_cscore-cpp_osxuniversalstatic",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/cscore/cscore-cpp/2026.2.2/cscore-cpp-2026.2.2-osxuniversalstatic.zip",
-        sha256 = "0536f4aec6cd4944831396b979db363b13b02b83ec86d58a1f556ccde0e5215b",
+        "bazelrio_org_wpilib_cscore_cscore-cpp_windowsx86-64static",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/cscore/cscore-cpp/2027.0.0-alpha-8/cscore-cpp-2027.0.0-alpha-8-windowsx86-64static.zip",
+        sha256 = "818925558339b02b0034fff992daababb0b24bf12f34efef9440b91c455502b3",
         build_file = "@bzlmodrio-allwpilib//private/cpp/cscore:static.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_cscore_cscore-cpp_windowsx86-64static",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/cscore/cscore-cpp/2026.2.2/cscore-cpp-2026.2.2-windowsx86-64static.zip",
-        sha256 = "e6cd5ed28d24565bc37fee1e6cdd5c5f31a97a99ff7ba3c9cfda1a71d1b6327f",
+        "bazelrio_org_wpilib_cscore_cscore-cpp_windowsarm64static",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/cscore/cscore-cpp/2027.0.0-alpha-8/cscore-cpp-2027.0.0-alpha-8-windowsarm64static.zip",
+        sha256 = "c71707abd7f4badb3ca97b01f76cc1e8fd944428ec7aedaf115b5b717aa3dc91",
         build_file = "@bzlmodrio-allwpilib//private/cpp/cscore:static.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_cscore_cscore-cpp_windowsarm64static",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/cscore/cscore-cpp/2026.2.2/cscore-cpp-2026.2.2-windowsarm64static.zip",
-        sha256 = "77e00b9b56cecca4c0f614d2453d5862ed9138a420e3e5cfaff49342d34f9f1b",
-        build_file = "@bzlmodrio-allwpilib//private/cpp/cscore:static.BUILD.bazel",
-    )
-    maybe(
-        http_archive,
-        "bazelrio_edu_wpi_first_cscore_cscore-cpp_linuxarm32debug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/cscore/cscore-cpp/2026.2.2/cscore-cpp-2026.2.2-linuxarm32debug.zip",
-        sha256 = "436712d9acc80475b856b2515d28ac6a60232e5cee3354974c7383ee4ab2b48c",
+        "bazelrio_org_wpilib_cscore_cscore-cpp_linuxarm64debug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/cscore/cscore-cpp/2027.0.0-alpha-8/cscore-cpp-2027.0.0-alpha-8-linuxarm64debug.zip",
+        sha256 = "28a6609a517ae1d20eac21e57f05943849e508d908e74422dd49a3df73bc5da9",
         build_file = "@bzlmodrio-allwpilib//private/cpp/cscore:shared.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_cscore_cscore-cpp_linuxarm64debug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/cscore/cscore-cpp/2026.2.2/cscore-cpp-2026.2.2-linuxarm64debug.zip",
-        sha256 = "78984ee0a0b2aec823117265c496742cd0b4765bb572595e63ea6cf06e293cb1",
+        "bazelrio_org_wpilib_cscore_cscore-cpp_linuxx86-64debug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/cscore/cscore-cpp/2027.0.0-alpha-8/cscore-cpp-2027.0.0-alpha-8-linuxx86-64debug.zip",
+        sha256 = "3ec9f4142649ca43be5b8c23b1f86f6685ab678edc085147f05ee7dcb0cbb56e",
         build_file = "@bzlmodrio-allwpilib//private/cpp/cscore:shared.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_cscore_cscore-cpp_linuxx86-64debug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/cscore/cscore-cpp/2026.2.2/cscore-cpp-2026.2.2-linuxx86-64debug.zip",
-        sha256 = "fd6c2f5f1953d9f46d423cba88fbdbc81023b4d96b7ad16cc758cd97d9e57ad1",
-        build_file = "@bzlmodrio-allwpilib//private/cpp/cscore:shared.BUILD.bazel",
-    )
-    maybe(
-        http_archive,
-        "bazelrio_edu_wpi_first_cscore_cscore-cpp_osxuniversaldebug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/cscore/cscore-cpp/2026.2.2/cscore-cpp-2026.2.2-osxuniversaldebug.zip",
-        sha256 = "98c75c8f68ae58942dfed0a17eb94f0aa080049c35f5fc2652574a73ade86f55",
+        "bazelrio_org_wpilib_cscore_cscore-cpp_osxuniversaldebug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/cscore/cscore-cpp/2027.0.0-alpha-8/cscore-cpp-2027.0.0-alpha-8-osxuniversaldebug.zip",
+        sha256 = "c4c39888939918ae7ac6f2f62010f91cb2a3ce9813599bc098fc249ea9c3da48",
         build_file = "@bzlmodrio-allwpilib//private/cpp/cscore:shared.BUILD.bazel",
         patch_cmds = [
             "install_name_tool -id @rpath/libcscore.dylib osx/universal/shared/libcscore.dylib",
@@ -1471,356 +2161,121 @@ def __setup_bzlmodrio_allwpilib_cpp_dependencies(mctx):
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_cscore_cscore-cpp_windowsx86-64debug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/cscore/cscore-cpp/2026.2.2/cscore-cpp-2026.2.2-windowsx86-64debug.zip",
-        sha256 = "658ff31f1e909cdacf9a8b8bf46645760df8d99aa848307a16a6927b7d6ffe42",
+        "bazelrio_org_wpilib_cscore_cscore-cpp_windowsx86-64debug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/cscore/cscore-cpp/2027.0.0-alpha-8/cscore-cpp-2027.0.0-alpha-8-windowsx86-64debug.zip",
+        sha256 = "fe8487af8fb9275e9ef1e8b942a94f224313670d146be38c26f6f93a3dc08010",
         build_file = "@bzlmodrio-allwpilib//private/cpp/cscore:shared.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_cscore_cscore-cpp_windowsarm64debug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/cscore/cscore-cpp/2026.2.2/cscore-cpp-2026.2.2-windowsarm64debug.zip",
-        sha256 = "0b6e87bf9a22913ffa32c828535970f5477459bb990322f440b01aea8ab2f771",
+        "bazelrio_org_wpilib_cscore_cscore-cpp_windowsarm64debug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/cscore/cscore-cpp/2027.0.0-alpha-8/cscore-cpp-2027.0.0-alpha-8-windowsarm64debug.zip",
+        sha256 = "2fb2538fbce14be051a7e782cafdc7f6da62c3bfa7e742425399732f2818c76f",
         build_file = "@bzlmodrio-allwpilib//private/cpp/cscore:shared.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_cscore_cscore-cpp_linuxarm32staticdebug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/cscore/cscore-cpp/2026.2.2/cscore-cpp-2026.2.2-linuxarm32staticdebug.zip",
-        sha256 = "bb352001e65675358b37f4bbf0ad30b7f6cff60967194a63585461a624d206a5",
+        "bazelrio_org_wpilib_cscore_cscore-cpp_linuxarm64staticdebug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/cscore/cscore-cpp/2027.0.0-alpha-8/cscore-cpp-2027.0.0-alpha-8-linuxarm64staticdebug.zip",
+        sha256 = "4a3e52f36823de0618ae63aa65c025ef403999686a3b98b63897fd21ac77d192",
         build_file = "@bzlmodrio-allwpilib//private/cpp/cscore:static.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_cscore_cscore-cpp_linuxarm64staticdebug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/cscore/cscore-cpp/2026.2.2/cscore-cpp-2026.2.2-linuxarm64staticdebug.zip",
-        sha256 = "b282450bfbf8a49d07f0a2433128abe95f1f1907193f40815daa0de23b28cc7d",
+        "bazelrio_org_wpilib_cscore_cscore-cpp_linuxx86-64staticdebug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/cscore/cscore-cpp/2027.0.0-alpha-8/cscore-cpp-2027.0.0-alpha-8-linuxx86-64staticdebug.zip",
+        sha256 = "787552624958b83099e868eec26fd187821c56056fa9e8e52ef0350c249e22be",
         build_file = "@bzlmodrio-allwpilib//private/cpp/cscore:static.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_cscore_cscore-cpp_linuxx86-64staticdebug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/cscore/cscore-cpp/2026.2.2/cscore-cpp-2026.2.2-linuxx86-64staticdebug.zip",
-        sha256 = "495992d664bd90d8f4f60617bd9ff9bdd7aa2d3619404948320f1a927f0f3396",
+        "bazelrio_org_wpilib_cscore_cscore-cpp_osxuniversalstaticdebug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/cscore/cscore-cpp/2027.0.0-alpha-8/cscore-cpp-2027.0.0-alpha-8-osxuniversalstaticdebug.zip",
+        sha256 = "86375741fc44323bce336975731b571cee9e35eb959fa9618a9e517be70a7b53",
         build_file = "@bzlmodrio-allwpilib//private/cpp/cscore:static.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_cscore_cscore-cpp_osxuniversalstaticdebug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/cscore/cscore-cpp/2026.2.2/cscore-cpp-2026.2.2-osxuniversalstaticdebug.zip",
-        sha256 = "d7cdee484cbd9d74e3ef226d9dd4d46dc48f5f1af8c07dfec49762bf67a9669d",
+        "bazelrio_org_wpilib_cscore_cscore-cpp_windowsx86-64staticdebug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/cscore/cscore-cpp/2027.0.0-alpha-8/cscore-cpp-2027.0.0-alpha-8-windowsx86-64staticdebug.zip",
+        sha256 = "943db4f801da845134da4ff75598d815c1d172439ff69fae3401bd51dc71c5a7",
         build_file = "@bzlmodrio-allwpilib//private/cpp/cscore:static.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_cscore_cscore-cpp_windowsx86-64staticdebug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/cscore/cscore-cpp/2026.2.2/cscore-cpp-2026.2.2-windowsx86-64staticdebug.zip",
-        sha256 = "ef5ea3462723b73c85d0004e4cc0eb113ff6f2563a856d7631173faefeed841b",
+        "bazelrio_org_wpilib_cscore_cscore-cpp_windowsarm64staticdebug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/cscore/cscore-cpp/2027.0.0-alpha-8/cscore-cpp-2027.0.0-alpha-8-windowsarm64staticdebug.zip",
+        sha256 = "c01169a7b96034dedf49c66904460650cd345bc5a8a4741e87be33acf541e1dc",
         build_file = "@bzlmodrio-allwpilib//private/cpp/cscore:static.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_cscore_cscore-cpp_windowsarm64staticdebug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/cscore/cscore-cpp/2026.2.2/cscore-cpp-2026.2.2-windowsarm64staticdebug.zip",
-        sha256 = "9ddd89b1a6bf40c71c5ba38268b71af97c2b0a5749ed27b64d2b8f2297888c47",
-        build_file = "@bzlmodrio-allwpilib//private/cpp/cscore:static.BUILD.bazel",
-    )
-    maybe(
-        http_archive,
-        "bazelrio_edu_wpi_first_cscore_cscore-cpp_linuxathena",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/cscore/cscore-cpp/2026.2.2/cscore-cpp-2026.2.2-linuxathena.zip",
-        sha256 = "4bb18ff311f2e685d674f37b10b060fe2e3b401f8d44548e6d2f8732ac28990f",
+        "bazelrio_org_wpilib_cscore_cscore-cpp_linuxsystemcore",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/cscore/cscore-cpp/2027.0.0-alpha-8/cscore-cpp-2027.0.0-alpha-8-linuxsystemcore.zip",
+        sha256 = "e2ad9c562797585af9af78a7d7bbd856bcd2546429be8c02b7fd8eaa8ff6f514",
         build_file = "@bzlmodrio-allwpilib//private/cpp/cscore:shared.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_cscore_cscore-cpp_linuxathenastatic",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/cscore/cscore-cpp/2026.2.2/cscore-cpp-2026.2.2-linuxathenastatic.zip",
-        sha256 = "9dd89162c27b951262f20e7d8214a0c86ba0ed06d7fe0b54f98a8f1a8fba4679",
+        "bazelrio_org_wpilib_cscore_cscore-cpp_linuxsystemcorestatic",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/cscore/cscore-cpp/2027.0.0-alpha-8/cscore-cpp-2027.0.0-alpha-8-linuxsystemcorestatic.zip",
+        sha256 = "56844d84543fffec68c69802aa6a7cc79e5dca6b78e77fb0d27ae42f9453d608",
         build_file = "@bzlmodrio-allwpilib//private/cpp/cscore:static.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_cscore_cscore-cpp_linuxathenadebug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/cscore/cscore-cpp/2026.2.2/cscore-cpp-2026.2.2-linuxathenadebug.zip",
-        sha256 = "3e5ccd586aed3925945edc8c30946120be8c55a752ca5a7e3b0262a2f92330b0",
+        "bazelrio_org_wpilib_cscore_cscore-cpp_linuxsystemcoredebug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/cscore/cscore-cpp/2027.0.0-alpha-8/cscore-cpp-2027.0.0-alpha-8-linuxsystemcoredebug.zip",
+        sha256 = "a11697ff38ff7d5b67d7b2a44d443f4592f37f6ddd4c1104623c0d432606133c",
         build_file = "@bzlmodrio-allwpilib//private/cpp/cscore:shared.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_cscore_cscore-cpp_linuxathenastaticdebug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/cscore/cscore-cpp/2026.2.2/cscore-cpp-2026.2.2-linuxathenastaticdebug.zip",
-        sha256 = "73e3c0f009dc66ade74495d32d692ece79d2a0d678540ee7117bd084e9b74885",
+        "bazelrio_org_wpilib_cscore_cscore-cpp_linuxsystemcorestaticdebug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/cscore/cscore-cpp/2027.0.0-alpha-8/cscore-cpp-2027.0.0-alpha-8-linuxsystemcorestaticdebug.zip",
+        sha256 = "2b0eff32288859ee9bb0d9fa9d21504c5b363fce521959fa9357dc3f5a2050b2",
         build_file = "@bzlmodrio-allwpilib//private/cpp/cscore:static.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_cameraserver_cameraserver-cpp_headers",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/cameraserver/cameraserver-cpp/2026.2.2/cameraserver-cpp-2026.2.2-headers.zip",
-        sha256 = "7d965c86e1f8c1089ca735268e390bf6776f5e224e947e0a48f13de9130082da",
+        "bazelrio_org_wpilib_wpilibc_wpilibc-cpp_headers",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/wpilibc/wpilibc-cpp/2027.0.0-alpha-8/wpilibc-cpp-2027.0.0-alpha-8-headers.zip",
+        sha256 = "fe71afe131304963a50fbcb595147f9f45511ae9a87b009ed7fafd8d008ce59c",
         build_file_content = cc_library_headers,
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_cameraserver_cameraserver-cpp_sources",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/cameraserver/cameraserver-cpp/2026.2.2/cameraserver-cpp-2026.2.2-sources.zip",
-        sha256 = "31bcb917be452b972430f91968239a5a24d259ac860eca43522dc4a707cd6fbf",
+        "bazelrio_org_wpilib_wpilibc_wpilibc-cpp_sources",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/wpilibc/wpilibc-cpp/2027.0.0-alpha-8/wpilibc-cpp-2027.0.0-alpha-8-sources.zip",
+        sha256 = "9f479616dbd67f4db7ced281fe5b9f713ea2ec722519a64479c3c1570dbcb50f",
         build_file_content = cc_library_sources,
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_cameraserver_cameraserver-cpp_linuxarm32",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/cameraserver/cameraserver-cpp/2026.2.2/cameraserver-cpp-2026.2.2-linuxarm32.zip",
-        sha256 = "458bd30c7ff281b1198bd424374b9033071518730da1afa4b6075012d4c0f590",
-        build_file = "@bzlmodrio-allwpilib//private/cpp/cameraserver:shared.BUILD.bazel",
-    )
-    maybe(
-        http_archive,
-        "bazelrio_edu_wpi_first_cameraserver_cameraserver-cpp_linuxarm64",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/cameraserver/cameraserver-cpp/2026.2.2/cameraserver-cpp-2026.2.2-linuxarm64.zip",
-        sha256 = "8c5fab20ce8f427e0cf332e78823bf5190c48d821401b32052267e5b55569af9",
-        build_file = "@bzlmodrio-allwpilib//private/cpp/cameraserver:shared.BUILD.bazel",
-    )
-    maybe(
-        http_archive,
-        "bazelrio_edu_wpi_first_cameraserver_cameraserver-cpp_linuxx86-64",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/cameraserver/cameraserver-cpp/2026.2.2/cameraserver-cpp-2026.2.2-linuxx86-64.zip",
-        sha256 = "e379ed208f8ecc5b47aff0cd0470fd12d13b69ec5554fcc4c6683e6475c31b21",
-        build_file = "@bzlmodrio-allwpilib//private/cpp/cameraserver:shared.BUILD.bazel",
-    )
-    maybe(
-        http_archive,
-        "bazelrio_edu_wpi_first_cameraserver_cameraserver-cpp_osxuniversal",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/cameraserver/cameraserver-cpp/2026.2.2/cameraserver-cpp-2026.2.2-osxuniversal.zip",
-        sha256 = "4c6a946c1e89747505cb0736964b1a6ecb672c268de3888e1de6f9ee380c3ad0",
-        build_file = "@bzlmodrio-allwpilib//private/cpp/cameraserver:shared.BUILD.bazel",
-        patch_cmds = [
-            "install_name_tool -id @rpath/libcameraserver.dylib osx/universal/shared/libcameraserver.dylib",
-            "install_name_tool -change libcscore.dylib @rpath/libcscore.dylib osx/universal/shared/libcameraserver.dylib",
-            "install_name_tool -change libntcore.dylib @rpath/libntcore.dylib osx/universal/shared/libcameraserver.dylib",
-            "install_name_tool -change libwpinet.dylib @rpath/libwpinet.dylib osx/universal/shared/libcameraserver.dylib",
-            "install_name_tool -change libwpiutil.dylib @rpath/libwpiutil.dylib osx/universal/shared/libcameraserver.dylib",
-        ],
-    )
-    maybe(
-        http_archive,
-        "bazelrio_edu_wpi_first_cameraserver_cameraserver-cpp_windowsx86-64",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/cameraserver/cameraserver-cpp/2026.2.2/cameraserver-cpp-2026.2.2-windowsx86-64.zip",
-        sha256 = "5d25b13216b72e84eba12e60dddf2eacb0f568e748c1599af60d5710e0f7c749",
-        build_file = "@bzlmodrio-allwpilib//private/cpp/cameraserver:shared.BUILD.bazel",
-    )
-    maybe(
-        http_archive,
-        "bazelrio_edu_wpi_first_cameraserver_cameraserver-cpp_windowsarm64",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/cameraserver/cameraserver-cpp/2026.2.2/cameraserver-cpp-2026.2.2-windowsarm64.zip",
-        sha256 = "7515567bde2f6a0a83ea07e9c2a4af0c1c322e9f3dbee14761a1fc9eb6a161cd",
-        build_file = "@bzlmodrio-allwpilib//private/cpp/cameraserver:shared.BUILD.bazel",
-    )
-    maybe(
-        http_archive,
-        "bazelrio_edu_wpi_first_cameraserver_cameraserver-cpp_linuxarm32static",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/cameraserver/cameraserver-cpp/2026.2.2/cameraserver-cpp-2026.2.2-linuxarm32static.zip",
-        sha256 = "5190cf22f01453b0fed10e3b6281401dd4837dde3fbd9efaa75027c9943689b2",
-        build_file = "@bzlmodrio-allwpilib//private/cpp/cameraserver:static.BUILD.bazel",
-    )
-    maybe(
-        http_archive,
-        "bazelrio_edu_wpi_first_cameraserver_cameraserver-cpp_linuxarm64static",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/cameraserver/cameraserver-cpp/2026.2.2/cameraserver-cpp-2026.2.2-linuxarm64static.zip",
-        sha256 = "f721109b1ff75ce5fecc3029174c36c8b254d984ca5ed16f0a5343bf2b026c85",
-        build_file = "@bzlmodrio-allwpilib//private/cpp/cameraserver:static.BUILD.bazel",
-    )
-    maybe(
-        http_archive,
-        "bazelrio_edu_wpi_first_cameraserver_cameraserver-cpp_linuxx86-64static",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/cameraserver/cameraserver-cpp/2026.2.2/cameraserver-cpp-2026.2.2-linuxx86-64static.zip",
-        sha256 = "375d3dc1d25f3dcad5382271c9d8c0d3a528257f946a39297c79a5c283ffb688",
-        build_file = "@bzlmodrio-allwpilib//private/cpp/cameraserver:static.BUILD.bazel",
-    )
-    maybe(
-        http_archive,
-        "bazelrio_edu_wpi_first_cameraserver_cameraserver-cpp_osxuniversalstatic",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/cameraserver/cameraserver-cpp/2026.2.2/cameraserver-cpp-2026.2.2-osxuniversalstatic.zip",
-        sha256 = "8bb88afbcd069acac403775c6ed9877ab996c346d3f1e315de5419f872fd5d8a",
-        build_file = "@bzlmodrio-allwpilib//private/cpp/cameraserver:static.BUILD.bazel",
-    )
-    maybe(
-        http_archive,
-        "bazelrio_edu_wpi_first_cameraserver_cameraserver-cpp_windowsx86-64static",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/cameraserver/cameraserver-cpp/2026.2.2/cameraserver-cpp-2026.2.2-windowsx86-64static.zip",
-        sha256 = "a1c22cfed4d7c7b8899b9a6309fa11ceadc3bf6e91a5850d0e07adcc9d58687a",
-        build_file = "@bzlmodrio-allwpilib//private/cpp/cameraserver:static.BUILD.bazel",
-    )
-    maybe(
-        http_archive,
-        "bazelrio_edu_wpi_first_cameraserver_cameraserver-cpp_windowsarm64static",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/cameraserver/cameraserver-cpp/2026.2.2/cameraserver-cpp-2026.2.2-windowsarm64static.zip",
-        sha256 = "3c6b516d11add07e7dcd1f8a75b683a59ed4c800121d79a9ee96c346dfcf106f",
-        build_file = "@bzlmodrio-allwpilib//private/cpp/cameraserver:static.BUILD.bazel",
-    )
-    maybe(
-        http_archive,
-        "bazelrio_edu_wpi_first_cameraserver_cameraserver-cpp_linuxarm32debug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/cameraserver/cameraserver-cpp/2026.2.2/cameraserver-cpp-2026.2.2-linuxarm32debug.zip",
-        sha256 = "17e7ff08943084e7f30cda6e5750347aca6c6d4a6b4df10da7452a78375f955b",
-        build_file = "@bzlmodrio-allwpilib//private/cpp/cameraserver:shared.BUILD.bazel",
-    )
-    maybe(
-        http_archive,
-        "bazelrio_edu_wpi_first_cameraserver_cameraserver-cpp_linuxarm64debug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/cameraserver/cameraserver-cpp/2026.2.2/cameraserver-cpp-2026.2.2-linuxarm64debug.zip",
-        sha256 = "1ad588d66cba3db2deba34d9a9654229b61bcc6531c50e85fdee7b26e4d36c86",
-        build_file = "@bzlmodrio-allwpilib//private/cpp/cameraserver:shared.BUILD.bazel",
-    )
-    maybe(
-        http_archive,
-        "bazelrio_edu_wpi_first_cameraserver_cameraserver-cpp_linuxx86-64debug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/cameraserver/cameraserver-cpp/2026.2.2/cameraserver-cpp-2026.2.2-linuxx86-64debug.zip",
-        sha256 = "a312415608ae4abf4b1a8d4b588adc848c551570df90d8ff1f985c401d083267",
-        build_file = "@bzlmodrio-allwpilib//private/cpp/cameraserver:shared.BUILD.bazel",
-    )
-    maybe(
-        http_archive,
-        "bazelrio_edu_wpi_first_cameraserver_cameraserver-cpp_osxuniversaldebug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/cameraserver/cameraserver-cpp/2026.2.2/cameraserver-cpp-2026.2.2-osxuniversaldebug.zip",
-        sha256 = "eeaf63fb3fc5237478e8c7f98026964aaee244d77cdac4730a590054ed17ea8c",
-        build_file = "@bzlmodrio-allwpilib//private/cpp/cameraserver:shared.BUILD.bazel",
-        patch_cmds = [
-            "install_name_tool -id @rpath/libcameraserver.dylib osx/universal/shared/libcameraserver.dylib",
-            "install_name_tool -change libcscore.dylib @rpath/libcscore.dylib osx/universal/shared/libcameraserver.dylib",
-            "install_name_tool -change libntcore.dylib @rpath/libntcore.dylib osx/universal/shared/libcameraserver.dylib",
-            "install_name_tool -change libwpinet.dylib @rpath/libwpinet.dylib osx/universal/shared/libcameraserver.dylib",
-            "install_name_tool -change libwpiutil.dylib @rpath/libwpiutil.dylib osx/universal/shared/libcameraserver.dylib",
-        ],
-    )
-    maybe(
-        http_archive,
-        "bazelrio_edu_wpi_first_cameraserver_cameraserver-cpp_windowsx86-64debug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/cameraserver/cameraserver-cpp/2026.2.2/cameraserver-cpp-2026.2.2-windowsx86-64debug.zip",
-        sha256 = "86ca2a55d8048c91af985129e50737ae3f69e75995624da30a92e5533639494b",
-        build_file = "@bzlmodrio-allwpilib//private/cpp/cameraserver:shared.BUILD.bazel",
-    )
-    maybe(
-        http_archive,
-        "bazelrio_edu_wpi_first_cameraserver_cameraserver-cpp_windowsarm64debug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/cameraserver/cameraserver-cpp/2026.2.2/cameraserver-cpp-2026.2.2-windowsarm64debug.zip",
-        sha256 = "d646327f10ac8643e804f378c724b30142a5921a771903ffccdd0378c362128e",
-        build_file = "@bzlmodrio-allwpilib//private/cpp/cameraserver:shared.BUILD.bazel",
-    )
-    maybe(
-        http_archive,
-        "bazelrio_edu_wpi_first_cameraserver_cameraserver-cpp_linuxarm32staticdebug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/cameraserver/cameraserver-cpp/2026.2.2/cameraserver-cpp-2026.2.2-linuxarm32staticdebug.zip",
-        sha256 = "9e2ac965311b71be9c5d9f4c2053843760fd99ee560bd068be64a841943847d6",
-        build_file = "@bzlmodrio-allwpilib//private/cpp/cameraserver:static.BUILD.bazel",
-    )
-    maybe(
-        http_archive,
-        "bazelrio_edu_wpi_first_cameraserver_cameraserver-cpp_linuxarm64staticdebug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/cameraserver/cameraserver-cpp/2026.2.2/cameraserver-cpp-2026.2.2-linuxarm64staticdebug.zip",
-        sha256 = "af701af33121f81bdb22681c88db4fea06770dbb1903e55bfb5c6cd438e564fe",
-        build_file = "@bzlmodrio-allwpilib//private/cpp/cameraserver:static.BUILD.bazel",
-    )
-    maybe(
-        http_archive,
-        "bazelrio_edu_wpi_first_cameraserver_cameraserver-cpp_linuxx86-64staticdebug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/cameraserver/cameraserver-cpp/2026.2.2/cameraserver-cpp-2026.2.2-linuxx86-64staticdebug.zip",
-        sha256 = "18027c50fd1097965b164e38f59a1d8fe665207e7468d910a93bdfcea9b7b9ac",
-        build_file = "@bzlmodrio-allwpilib//private/cpp/cameraserver:static.BUILD.bazel",
-    )
-    maybe(
-        http_archive,
-        "bazelrio_edu_wpi_first_cameraserver_cameraserver-cpp_osxuniversalstaticdebug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/cameraserver/cameraserver-cpp/2026.2.2/cameraserver-cpp-2026.2.2-osxuniversalstaticdebug.zip",
-        sha256 = "f8251ac698c03948de3182e2a4df3c2faa60e2e516a42c157e57cf2377f144c6",
-        build_file = "@bzlmodrio-allwpilib//private/cpp/cameraserver:static.BUILD.bazel",
-    )
-    maybe(
-        http_archive,
-        "bazelrio_edu_wpi_first_cameraserver_cameraserver-cpp_windowsx86-64staticdebug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/cameraserver/cameraserver-cpp/2026.2.2/cameraserver-cpp-2026.2.2-windowsx86-64staticdebug.zip",
-        sha256 = "3714f24053208533cd76d53c9659939765cff8874c4b8d74fee10b7fed4e33e0",
-        build_file = "@bzlmodrio-allwpilib//private/cpp/cameraserver:static.BUILD.bazel",
-    )
-    maybe(
-        http_archive,
-        "bazelrio_edu_wpi_first_cameraserver_cameraserver-cpp_windowsarm64staticdebug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/cameraserver/cameraserver-cpp/2026.2.2/cameraserver-cpp-2026.2.2-windowsarm64staticdebug.zip",
-        sha256 = "d2401deb2f2a4703cb7491a1f63b5f33ba22d5531581e80a24e332ab8e3c7614",
-        build_file = "@bzlmodrio-allwpilib//private/cpp/cameraserver:static.BUILD.bazel",
-    )
-    maybe(
-        http_archive,
-        "bazelrio_edu_wpi_first_cameraserver_cameraserver-cpp_linuxathena",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/cameraserver/cameraserver-cpp/2026.2.2/cameraserver-cpp-2026.2.2-linuxathena.zip",
-        sha256 = "871731b9a7b8b266d2ef91f6e989cde926f1be53bd94cd0d9e260ce65e0c1890",
-        build_file = "@bzlmodrio-allwpilib//private/cpp/cameraserver:shared.BUILD.bazel",
-    )
-    maybe(
-        http_archive,
-        "bazelrio_edu_wpi_first_cameraserver_cameraserver-cpp_linuxathenastatic",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/cameraserver/cameraserver-cpp/2026.2.2/cameraserver-cpp-2026.2.2-linuxathenastatic.zip",
-        sha256 = "3218bfedbc4cfde62a0abca469d4eac72475f113dafeb20b80c276cecd9e6182",
-        build_file = "@bzlmodrio-allwpilib//private/cpp/cameraserver:static.BUILD.bazel",
-    )
-    maybe(
-        http_archive,
-        "bazelrio_edu_wpi_first_cameraserver_cameraserver-cpp_linuxathenadebug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/cameraserver/cameraserver-cpp/2026.2.2/cameraserver-cpp-2026.2.2-linuxathenadebug.zip",
-        sha256 = "3555bf6eb2d87a8aa3bfaab4b080737382e07fe0d787a291909137b485154050",
-        build_file = "@bzlmodrio-allwpilib//private/cpp/cameraserver:shared.BUILD.bazel",
-    )
-    maybe(
-        http_archive,
-        "bazelrio_edu_wpi_first_cameraserver_cameraserver-cpp_linuxathenastaticdebug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/cameraserver/cameraserver-cpp/2026.2.2/cameraserver-cpp-2026.2.2-linuxathenastaticdebug.zip",
-        sha256 = "4a78bca0c5300f9502d9eabbcfd48b838ad5aabcf3406f723154e70136ff1c66",
-        build_file = "@bzlmodrio-allwpilib//private/cpp/cameraserver:static.BUILD.bazel",
-    )
-    maybe(
-        http_archive,
-        "bazelrio_edu_wpi_first_wpilibc_wpilibc-cpp_headers",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/wpilibc/wpilibc-cpp/2026.2.2/wpilibc-cpp-2026.2.2-headers.zip",
-        sha256 = "e4a1dd9c6240be7f0574d32cf836e4d6e3f1e5ad35de26f3f9eee423d04a92ba",
-        build_file_content = cc_library_headers,
-    )
-    maybe(
-        http_archive,
-        "bazelrio_edu_wpi_first_wpilibc_wpilibc-cpp_sources",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/wpilibc/wpilibc-cpp/2026.2.2/wpilibc-cpp-2026.2.2-sources.zip",
-        sha256 = "601edccc917093eb1976d936cb8b533fc058eb13599c6837b7e04d54af469ceb",
-        build_file_content = cc_library_sources,
-    )
-    maybe(
-        http_archive,
-        "bazelrio_edu_wpi_first_wpilibc_wpilibc-cpp_linuxarm32",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/wpilibc/wpilibc-cpp/2026.2.2/wpilibc-cpp-2026.2.2-linuxarm32.zip",
-        sha256 = "93ce32fa5263919da25f1b1f6b9ae9b4b488bb92d8960e8dc16d0546fd21c3ae",
+        "bazelrio_org_wpilib_wpilibc_wpilibc-cpp_linuxarm64",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/wpilibc/wpilibc-cpp/2027.0.0-alpha-8/wpilibc-cpp-2027.0.0-alpha-8-linuxarm64.zip",
+        sha256 = "8db81cb9770ce996d959bf7ffbf286878a4a8254ffe70be93c7f809d8ee0d109",
         build_file = "@bzlmodrio-allwpilib//private/cpp/wpilibc:shared.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_wpilibc_wpilibc-cpp_linuxarm64",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/wpilibc/wpilibc-cpp/2026.2.2/wpilibc-cpp-2026.2.2-linuxarm64.zip",
-        sha256 = "4ad77c191eb162d9c5d4df562e6b746c4bdd86a89c01f0ea16ce2d0d7e990223",
+        "bazelrio_org_wpilib_wpilibc_wpilibc-cpp_linuxx86-64",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/wpilibc/wpilibc-cpp/2027.0.0-alpha-8/wpilibc-cpp-2027.0.0-alpha-8-linuxx86-64.zip",
+        sha256 = "402ff7069003469df4d0a02ec5e3bb54c078e65f0fd67442bcd834bbc546471e",
         build_file = "@bzlmodrio-allwpilib//private/cpp/wpilibc:shared.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_wpilibc_wpilibc-cpp_linuxx86-64",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/wpilibc/wpilibc-cpp/2026.2.2/wpilibc-cpp-2026.2.2-linuxx86-64.zip",
-        sha256 = "d67f572ae2c73c95f61a2fb8166b96b911b2d5e118a11c7e245c6a0b8ee6ec71",
-        build_file = "@bzlmodrio-allwpilib//private/cpp/wpilibc:shared.BUILD.bazel",
-    )
-    maybe(
-        http_archive,
-        "bazelrio_edu_wpi_first_wpilibc_wpilibc-cpp_osxuniversal",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/wpilibc/wpilibc-cpp/2026.2.2/wpilibc-cpp-2026.2.2-osxuniversal.zip",
-        sha256 = "8a71a84311fcaa320105a8c1f5879637027987c4571016acdccde0a6ff620eec",
+        "bazelrio_org_wpilib_wpilibc_wpilibc-cpp_osxuniversal",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/wpilibc/wpilibc-cpp/2027.0.0-alpha-8/wpilibc-cpp-2027.0.0-alpha-8-osxuniversal.zip",
+        sha256 = "8c58318fb80059f0b505d1d667552d69a243853272c2f59142eb6566fc728f6e",
         build_file = "@bzlmodrio-allwpilib//private/cpp/wpilibc:shared.BUILD.bazel",
         patch_cmds = [
             "install_name_tool -id @rpath/libwpilibc.dylib osx/universal/shared/libwpilibc.dylib",
+            "install_name_tool -change libdatalog.dylib @rpath/libdatalog.dylib osx/universal/shared/libwpilibc.dylib",
             "install_name_tool -change libntcore.dylib @rpath/libntcore.dylib osx/universal/shared/libwpilibc.dylib",
+            "install_name_tool -change libtelemetry.dylib @rpath/libtelemetry.dylib osx/universal/shared/libwpilibc.dylib",
+            "install_name_tool -change libtunables.dylib @rpath/libtunables.dylib osx/universal/shared/libwpilibc.dylib",
             "install_name_tool -change libwpiHal.dylib @rpath/libwpiHal.dylib osx/universal/shared/libwpilibc.dylib",
             "install_name_tool -change libwpimath.dylib @rpath/libwpimath.dylib osx/universal/shared/libwpilibc.dylib",
             "install_name_tool -change libwpinet.dylib @rpath/libwpinet.dylib osx/universal/shared/libwpilibc.dylib",
@@ -1829,90 +2284,79 @@ def __setup_bzlmodrio_allwpilib_cpp_dependencies(mctx):
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_wpilibc_wpilibc-cpp_windowsx86-64",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/wpilibc/wpilibc-cpp/2026.2.2/wpilibc-cpp-2026.2.2-windowsx86-64.zip",
-        sha256 = "74975dd0e099aacc7961149ba3f939ddd4cc3a1acc9c4e078d105a8ac4972ed3",
+        "bazelrio_org_wpilib_wpilibc_wpilibc-cpp_windowsx86-64",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/wpilibc/wpilibc-cpp/2027.0.0-alpha-8/wpilibc-cpp-2027.0.0-alpha-8-windowsx86-64.zip",
+        sha256 = "a9f3d3bd38171755da36a5a3e3e9b016316692f0506b4101e829190c03f1d0d2",
         build_file = "@bzlmodrio-allwpilib//private/cpp/wpilibc:shared.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_wpilibc_wpilibc-cpp_windowsarm64",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/wpilibc/wpilibc-cpp/2026.2.2/wpilibc-cpp-2026.2.2-windowsarm64.zip",
-        sha256 = "5a283c365d9cf568818a241f7be30693f65e97f9fb2ff355ea317cddedc5eb09",
+        "bazelrio_org_wpilib_wpilibc_wpilibc-cpp_windowsarm64",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/wpilibc/wpilibc-cpp/2027.0.0-alpha-8/wpilibc-cpp-2027.0.0-alpha-8-windowsarm64.zip",
+        sha256 = "0095a7c14dc0c3e3c8e231dab23cdab7390c3ef0be6f4e615e782b6188e1227e",
         build_file = "@bzlmodrio-allwpilib//private/cpp/wpilibc:shared.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_wpilibc_wpilibc-cpp_linuxarm32static",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/wpilibc/wpilibc-cpp/2026.2.2/wpilibc-cpp-2026.2.2-linuxarm32static.zip",
-        sha256 = "8c3461a35ec1ebc84cae1af48d47fe4dceba1c24c195cb58b545261403208a69",
+        "bazelrio_org_wpilib_wpilibc_wpilibc-cpp_linuxarm64static",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/wpilibc/wpilibc-cpp/2027.0.0-alpha-8/wpilibc-cpp-2027.0.0-alpha-8-linuxarm64static.zip",
+        sha256 = "3b35d831f9256d7c19af83bca9467d3dcf0e48a95377259d67a636967b9f7e20",
         build_file = "@bzlmodrio-allwpilib//private/cpp/wpilibc:static.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_wpilibc_wpilibc-cpp_linuxarm64static",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/wpilibc/wpilibc-cpp/2026.2.2/wpilibc-cpp-2026.2.2-linuxarm64static.zip",
-        sha256 = "405be3516960b5c2934d36e275a30e2bfe1b169897efdc8aa028d63fa632ea1e",
+        "bazelrio_org_wpilib_wpilibc_wpilibc-cpp_linuxx86-64static",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/wpilibc/wpilibc-cpp/2027.0.0-alpha-8/wpilibc-cpp-2027.0.0-alpha-8-linuxx86-64static.zip",
+        sha256 = "1d81cf5654562ac5aa0d69712f9883ff8b90c64b7fa94fa08890264c4443fb81",
         build_file = "@bzlmodrio-allwpilib//private/cpp/wpilibc:static.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_wpilibc_wpilibc-cpp_linuxx86-64static",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/wpilibc/wpilibc-cpp/2026.2.2/wpilibc-cpp-2026.2.2-linuxx86-64static.zip",
-        sha256 = "7fd1fac24fa8e32ca3f192b2fa452a61ab18bf750663413ca81d5a9e259f8c2b",
+        "bazelrio_org_wpilib_wpilibc_wpilibc-cpp_osxuniversalstatic",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/wpilibc/wpilibc-cpp/2027.0.0-alpha-8/wpilibc-cpp-2027.0.0-alpha-8-osxuniversalstatic.zip",
+        sha256 = "c9fefe2553cc8222e484f742445ca62bd43f8472b1d35fe23cdb5a392363f2ed",
         build_file = "@bzlmodrio-allwpilib//private/cpp/wpilibc:static.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_wpilibc_wpilibc-cpp_osxuniversalstatic",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/wpilibc/wpilibc-cpp/2026.2.2/wpilibc-cpp-2026.2.2-osxuniversalstatic.zip",
-        sha256 = "6a597fe229926bdd4482093f47e7913fc59dee50551d0acb82ad95855a1d3f16",
+        "bazelrio_org_wpilib_wpilibc_wpilibc-cpp_windowsx86-64static",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/wpilibc/wpilibc-cpp/2027.0.0-alpha-8/wpilibc-cpp-2027.0.0-alpha-8-windowsx86-64static.zip",
+        sha256 = "2c544e039578ba26723d6bf372e8210d8669c179f54df225518d1a90b5a50547",
         build_file = "@bzlmodrio-allwpilib//private/cpp/wpilibc:static.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_wpilibc_wpilibc-cpp_windowsx86-64static",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/wpilibc/wpilibc-cpp/2026.2.2/wpilibc-cpp-2026.2.2-windowsx86-64static.zip",
-        sha256 = "a1f74df680dce4c04dec52098787228afbdbb0aebb08bc4a0ba167a30dbb6c01",
+        "bazelrio_org_wpilib_wpilibc_wpilibc-cpp_windowsarm64static",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/wpilibc/wpilibc-cpp/2027.0.0-alpha-8/wpilibc-cpp-2027.0.0-alpha-8-windowsarm64static.zip",
+        sha256 = "684083cef5e7cfd180590fb417eabcbaa4c7c659c14c3cb9a30172edc9658091",
         build_file = "@bzlmodrio-allwpilib//private/cpp/wpilibc:static.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_wpilibc_wpilibc-cpp_windowsarm64static",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/wpilibc/wpilibc-cpp/2026.2.2/wpilibc-cpp-2026.2.2-windowsarm64static.zip",
-        sha256 = "4fc3a9e99e3a33625dad4dce97eaca3bf1b5049fcab11aee5b1af42e3819defd",
-        build_file = "@bzlmodrio-allwpilib//private/cpp/wpilibc:static.BUILD.bazel",
-    )
-    maybe(
-        http_archive,
-        "bazelrio_edu_wpi_first_wpilibc_wpilibc-cpp_linuxarm32debug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/wpilibc/wpilibc-cpp/2026.2.2/wpilibc-cpp-2026.2.2-linuxarm32debug.zip",
-        sha256 = "0d106acdbc25dcf89b2df168ba44a9f679e16f36dc54d3454ef64cb4fcdc8944",
+        "bazelrio_org_wpilib_wpilibc_wpilibc-cpp_linuxarm64debug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/wpilibc/wpilibc-cpp/2027.0.0-alpha-8/wpilibc-cpp-2027.0.0-alpha-8-linuxarm64debug.zip",
+        sha256 = "a648df43c207022376810dd92cba147c37c5cf4df7831a65965cc96de4aac511",
         build_file = "@bzlmodrio-allwpilib//private/cpp/wpilibc:shared.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_wpilibc_wpilibc-cpp_linuxarm64debug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/wpilibc/wpilibc-cpp/2026.2.2/wpilibc-cpp-2026.2.2-linuxarm64debug.zip",
-        sha256 = "1049b50d3a515ffc02c1c7e8365b01adc067e750d3cc1372e3d006ffd508e96d",
+        "bazelrio_org_wpilib_wpilibc_wpilibc-cpp_linuxx86-64debug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/wpilibc/wpilibc-cpp/2027.0.0-alpha-8/wpilibc-cpp-2027.0.0-alpha-8-linuxx86-64debug.zip",
+        sha256 = "0827b58adb4f6e8fe158d0c217455aeeaf0290e5ae1ab0c8f52f5aa8a72fc5ec",
         build_file = "@bzlmodrio-allwpilib//private/cpp/wpilibc:shared.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_wpilibc_wpilibc-cpp_linuxx86-64debug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/wpilibc/wpilibc-cpp/2026.2.2/wpilibc-cpp-2026.2.2-linuxx86-64debug.zip",
-        sha256 = "8b9652980b783f648df2edcb59c362ca093c27ffef5467a6511f36aa4115e2de",
-        build_file = "@bzlmodrio-allwpilib//private/cpp/wpilibc:shared.BUILD.bazel",
-    )
-    maybe(
-        http_archive,
-        "bazelrio_edu_wpi_first_wpilibc_wpilibc-cpp_osxuniversaldebug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/wpilibc/wpilibc-cpp/2026.2.2/wpilibc-cpp-2026.2.2-osxuniversaldebug.zip",
-        sha256 = "16117e62a89aab72567888ce085d33eb2240c878252dd639f0c9e3104c4fa8cc",
+        "bazelrio_org_wpilib_wpilibc_wpilibc-cpp_osxuniversaldebug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/wpilibc/wpilibc-cpp/2027.0.0-alpha-8/wpilibc-cpp-2027.0.0-alpha-8-osxuniversaldebug.zip",
+        sha256 = "1f79bf02f66947e2d9b1b3ee23672dace81921b505e76ccae772a6e5e5ee4c3c",
         build_file = "@bzlmodrio-allwpilib//private/cpp/wpilibc:shared.BUILD.bazel",
         patch_cmds = [
             "install_name_tool -id @rpath/libwpilibc.dylib osx/universal/shared/libwpilibc.dylib",
+            "install_name_tool -change libdatalog.dylib @rpath/libdatalog.dylib osx/universal/shared/libwpilibc.dylib",
             "install_name_tool -change libntcore.dylib @rpath/libntcore.dylib osx/universal/shared/libwpilibc.dylib",
+            "install_name_tool -change libtelemetry.dylib @rpath/libtelemetry.dylib osx/universal/shared/libwpilibc.dylib",
+            "install_name_tool -change libtunables.dylib @rpath/libtunables.dylib osx/universal/shared/libwpilibc.dylib",
             "install_name_tool -change libwpiHal.dylib @rpath/libwpiHal.dylib osx/universal/shared/libwpilibc.dylib",
             "install_name_tool -change libwpimath.dylib @rpath/libwpimath.dylib osx/universal/shared/libwpilibc.dylib",
             "install_name_tool -change libwpinet.dylib @rpath/libwpinet.dylib osx/universal/shared/libwpilibc.dylib",
@@ -1921,364 +2365,741 @@ def __setup_bzlmodrio_allwpilib_cpp_dependencies(mctx):
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_wpilibc_wpilibc-cpp_windowsx86-64debug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/wpilibc/wpilibc-cpp/2026.2.2/wpilibc-cpp-2026.2.2-windowsx86-64debug.zip",
-        sha256 = "b746d5924dab8125596b565ddfcd191009a00b3cf0942fae6e6020f663446b6c",
+        "bazelrio_org_wpilib_wpilibc_wpilibc-cpp_windowsx86-64debug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/wpilibc/wpilibc-cpp/2027.0.0-alpha-8/wpilibc-cpp-2027.0.0-alpha-8-windowsx86-64debug.zip",
+        sha256 = "86e9421f84668f2c0a26ef20a65295ee2a1418d196fc0f6949cedc429d2865af",
         build_file = "@bzlmodrio-allwpilib//private/cpp/wpilibc:shared.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_wpilibc_wpilibc-cpp_windowsarm64debug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/wpilibc/wpilibc-cpp/2026.2.2/wpilibc-cpp-2026.2.2-windowsarm64debug.zip",
-        sha256 = "d961257a6bf0d34e472a0215695d38c8572d38c2e00a077969c21d18b2e36a47",
+        "bazelrio_org_wpilib_wpilibc_wpilibc-cpp_windowsarm64debug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/wpilibc/wpilibc-cpp/2027.0.0-alpha-8/wpilibc-cpp-2027.0.0-alpha-8-windowsarm64debug.zip",
+        sha256 = "7e49aae741765dff8214964ddf4ba9db9179a64c09b8f2f06015ac89e1af4c53",
         build_file = "@bzlmodrio-allwpilib//private/cpp/wpilibc:shared.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_wpilibc_wpilibc-cpp_linuxarm32staticdebug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/wpilibc/wpilibc-cpp/2026.2.2/wpilibc-cpp-2026.2.2-linuxarm32staticdebug.zip",
-        sha256 = "e69956d206a1fe4d98b0721392d8376b6f1edaf80eec559c931defea049cec38",
+        "bazelrio_org_wpilib_wpilibc_wpilibc-cpp_linuxarm64staticdebug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/wpilibc/wpilibc-cpp/2027.0.0-alpha-8/wpilibc-cpp-2027.0.0-alpha-8-linuxarm64staticdebug.zip",
+        sha256 = "b1b5e2aade1b07229a53bb6d55ae050082ed663dadfd772f4d3fce9caa0aebe1",
         build_file = "@bzlmodrio-allwpilib//private/cpp/wpilibc:static.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_wpilibc_wpilibc-cpp_linuxarm64staticdebug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/wpilibc/wpilibc-cpp/2026.2.2/wpilibc-cpp-2026.2.2-linuxarm64staticdebug.zip",
-        sha256 = "c2ee596756882b6649b94ecc7b37b0a1f514969d8bdfb1c84d9c6cb48a08cd48",
+        "bazelrio_org_wpilib_wpilibc_wpilibc-cpp_linuxx86-64staticdebug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/wpilibc/wpilibc-cpp/2027.0.0-alpha-8/wpilibc-cpp-2027.0.0-alpha-8-linuxx86-64staticdebug.zip",
+        sha256 = "e80be48e53d462c259eb7ef113e8b781ee2bebe1f13a7be089c07de93ac978f6",
         build_file = "@bzlmodrio-allwpilib//private/cpp/wpilibc:static.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_wpilibc_wpilibc-cpp_linuxx86-64staticdebug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/wpilibc/wpilibc-cpp/2026.2.2/wpilibc-cpp-2026.2.2-linuxx86-64staticdebug.zip",
-        sha256 = "df301e9f23acfdc3a3a892b8692f0c0fd48ca22e3610d2dad2c2e52edb225045",
+        "bazelrio_org_wpilib_wpilibc_wpilibc-cpp_osxuniversalstaticdebug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/wpilibc/wpilibc-cpp/2027.0.0-alpha-8/wpilibc-cpp-2027.0.0-alpha-8-osxuniversalstaticdebug.zip",
+        sha256 = "21015503335148f7c5dfe4b572c1d4df65d081d7b65a8395a93e7d2169471d0b",
         build_file = "@bzlmodrio-allwpilib//private/cpp/wpilibc:static.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_wpilibc_wpilibc-cpp_osxuniversalstaticdebug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/wpilibc/wpilibc-cpp/2026.2.2/wpilibc-cpp-2026.2.2-osxuniversalstaticdebug.zip",
-        sha256 = "7818cc71c214ff92928b672dbb664ba628adb4801f145d1506fbb25ce2c8e103",
+        "bazelrio_org_wpilib_wpilibc_wpilibc-cpp_windowsx86-64staticdebug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/wpilibc/wpilibc-cpp/2027.0.0-alpha-8/wpilibc-cpp-2027.0.0-alpha-8-windowsx86-64staticdebug.zip",
+        sha256 = "8d8fa38a64d871d294d3ffa0c359ec918c128f2401130d852cea569e5a1be395",
         build_file = "@bzlmodrio-allwpilib//private/cpp/wpilibc:static.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_wpilibc_wpilibc-cpp_windowsx86-64staticdebug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/wpilibc/wpilibc-cpp/2026.2.2/wpilibc-cpp-2026.2.2-windowsx86-64staticdebug.zip",
-        sha256 = "f438b5d1f0aa150b2d2dc56fd0fe70b82f31755020ff2bdf04b5f13a5844bd04",
+        "bazelrio_org_wpilib_wpilibc_wpilibc-cpp_windowsarm64staticdebug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/wpilibc/wpilibc-cpp/2027.0.0-alpha-8/wpilibc-cpp-2027.0.0-alpha-8-windowsarm64staticdebug.zip",
+        sha256 = "8029845640c16748bfcf46b62a6f23ef44938ddb88e62a5c79c143fef07712b7",
         build_file = "@bzlmodrio-allwpilib//private/cpp/wpilibc:static.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_wpilibc_wpilibc-cpp_windowsarm64staticdebug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/wpilibc/wpilibc-cpp/2026.2.2/wpilibc-cpp-2026.2.2-windowsarm64staticdebug.zip",
-        sha256 = "d6b9ea3cfb9ba75a267add4122653670c468c1f829ce20eb099db75652f01d34",
-        build_file = "@bzlmodrio-allwpilib//private/cpp/wpilibc:static.BUILD.bazel",
-    )
-    maybe(
-        http_archive,
-        "bazelrio_edu_wpi_first_wpilibc_wpilibc-cpp_linuxathena",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/wpilibc/wpilibc-cpp/2026.2.2/wpilibc-cpp-2026.2.2-linuxathena.zip",
-        sha256 = "d67df39a98ea66572e984f99fc91eb30ee4241b5e804ab9714faee20a5340ebd",
+        "bazelrio_org_wpilib_wpilibc_wpilibc-cpp_linuxsystemcore",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/wpilibc/wpilibc-cpp/2027.0.0-alpha-8/wpilibc-cpp-2027.0.0-alpha-8-linuxsystemcore.zip",
+        sha256 = "23bcaec7c348d7660a1f0b491909030fbfd4dc274ced1fcc0573c5f7f3c7d3cc",
         build_file = "@bzlmodrio-allwpilib//private/cpp/wpilibc:shared.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_wpilibc_wpilibc-cpp_linuxathenastatic",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/wpilibc/wpilibc-cpp/2026.2.2/wpilibc-cpp-2026.2.2-linuxathenastatic.zip",
-        sha256 = "054ae054d935ba3b30b7cdd37caab323872f0e12d482f0bee059e6ce8a54df0e",
+        "bazelrio_org_wpilib_wpilibc_wpilibc-cpp_linuxsystemcorestatic",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/wpilibc/wpilibc-cpp/2027.0.0-alpha-8/wpilibc-cpp-2027.0.0-alpha-8-linuxsystemcorestatic.zip",
+        sha256 = "1d7a3bbe446139c1d674e94e920a1aa71ac9228068eaeb48d10372926ff71166",
         build_file = "@bzlmodrio-allwpilib//private/cpp/wpilibc:static.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_wpilibc_wpilibc-cpp_linuxathenadebug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/wpilibc/wpilibc-cpp/2026.2.2/wpilibc-cpp-2026.2.2-linuxathenadebug.zip",
-        sha256 = "a5206518cdeb15c0310c78d9e8b0e07c9e6e7eb6ea9d5a964586f948558eee55",
+        "bazelrio_org_wpilib_wpilibc_wpilibc-cpp_linuxsystemcoredebug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/wpilibc/wpilibc-cpp/2027.0.0-alpha-8/wpilibc-cpp-2027.0.0-alpha-8-linuxsystemcoredebug.zip",
+        sha256 = "992dd7dc49ce00cae8ae4a277f99ae5cc22f143243c0a7fa0dc9c4afb0e4106e",
         build_file = "@bzlmodrio-allwpilib//private/cpp/wpilibc:shared.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_wpilibc_wpilibc-cpp_linuxathenastaticdebug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/wpilibc/wpilibc-cpp/2026.2.2/wpilibc-cpp-2026.2.2-linuxathenastaticdebug.zip",
-        sha256 = "842b4e3e54c8fd58a5d940c71a7601fe8e4beddf66516df00a802ad9f4128a16",
+        "bazelrio_org_wpilib_wpilibc_wpilibc-cpp_linuxsystemcorestaticdebug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/wpilibc/wpilibc-cpp/2027.0.0-alpha-8/wpilibc-cpp-2027.0.0-alpha-8-linuxsystemcorestaticdebug.zip",
+        sha256 = "ca6b3921831401927abc50b65c5dc5bb12269e7ff01ac14e43e1085720b2aadb",
         build_file = "@bzlmodrio-allwpilib//private/cpp/wpilibc:static.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_wpilibnewcommands_wpilibnewcommands-cpp_headers",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/wpilibNewCommands/wpilibNewCommands-cpp/2026.2.2/wpilibNewCommands-cpp-2026.2.2-headers.zip",
-        sha256 = "b71c94e6b9a559cf4faa300ecf5dd2687921eb04e8d5ca5777d86e5944c92d5b",
+        "bazelrio_org_wpilib_cameraserver_cameraserver-cpp_headers",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/cameraserver/cameraserver-cpp/2027.0.0-alpha-8/cameraserver-cpp-2027.0.0-alpha-8-headers.zip",
+        sha256 = "cf2ff5c2587c69135b1430d95cb0457c683a28b528e2bd24c072113e3414865d",
         build_file_content = cc_library_headers,
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_wpilibnewcommands_wpilibnewcommands-cpp_sources",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/wpilibNewCommands/wpilibNewCommands-cpp/2026.2.2/wpilibNewCommands-cpp-2026.2.2-sources.zip",
-        sha256 = "1201445fc0bb59243fb12b8aebed898812d6512211124dbe6d8abd66bf6b7133",
+        "bazelrio_org_wpilib_cameraserver_cameraserver-cpp_sources",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/cameraserver/cameraserver-cpp/2027.0.0-alpha-8/cameraserver-cpp-2027.0.0-alpha-8-sources.zip",
+        sha256 = "2aa97b610d8e6dc9ef8a5cfdde3abf38cb0d4484747e78dbe2400ea977c243fa",
         build_file_content = cc_library_sources,
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_wpilibnewcommands_wpilibnewcommands-cpp_linuxarm32",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/wpilibNewCommands/wpilibNewCommands-cpp/2026.2.2/wpilibNewCommands-cpp-2026.2.2-linuxarm32.zip",
-        sha256 = "63785d34b0f8c0c67dd091b6a082d5e27ada9f35562dd84105e4cceb32d831a7",
-        build_file = "@bzlmodrio-allwpilib//private/cpp/wpilibNewCommands:shared.BUILD.bazel",
+        "bazelrio_org_wpilib_cameraserver_cameraserver-cpp_linuxarm64",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/cameraserver/cameraserver-cpp/2027.0.0-alpha-8/cameraserver-cpp-2027.0.0-alpha-8-linuxarm64.zip",
+        sha256 = "4dc43bd43cb290c97bfa5f53c80eea3fe99ad8926280fc01497815bcb3a45084",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/cameraserver:shared.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_wpilibnewcommands_wpilibnewcommands-cpp_linuxarm64",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/wpilibNewCommands/wpilibNewCommands-cpp/2026.2.2/wpilibNewCommands-cpp-2026.2.2-linuxarm64.zip",
-        sha256 = "a5bfb05e8e5ff247c9d7686acd1c3388d59c701ac9b6551d2661a9fb9e528227",
-        build_file = "@bzlmodrio-allwpilib//private/cpp/wpilibNewCommands:shared.BUILD.bazel",
+        "bazelrio_org_wpilib_cameraserver_cameraserver-cpp_linuxx86-64",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/cameraserver/cameraserver-cpp/2027.0.0-alpha-8/cameraserver-cpp-2027.0.0-alpha-8-linuxx86-64.zip",
+        sha256 = "2bfdc44dcbaa7a7bf9bc26e1083d8cd2b3e32e040f0fc67a71e2d29430367e5a",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/cameraserver:shared.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_wpilibnewcommands_wpilibnewcommands-cpp_linuxx86-64",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/wpilibNewCommands/wpilibNewCommands-cpp/2026.2.2/wpilibNewCommands-cpp-2026.2.2-linuxx86-64.zip",
-        sha256 = "1dd3bab69542ccf199ce330b4d841af8d90c98793e10c87902d1e0e527f1a0ff",
-        build_file = "@bzlmodrio-allwpilib//private/cpp/wpilibNewCommands:shared.BUILD.bazel",
-    )
-    maybe(
-        http_archive,
-        "bazelrio_edu_wpi_first_wpilibnewcommands_wpilibnewcommands-cpp_osxuniversal",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/wpilibNewCommands/wpilibNewCommands-cpp/2026.2.2/wpilibNewCommands-cpp-2026.2.2-osxuniversal.zip",
-        sha256 = "9ad119246ad4ad2d9207ceb5b501cb47f1b36a7c15bcb6f0a853e991883181c5",
-        build_file = "@bzlmodrio-allwpilib//private/cpp/wpilibNewCommands:shared.BUILD.bazel",
+        "bazelrio_org_wpilib_cameraserver_cameraserver-cpp_osxuniversal",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/cameraserver/cameraserver-cpp/2027.0.0-alpha-8/cameraserver-cpp-2027.0.0-alpha-8-osxuniversal.zip",
+        sha256 = "92a7d68ba0f2e544b5794630017e49b01b2e0cc7696836b5d3f4216f731b16ce",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/cameraserver:shared.BUILD.bazel",
         patch_cmds = [
-            "install_name_tool -id @rpath/libwpilibNewCommands.dylib osx/universal/shared/libwpilibNewCommands.dylib",
-            "install_name_tool -change libcameraserver.dylib @rpath/libcameraserver.dylib osx/universal/shared/libwpilibNewCommands.dylib",
-            "install_name_tool -change libcscore.dylib @rpath/libcscore.dylib osx/universal/shared/libwpilibNewCommands.dylib",
-            "install_name_tool -change libntcore.dylib @rpath/libntcore.dylib osx/universal/shared/libwpilibNewCommands.dylib",
-            "install_name_tool -change libwpiHal.dylib @rpath/libwpiHal.dylib osx/universal/shared/libwpilibNewCommands.dylib",
-            "install_name_tool -change libwpilibc.dylib @rpath/libwpilibc.dylib osx/universal/shared/libwpilibNewCommands.dylib",
-            "install_name_tool -change libwpimath.dylib @rpath/libwpimath.dylib osx/universal/shared/libwpilibNewCommands.dylib",
-            "install_name_tool -change libwpinet.dylib @rpath/libwpinet.dylib osx/universal/shared/libwpilibNewCommands.dylib",
-            "install_name_tool -change libwpiutil.dylib @rpath/libwpiutil.dylib osx/universal/shared/libwpilibNewCommands.dylib",
+            "install_name_tool -id @rpath/libcameraserver.dylib osx/universal/shared/libcameraserver.dylib",
+            "install_name_tool -change libcscore.dylib @rpath/libcscore.dylib osx/universal/shared/libcameraserver.dylib",
+            "install_name_tool -change libdatalog.dylib @rpath/libdatalog.dylib osx/universal/shared/libcameraserver.dylib",
+            "install_name_tool -change libntcore.dylib @rpath/libntcore.dylib osx/universal/shared/libcameraserver.dylib",
+            "install_name_tool -change libtelemetry.dylib @rpath/libtelemetry.dylib osx/universal/shared/libcameraserver.dylib",
+            "install_name_tool -change libtunables.dylib @rpath/libtunables.dylib osx/universal/shared/libcameraserver.dylib",
+            "install_name_tool -change libwpiHal.dylib @rpath/libwpiHal.dylib osx/universal/shared/libcameraserver.dylib",
+            "install_name_tool -change libwpilibc.dylib @rpath/libwpilibc.dylib osx/universal/shared/libcameraserver.dylib",
+            "install_name_tool -change libwpimath.dylib @rpath/libwpimath.dylib osx/universal/shared/libcameraserver.dylib",
+            "install_name_tool -change libwpinet.dylib @rpath/libwpinet.dylib osx/universal/shared/libcameraserver.dylib",
+            "install_name_tool -change libwpiutil.dylib @rpath/libwpiutil.dylib osx/universal/shared/libcameraserver.dylib",
         ],
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_wpilibnewcommands_wpilibnewcommands-cpp_windowsx86-64",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/wpilibNewCommands/wpilibNewCommands-cpp/2026.2.2/wpilibNewCommands-cpp-2026.2.2-windowsx86-64.zip",
-        sha256 = "957d274d52c82afc4ff16dae178b641ca55c377dac7fd58f4a2a16ee6753748c",
-        build_file = "@bzlmodrio-allwpilib//private/cpp/wpilibNewCommands:shared.BUILD.bazel",
+        "bazelrio_org_wpilib_cameraserver_cameraserver-cpp_windowsx86-64",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/cameraserver/cameraserver-cpp/2027.0.0-alpha-8/cameraserver-cpp-2027.0.0-alpha-8-windowsx86-64.zip",
+        sha256 = "b74ed82ac8df85e28abc2a582376128752d9657cff86a3588186708d49a69030",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/cameraserver:shared.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_wpilibnewcommands_wpilibnewcommands-cpp_windowsarm64",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/wpilibNewCommands/wpilibNewCommands-cpp/2026.2.2/wpilibNewCommands-cpp-2026.2.2-windowsarm64.zip",
-        sha256 = "7f89c8ab574c0b11dbed284676a8b9af2cc432d4c6474bec23da07f5074c9609",
-        build_file = "@bzlmodrio-allwpilib//private/cpp/wpilibNewCommands:shared.BUILD.bazel",
+        "bazelrio_org_wpilib_cameraserver_cameraserver-cpp_windowsarm64",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/cameraserver/cameraserver-cpp/2027.0.0-alpha-8/cameraserver-cpp-2027.0.0-alpha-8-windowsarm64.zip",
+        sha256 = "19f9694ab5e4023353a385e881dbd990fb3c3d72948a8bb2b0658a2f36a2f6e3",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/cameraserver:shared.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_wpilibnewcommands_wpilibnewcommands-cpp_linuxarm32static",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/wpilibNewCommands/wpilibNewCommands-cpp/2026.2.2/wpilibNewCommands-cpp-2026.2.2-linuxarm32static.zip",
-        sha256 = "e3e5e7d4dcf7444a263967c53b32e8a13b72ad16e051b4b97bdcd41802e36648",
-        build_file = "@bzlmodrio-allwpilib//private/cpp/wpilibNewCommands:static.BUILD.bazel",
+        "bazelrio_org_wpilib_cameraserver_cameraserver-cpp_linuxarm64static",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/cameraserver/cameraserver-cpp/2027.0.0-alpha-8/cameraserver-cpp-2027.0.0-alpha-8-linuxarm64static.zip",
+        sha256 = "12d434f10ff1a2c5cbbe9be3fe1dec163bf94e8f082ae0a300257facb6d75396",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/cameraserver:static.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_wpilibnewcommands_wpilibnewcommands-cpp_linuxarm64static",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/wpilibNewCommands/wpilibNewCommands-cpp/2026.2.2/wpilibNewCommands-cpp-2026.2.2-linuxarm64static.zip",
-        sha256 = "6b794ff7b68c0b8b2b94cb6dc6e705f5c3c622dadaeab75b832ce0eacef9900c",
-        build_file = "@bzlmodrio-allwpilib//private/cpp/wpilibNewCommands:static.BUILD.bazel",
+        "bazelrio_org_wpilib_cameraserver_cameraserver-cpp_linuxx86-64static",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/cameraserver/cameraserver-cpp/2027.0.0-alpha-8/cameraserver-cpp-2027.0.0-alpha-8-linuxx86-64static.zip",
+        sha256 = "d0190fe4cb39cace7dfefcc5682bb96765dccbbe4314cd8b9f94cdeed6c74116",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/cameraserver:static.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_wpilibnewcommands_wpilibnewcommands-cpp_linuxx86-64static",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/wpilibNewCommands/wpilibNewCommands-cpp/2026.2.2/wpilibNewCommands-cpp-2026.2.2-linuxx86-64static.zip",
-        sha256 = "eeb868ebe6822e5a9735f44020c316da64f5c6ce8dd2fb3359adc78928c10e0b",
-        build_file = "@bzlmodrio-allwpilib//private/cpp/wpilibNewCommands:static.BUILD.bazel",
+        "bazelrio_org_wpilib_cameraserver_cameraserver-cpp_osxuniversalstatic",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/cameraserver/cameraserver-cpp/2027.0.0-alpha-8/cameraserver-cpp-2027.0.0-alpha-8-osxuniversalstatic.zip",
+        sha256 = "b3c9697ae663d3081812f7b18758589c112aadc0deec5b91d90f7e039888511d",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/cameraserver:static.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_wpilibnewcommands_wpilibnewcommands-cpp_osxuniversalstatic",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/wpilibNewCommands/wpilibNewCommands-cpp/2026.2.2/wpilibNewCommands-cpp-2026.2.2-osxuniversalstatic.zip",
-        sha256 = "497b480e41865a3e0648020f84eb02c97a2c8815bc576d5a172b828a0f25d467",
-        build_file = "@bzlmodrio-allwpilib//private/cpp/wpilibNewCommands:static.BUILD.bazel",
+        "bazelrio_org_wpilib_cameraserver_cameraserver-cpp_windowsx86-64static",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/cameraserver/cameraserver-cpp/2027.0.0-alpha-8/cameraserver-cpp-2027.0.0-alpha-8-windowsx86-64static.zip",
+        sha256 = "9b3ea098629704d1781ad3769df61d6396a691ba78c0e5cf8d56ff94e8ec1624",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/cameraserver:static.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_wpilibnewcommands_wpilibnewcommands-cpp_windowsx86-64static",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/wpilibNewCommands/wpilibNewCommands-cpp/2026.2.2/wpilibNewCommands-cpp-2026.2.2-windowsx86-64static.zip",
-        sha256 = "1c59e87f08c1bf3cca2facd67ea61fc226d921bac5820c1ea848e8fc622d1c6e",
-        build_file = "@bzlmodrio-allwpilib//private/cpp/wpilibNewCommands:static.BUILD.bazel",
+        "bazelrio_org_wpilib_cameraserver_cameraserver-cpp_windowsarm64static",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/cameraserver/cameraserver-cpp/2027.0.0-alpha-8/cameraserver-cpp-2027.0.0-alpha-8-windowsarm64static.zip",
+        sha256 = "bf85c82f57ec810799f73633b26d55aef11dbe0b9aea50660d0e7805b031d629",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/cameraserver:static.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_wpilibnewcommands_wpilibnewcommands-cpp_windowsarm64static",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/wpilibNewCommands/wpilibNewCommands-cpp/2026.2.2/wpilibNewCommands-cpp-2026.2.2-windowsarm64static.zip",
-        sha256 = "197f698b31b2e353f01b8604354c76c47fd9745646c3720f1f0709aed3488baf",
-        build_file = "@bzlmodrio-allwpilib//private/cpp/wpilibNewCommands:static.BUILD.bazel",
+        "bazelrio_org_wpilib_cameraserver_cameraserver-cpp_linuxarm64debug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/cameraserver/cameraserver-cpp/2027.0.0-alpha-8/cameraserver-cpp-2027.0.0-alpha-8-linuxarm64debug.zip",
+        sha256 = "18eb32d455c05cd461f364c75b843a18c4307f2c4ddf1d9b40ffe6294eab7ac1",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/cameraserver:shared.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_wpilibnewcommands_wpilibnewcommands-cpp_linuxarm32debug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/wpilibNewCommands/wpilibNewCommands-cpp/2026.2.2/wpilibNewCommands-cpp-2026.2.2-linuxarm32debug.zip",
-        sha256 = "e8ae2dd3a0522598037533b4abe8945009eeb25cdf1480356eaa2e2d5f9aabc6",
-        build_file = "@bzlmodrio-allwpilib//private/cpp/wpilibNewCommands:shared.BUILD.bazel",
+        "bazelrio_org_wpilib_cameraserver_cameraserver-cpp_linuxx86-64debug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/cameraserver/cameraserver-cpp/2027.0.0-alpha-8/cameraserver-cpp-2027.0.0-alpha-8-linuxx86-64debug.zip",
+        sha256 = "298700c9f26ed74cfd173f243c3faa1108d2e327c5c8b14ddb5e022865c625c6",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/cameraserver:shared.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_wpilibnewcommands_wpilibnewcommands-cpp_linuxarm64debug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/wpilibNewCommands/wpilibNewCommands-cpp/2026.2.2/wpilibNewCommands-cpp-2026.2.2-linuxarm64debug.zip",
-        sha256 = "c00b5def64936d3aace566302cd156034fca673fefd47d625f06fc5fa2825bcc",
-        build_file = "@bzlmodrio-allwpilib//private/cpp/wpilibNewCommands:shared.BUILD.bazel",
-    )
-    maybe(
-        http_archive,
-        "bazelrio_edu_wpi_first_wpilibnewcommands_wpilibnewcommands-cpp_linuxx86-64debug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/wpilibNewCommands/wpilibNewCommands-cpp/2026.2.2/wpilibNewCommands-cpp-2026.2.2-linuxx86-64debug.zip",
-        sha256 = "c9a5d470a578326128eaba398943a0e833963f7097bfffba8882fb953fccc967",
-        build_file = "@bzlmodrio-allwpilib//private/cpp/wpilibNewCommands:shared.BUILD.bazel",
-    )
-    maybe(
-        http_archive,
-        "bazelrio_edu_wpi_first_wpilibnewcommands_wpilibnewcommands-cpp_osxuniversaldebug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/wpilibNewCommands/wpilibNewCommands-cpp/2026.2.2/wpilibNewCommands-cpp-2026.2.2-osxuniversaldebug.zip",
-        sha256 = "9b8dd5abd16e5a6085b58c9ba25bdfe855c0757a3326c670a526098f1ce16d91",
-        build_file = "@bzlmodrio-allwpilib//private/cpp/wpilibNewCommands:shared.BUILD.bazel",
+        "bazelrio_org_wpilib_cameraserver_cameraserver-cpp_osxuniversaldebug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/cameraserver/cameraserver-cpp/2027.0.0-alpha-8/cameraserver-cpp-2027.0.0-alpha-8-osxuniversaldebug.zip",
+        sha256 = "d13c6175e7cd362f8ecd4b067d1948c14f9f7dd82c311d7e424c7893e061e37b",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/cameraserver:shared.BUILD.bazel",
         patch_cmds = [
-            "install_name_tool -id @rpath/libwpilibNewCommands.dylib osx/universal/shared/libwpilibNewCommands.dylib",
-            "install_name_tool -change libcameraserver.dylib @rpath/libcameraserver.dylib osx/universal/shared/libwpilibNewCommands.dylib",
-            "install_name_tool -change libcscore.dylib @rpath/libcscore.dylib osx/universal/shared/libwpilibNewCommands.dylib",
-            "install_name_tool -change libntcore.dylib @rpath/libntcore.dylib osx/universal/shared/libwpilibNewCommands.dylib",
-            "install_name_tool -change libwpiHal.dylib @rpath/libwpiHal.dylib osx/universal/shared/libwpilibNewCommands.dylib",
-            "install_name_tool -change libwpilibc.dylib @rpath/libwpilibc.dylib osx/universal/shared/libwpilibNewCommands.dylib",
-            "install_name_tool -change libwpimath.dylib @rpath/libwpimath.dylib osx/universal/shared/libwpilibNewCommands.dylib",
-            "install_name_tool -change libwpinet.dylib @rpath/libwpinet.dylib osx/universal/shared/libwpilibNewCommands.dylib",
-            "install_name_tool -change libwpiutil.dylib @rpath/libwpiutil.dylib osx/universal/shared/libwpilibNewCommands.dylib",
+            "install_name_tool -id @rpath/libcameraserver.dylib osx/universal/shared/libcameraserver.dylib",
+            "install_name_tool -change libcscore.dylib @rpath/libcscore.dylib osx/universal/shared/libcameraserver.dylib",
+            "install_name_tool -change libdatalog.dylib @rpath/libdatalog.dylib osx/universal/shared/libcameraserver.dylib",
+            "install_name_tool -change libntcore.dylib @rpath/libntcore.dylib osx/universal/shared/libcameraserver.dylib",
+            "install_name_tool -change libtelemetry.dylib @rpath/libtelemetry.dylib osx/universal/shared/libcameraserver.dylib",
+            "install_name_tool -change libtunables.dylib @rpath/libtunables.dylib osx/universal/shared/libcameraserver.dylib",
+            "install_name_tool -change libwpiHal.dylib @rpath/libwpiHal.dylib osx/universal/shared/libcameraserver.dylib",
+            "install_name_tool -change libwpilibc.dylib @rpath/libwpilibc.dylib osx/universal/shared/libcameraserver.dylib",
+            "install_name_tool -change libwpimath.dylib @rpath/libwpimath.dylib osx/universal/shared/libcameraserver.dylib",
+            "install_name_tool -change libwpinet.dylib @rpath/libwpinet.dylib osx/universal/shared/libcameraserver.dylib",
+            "install_name_tool -change libwpiutil.dylib @rpath/libwpiutil.dylib osx/universal/shared/libcameraserver.dylib",
         ],
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_wpilibnewcommands_wpilibnewcommands-cpp_windowsx86-64debug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/wpilibNewCommands/wpilibNewCommands-cpp/2026.2.2/wpilibNewCommands-cpp-2026.2.2-windowsx86-64debug.zip",
-        sha256 = "12b509d11ab32c8769851982f9b58d3720fc0b73e3cf4cac0f070af8c7b9b3d3",
-        build_file = "@bzlmodrio-allwpilib//private/cpp/wpilibNewCommands:shared.BUILD.bazel",
+        "bazelrio_org_wpilib_cameraserver_cameraserver-cpp_windowsx86-64debug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/cameraserver/cameraserver-cpp/2027.0.0-alpha-8/cameraserver-cpp-2027.0.0-alpha-8-windowsx86-64debug.zip",
+        sha256 = "99e1315b20567fd43da26c38990ec66b2f9ec054fae07859b967fe7a7c179bc3",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/cameraserver:shared.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_wpilibnewcommands_wpilibnewcommands-cpp_windowsarm64debug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/wpilibNewCommands/wpilibNewCommands-cpp/2026.2.2/wpilibNewCommands-cpp-2026.2.2-windowsarm64debug.zip",
-        sha256 = "7be83918acacc9973da37b16fbcd98bd0c4e6f3dcc1798c7c7a2dde4194434f8",
-        build_file = "@bzlmodrio-allwpilib//private/cpp/wpilibNewCommands:shared.BUILD.bazel",
+        "bazelrio_org_wpilib_cameraserver_cameraserver-cpp_windowsarm64debug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/cameraserver/cameraserver-cpp/2027.0.0-alpha-8/cameraserver-cpp-2027.0.0-alpha-8-windowsarm64debug.zip",
+        sha256 = "6249c1c8cac302c3371ce548ef3186deff28e06bc26983414ff94e7f47f155d5",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/cameraserver:shared.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_wpilibnewcommands_wpilibnewcommands-cpp_linuxarm32staticdebug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/wpilibNewCommands/wpilibNewCommands-cpp/2026.2.2/wpilibNewCommands-cpp-2026.2.2-linuxarm32staticdebug.zip",
-        sha256 = "5455609009127909cdd0b651df71e93218004529cebe1692278158556085d4bc",
-        build_file = "@bzlmodrio-allwpilib//private/cpp/wpilibNewCommands:static.BUILD.bazel",
+        "bazelrio_org_wpilib_cameraserver_cameraserver-cpp_linuxarm64staticdebug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/cameraserver/cameraserver-cpp/2027.0.0-alpha-8/cameraserver-cpp-2027.0.0-alpha-8-linuxarm64staticdebug.zip",
+        sha256 = "0c7446b1604c68213ea0a0224851c2ee35e012c8091113e77d9513030abf1321",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/cameraserver:static.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_wpilibnewcommands_wpilibnewcommands-cpp_linuxarm64staticdebug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/wpilibNewCommands/wpilibNewCommands-cpp/2026.2.2/wpilibNewCommands-cpp-2026.2.2-linuxarm64staticdebug.zip",
-        sha256 = "6b408a6dd466a23ddff0fc83707aa48081ee6f2a8052234b6eb4a130135b2ea3",
-        build_file = "@bzlmodrio-allwpilib//private/cpp/wpilibNewCommands:static.BUILD.bazel",
+        "bazelrio_org_wpilib_cameraserver_cameraserver-cpp_linuxx86-64staticdebug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/cameraserver/cameraserver-cpp/2027.0.0-alpha-8/cameraserver-cpp-2027.0.0-alpha-8-linuxx86-64staticdebug.zip",
+        sha256 = "06b9c3688bb86c037c84d4c204851ab040ce1ba074a0673965aa3922962c120c",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/cameraserver:static.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_wpilibnewcommands_wpilibnewcommands-cpp_linuxx86-64staticdebug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/wpilibNewCommands/wpilibNewCommands-cpp/2026.2.2/wpilibNewCommands-cpp-2026.2.2-linuxx86-64staticdebug.zip",
-        sha256 = "8e0ff9c7ae8b6a22ca723dec68c2a9b3ff18c5b1630dd858d2bff5e54a3f7dda",
-        build_file = "@bzlmodrio-allwpilib//private/cpp/wpilibNewCommands:static.BUILD.bazel",
+        "bazelrio_org_wpilib_cameraserver_cameraserver-cpp_osxuniversalstaticdebug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/cameraserver/cameraserver-cpp/2027.0.0-alpha-8/cameraserver-cpp-2027.0.0-alpha-8-osxuniversalstaticdebug.zip",
+        sha256 = "7ae77b14dc37c43cb0c987de0ec237910c0e618975aafa1543e983235216729c",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/cameraserver:static.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_wpilibnewcommands_wpilibnewcommands-cpp_osxuniversalstaticdebug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/wpilibNewCommands/wpilibNewCommands-cpp/2026.2.2/wpilibNewCommands-cpp-2026.2.2-osxuniversalstaticdebug.zip",
-        sha256 = "ad68ff23a081d579878947402741f5a8cbcc23c9c2bb220c4f350f1fa3954286",
-        build_file = "@bzlmodrio-allwpilib//private/cpp/wpilibNewCommands:static.BUILD.bazel",
+        "bazelrio_org_wpilib_cameraserver_cameraserver-cpp_windowsx86-64staticdebug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/cameraserver/cameraserver-cpp/2027.0.0-alpha-8/cameraserver-cpp-2027.0.0-alpha-8-windowsx86-64staticdebug.zip",
+        sha256 = "49d7ecf0a6142668e58ad607d6bd4df50bca9da01a114ea993f3f0cc6a6acba6",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/cameraserver:static.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_wpilibnewcommands_wpilibnewcommands-cpp_windowsx86-64staticdebug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/wpilibNewCommands/wpilibNewCommands-cpp/2026.2.2/wpilibNewCommands-cpp-2026.2.2-windowsx86-64staticdebug.zip",
-        sha256 = "0e9820e7ed8028e22f77de8ad4e4629044976920943fca44ef62b3398e77c6ad",
-        build_file = "@bzlmodrio-allwpilib//private/cpp/wpilibNewCommands:static.BUILD.bazel",
+        "bazelrio_org_wpilib_cameraserver_cameraserver-cpp_windowsarm64staticdebug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/cameraserver/cameraserver-cpp/2027.0.0-alpha-8/cameraserver-cpp-2027.0.0-alpha-8-windowsarm64staticdebug.zip",
+        sha256 = "bd903b901fe750b0725511b0443835b2c11348c74eb16bfbbea6206f45b41553",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/cameraserver:static.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_wpilibnewcommands_wpilibnewcommands-cpp_windowsarm64staticdebug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/wpilibNewCommands/wpilibNewCommands-cpp/2026.2.2/wpilibNewCommands-cpp-2026.2.2-windowsarm64staticdebug.zip",
-        sha256 = "b9b7e47a0c18f403434bac5585d4f61ef3e5310f577b537d01cfd87d5c58c4e3",
-        build_file = "@bzlmodrio-allwpilib//private/cpp/wpilibNewCommands:static.BUILD.bazel",
+        "bazelrio_org_wpilib_cameraserver_cameraserver-cpp_linuxsystemcore",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/cameraserver/cameraserver-cpp/2027.0.0-alpha-8/cameraserver-cpp-2027.0.0-alpha-8-linuxsystemcore.zip",
+        sha256 = "9549f594a95f37c71cc232fb2298f5fc895665e4f9b127f17dc5dc501ccb7799",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/cameraserver:shared.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_wpilibnewcommands_wpilibnewcommands-cpp_linuxathena",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/wpilibNewCommands/wpilibNewCommands-cpp/2026.2.2/wpilibNewCommands-cpp-2026.2.2-linuxathena.zip",
-        sha256 = "d373358f22535cdf40dc607ffa0f356bfcae7aaba1b4d396f4e07147fad29ec0",
-        build_file = "@bzlmodrio-allwpilib//private/cpp/wpilibNewCommands:shared.BUILD.bazel",
+        "bazelrio_org_wpilib_cameraserver_cameraserver-cpp_linuxsystemcorestatic",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/cameraserver/cameraserver-cpp/2027.0.0-alpha-8/cameraserver-cpp-2027.0.0-alpha-8-linuxsystemcorestatic.zip",
+        sha256 = "699a3bc9fca403e4937031c30f5d2ec2c0c767d5f74640e48956592d148ce336",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/cameraserver:static.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_wpilibnewcommands_wpilibnewcommands-cpp_linuxathenastatic",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/wpilibNewCommands/wpilibNewCommands-cpp/2026.2.2/wpilibNewCommands-cpp-2026.2.2-linuxathenastatic.zip",
-        sha256 = "cc85e049117f4102082abbadb60dfabcf12ee31e6657c4153126fcb9f910248e",
-        build_file = "@bzlmodrio-allwpilib//private/cpp/wpilibNewCommands:static.BUILD.bazel",
+        "bazelrio_org_wpilib_cameraserver_cameraserver-cpp_linuxsystemcoredebug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/cameraserver/cameraserver-cpp/2027.0.0-alpha-8/cameraserver-cpp-2027.0.0-alpha-8-linuxsystemcoredebug.zip",
+        sha256 = "c23a7e98871b6dbab29e6ccdd2c4670b273b1779e6e1f81f7b26ebfd7985849a",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/cameraserver:shared.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_wpilibnewcommands_wpilibnewcommands-cpp_linuxathenadebug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/wpilibNewCommands/wpilibNewCommands-cpp/2026.2.2/wpilibNewCommands-cpp-2026.2.2-linuxathenadebug.zip",
-        sha256 = "05090a7cc6b2f3f0d019a5c6e6951964a8b1b6a5c32085d1858e078c21c62ee7",
-        build_file = "@bzlmodrio-allwpilib//private/cpp/wpilibNewCommands:shared.BUILD.bazel",
+        "bazelrio_org_wpilib_cameraserver_cameraserver-cpp_linuxsystemcorestaticdebug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/cameraserver/cameraserver-cpp/2027.0.0-alpha-8/cameraserver-cpp-2027.0.0-alpha-8-linuxsystemcorestaticdebug.zip",
+        sha256 = "f41de48751a1ae974a7c4a1f42bf530505147c1438e96c56fd481ad57b5a6807",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/cameraserver:static.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_wpilibnewcommands_wpilibnewcommands-cpp_linuxathenastaticdebug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/wpilibNewCommands/wpilibNewCommands-cpp/2026.2.2/wpilibNewCommands-cpp-2026.2.2-linuxathenastaticdebug.zip",
-        sha256 = "836c6ca45adc9d42c394d754a4b7833873a879a7a6095d1defb9683b0bd7ab30",
-        build_file = "@bzlmodrio-allwpilib//private/cpp/wpilibNewCommands:static.BUILD.bazel",
-    )
-    maybe(
-        http_archive,
-        "bazelrio_edu_wpi_first_romivendordep_romivendordep-cpp_headers",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/romiVendordep/romiVendordep-cpp/2026.2.2/romiVendordep-cpp-2026.2.2-headers.zip",
-        sha256 = "992c6523d67ad5b403e5272aeae20e3a5950d1e64bb2087e6d39859af328bcc6",
+        "bazelrio_org_wpilib_drivers_drivers-cpp_headers",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/drivers/drivers-cpp/2027.0.0-alpha-8/drivers-cpp-2027.0.0-alpha-8-headers.zip",
+        sha256 = "3b043572a8488b0e7f96570894a7ec49f4472c7284c189a03937910bc9ddc44c",
         build_file_content = cc_library_headers,
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_romivendordep_romivendordep-cpp_sources",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/romiVendordep/romiVendordep-cpp/2026.2.2/romiVendordep-cpp-2026.2.2-sources.zip",
-        sha256 = "2ca2a1d88836c7f88222b4655f0842f3584d3095faef2b5e47b98031c4e3e190",
+        "bazelrio_org_wpilib_drivers_drivers-cpp_sources",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/drivers/drivers-cpp/2027.0.0-alpha-8/drivers-cpp-2027.0.0-alpha-8-sources.zip",
+        sha256 = "0c903a0e0f851051c7f32f2880a5f4c960f7e98e06636ebbd21b4f54a8bfc8a4",
         build_file_content = cc_library_sources,
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_romivendordep_romivendordep-cpp_linuxarm32",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/romiVendordep/romiVendordep-cpp/2026.2.2/romiVendordep-cpp-2026.2.2-linuxarm32.zip",
-        sha256 = "a4603988d49cf147f9a92ba8d19ddbd80c3b11ba4ac6a84eb578ee3c85d8a705",
+        "bazelrio_org_wpilib_drivers_drivers-cpp_linuxarm64",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/drivers/drivers-cpp/2027.0.0-alpha-8/drivers-cpp-2027.0.0-alpha-8-linuxarm64.zip",
+        sha256 = "3c0aec78a6c4c8808ace2e6722c80757d9730ed5e1f810e01d5354579b988b05",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/drivers:shared.BUILD.bazel",
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_drivers_drivers-cpp_linuxx86-64",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/drivers/drivers-cpp/2027.0.0-alpha-8/drivers-cpp-2027.0.0-alpha-8-linuxx86-64.zip",
+        sha256 = "a657bc42eeaeff61b555981a70e50623dccdd7a9b75df7a610c8c51aac0519f0",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/drivers:shared.BUILD.bazel",
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_drivers_drivers-cpp_osxuniversal",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/drivers/drivers-cpp/2027.0.0-alpha-8/drivers-cpp-2027.0.0-alpha-8-osxuniversal.zip",
+        sha256 = "1373e5c075456ba9df79c98657abbb5bfb92d3a47609672f56bcfefbb2edc045",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/drivers:shared.BUILD.bazel",
+        patch_cmds = [
+            "install_name_tool -id @rpath/libdrivers.dylib osx/universal/shared/libdrivers.dylib",
+            "install_name_tool -change libdatalog.dylib @rpath/libdatalog.dylib osx/universal/shared/libdrivers.dylib",
+            "install_name_tool -change libntcore.dylib @rpath/libntcore.dylib osx/universal/shared/libdrivers.dylib",
+            "install_name_tool -change libtelemetry.dylib @rpath/libtelemetry.dylib osx/universal/shared/libdrivers.dylib",
+            "install_name_tool -change libtunables.dylib @rpath/libtunables.dylib osx/universal/shared/libdrivers.dylib",
+            "install_name_tool -change libwpiHal.dylib @rpath/libwpiHal.dylib osx/universal/shared/libdrivers.dylib",
+            "install_name_tool -change libwpilibc.dylib @rpath/libwpilibc.dylib osx/universal/shared/libdrivers.dylib",
+            "install_name_tool -change libwpimath.dylib @rpath/libwpimath.dylib osx/universal/shared/libdrivers.dylib",
+            "install_name_tool -change libwpinet.dylib @rpath/libwpinet.dylib osx/universal/shared/libdrivers.dylib",
+            "install_name_tool -change libwpiutil.dylib @rpath/libwpiutil.dylib osx/universal/shared/libdrivers.dylib",
+        ],
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_drivers_drivers-cpp_windowsx86-64",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/drivers/drivers-cpp/2027.0.0-alpha-8/drivers-cpp-2027.0.0-alpha-8-windowsx86-64.zip",
+        sha256 = "f474367646c651f5928a09efdbd64e1801a2974c810374e6213c69c8313e0e23",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/drivers:shared.BUILD.bazel",
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_drivers_drivers-cpp_windowsarm64",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/drivers/drivers-cpp/2027.0.0-alpha-8/drivers-cpp-2027.0.0-alpha-8-windowsarm64.zip",
+        sha256 = "97518f2bd30f83e09d93ae7ff9cfb3710b227588d3432e2be10d3beac932a072",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/drivers:shared.BUILD.bazel",
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_drivers_drivers-cpp_linuxarm64static",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/drivers/drivers-cpp/2027.0.0-alpha-8/drivers-cpp-2027.0.0-alpha-8-linuxarm64static.zip",
+        sha256 = "3b494155cb89563106709115712659b2d715d588f7798ffd403ff2eeb9d71d04",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/drivers:static.BUILD.bazel",
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_drivers_drivers-cpp_linuxx86-64static",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/drivers/drivers-cpp/2027.0.0-alpha-8/drivers-cpp-2027.0.0-alpha-8-linuxx86-64static.zip",
+        sha256 = "dcf026f8731f4f50448709265e6de5824b2d2316d936449ab9a96a51d324c49a",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/drivers:static.BUILD.bazel",
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_drivers_drivers-cpp_osxuniversalstatic",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/drivers/drivers-cpp/2027.0.0-alpha-8/drivers-cpp-2027.0.0-alpha-8-osxuniversalstatic.zip",
+        sha256 = "fabd6c5e64336c82e68d81c9155e3ad756ebe47d8d0dfd450959cc8fc1e494e5",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/drivers:static.BUILD.bazel",
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_drivers_drivers-cpp_windowsx86-64static",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/drivers/drivers-cpp/2027.0.0-alpha-8/drivers-cpp-2027.0.0-alpha-8-windowsx86-64static.zip",
+        sha256 = "13a61e6a3133bec4cf49e48a9c901fda9a5013246fa2e231e086d41314da7000",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/drivers:static.BUILD.bazel",
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_drivers_drivers-cpp_windowsarm64static",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/drivers/drivers-cpp/2027.0.0-alpha-8/drivers-cpp-2027.0.0-alpha-8-windowsarm64static.zip",
+        sha256 = "574073bc77005c7a5b01dca941c26c6a09c809460b4210b4bbb8943797a7a6ce",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/drivers:static.BUILD.bazel",
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_drivers_drivers-cpp_linuxarm64debug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/drivers/drivers-cpp/2027.0.0-alpha-8/drivers-cpp-2027.0.0-alpha-8-linuxarm64debug.zip",
+        sha256 = "39fe5354468dd5c2d27ff47d275a5448f6b45b252e195c18e8e91e2812418ff7",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/drivers:shared.BUILD.bazel",
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_drivers_drivers-cpp_linuxx86-64debug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/drivers/drivers-cpp/2027.0.0-alpha-8/drivers-cpp-2027.0.0-alpha-8-linuxx86-64debug.zip",
+        sha256 = "2dacf63a1e16497f4e4148d7bebba32799655710aca59154d5197dcce85a0a18",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/drivers:shared.BUILD.bazel",
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_drivers_drivers-cpp_osxuniversaldebug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/drivers/drivers-cpp/2027.0.0-alpha-8/drivers-cpp-2027.0.0-alpha-8-osxuniversaldebug.zip",
+        sha256 = "60d6ab863b30fbca697775665c33cb884dc96e78c70c04b14b3169a164161fd5",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/drivers:shared.BUILD.bazel",
+        patch_cmds = [
+            "install_name_tool -id @rpath/libdrivers.dylib osx/universal/shared/libdrivers.dylib",
+            "install_name_tool -change libdatalog.dylib @rpath/libdatalog.dylib osx/universal/shared/libdrivers.dylib",
+            "install_name_tool -change libntcore.dylib @rpath/libntcore.dylib osx/universal/shared/libdrivers.dylib",
+            "install_name_tool -change libtelemetry.dylib @rpath/libtelemetry.dylib osx/universal/shared/libdrivers.dylib",
+            "install_name_tool -change libtunables.dylib @rpath/libtunables.dylib osx/universal/shared/libdrivers.dylib",
+            "install_name_tool -change libwpiHal.dylib @rpath/libwpiHal.dylib osx/universal/shared/libdrivers.dylib",
+            "install_name_tool -change libwpilibc.dylib @rpath/libwpilibc.dylib osx/universal/shared/libdrivers.dylib",
+            "install_name_tool -change libwpimath.dylib @rpath/libwpimath.dylib osx/universal/shared/libdrivers.dylib",
+            "install_name_tool -change libwpinet.dylib @rpath/libwpinet.dylib osx/universal/shared/libdrivers.dylib",
+            "install_name_tool -change libwpiutil.dylib @rpath/libwpiutil.dylib osx/universal/shared/libdrivers.dylib",
+        ],
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_drivers_drivers-cpp_windowsx86-64debug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/drivers/drivers-cpp/2027.0.0-alpha-8/drivers-cpp-2027.0.0-alpha-8-windowsx86-64debug.zip",
+        sha256 = "9e34e57aa298a801b9bb967fddf5712fe257134092b39772dd51c3ff609563a4",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/drivers:shared.BUILD.bazel",
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_drivers_drivers-cpp_windowsarm64debug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/drivers/drivers-cpp/2027.0.0-alpha-8/drivers-cpp-2027.0.0-alpha-8-windowsarm64debug.zip",
+        sha256 = "d490483deeeb049f99cb23b1ffa1f5cd4e61320b7e862a16e3c0ed136c400c3e",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/drivers:shared.BUILD.bazel",
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_drivers_drivers-cpp_linuxarm64staticdebug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/drivers/drivers-cpp/2027.0.0-alpha-8/drivers-cpp-2027.0.0-alpha-8-linuxarm64staticdebug.zip",
+        sha256 = "2b6ebc8300978d9fa5363689911e421640d677e3773c4a824832ab716dfd916c",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/drivers:static.BUILD.bazel",
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_drivers_drivers-cpp_linuxx86-64staticdebug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/drivers/drivers-cpp/2027.0.0-alpha-8/drivers-cpp-2027.0.0-alpha-8-linuxx86-64staticdebug.zip",
+        sha256 = "eceaeb1b3bad071e4f6e53c667d0323a20e3a769cfb5b7f5f434e02ff1cd6f06",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/drivers:static.BUILD.bazel",
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_drivers_drivers-cpp_osxuniversalstaticdebug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/drivers/drivers-cpp/2027.0.0-alpha-8/drivers-cpp-2027.0.0-alpha-8-osxuniversalstaticdebug.zip",
+        sha256 = "9d0ae505fa9fce17e32496bae9fe7fdef86b7d6e4c93c3c011c286e6fed074ff",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/drivers:static.BUILD.bazel",
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_drivers_drivers-cpp_windowsx86-64staticdebug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/drivers/drivers-cpp/2027.0.0-alpha-8/drivers-cpp-2027.0.0-alpha-8-windowsx86-64staticdebug.zip",
+        sha256 = "cdcecefe1bbc1ba8e8d2e4f26b70d96afe4c9e92bd05469005908a01d34e8dbf",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/drivers:static.BUILD.bazel",
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_drivers_drivers-cpp_windowsarm64staticdebug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/drivers/drivers-cpp/2027.0.0-alpha-8/drivers-cpp-2027.0.0-alpha-8-windowsarm64staticdebug.zip",
+        sha256 = "6a042293a532f17a5a020f73b6165dc07513d988785f9cc08a7a63a532397d9a",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/drivers:static.BUILD.bazel",
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_drivers_drivers-cpp_linuxsystemcore",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/drivers/drivers-cpp/2027.0.0-alpha-8/drivers-cpp-2027.0.0-alpha-8-linuxsystemcore.zip",
+        sha256 = "efe2102f06db95e93db7d8ae74c57705dac76b9432b5d65f91eef4c14266b56d",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/drivers:shared.BUILD.bazel",
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_drivers_drivers-cpp_linuxsystemcorestatic",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/drivers/drivers-cpp/2027.0.0-alpha-8/drivers-cpp-2027.0.0-alpha-8-linuxsystemcorestatic.zip",
+        sha256 = "3e2f6bf7a6a2d7f477c8bd7ec9f197741342b1810ba389c6d934b8effd8b1a8c",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/drivers:static.BUILD.bazel",
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_drivers_drivers-cpp_linuxsystemcoredebug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/drivers/drivers-cpp/2027.0.0-alpha-8/drivers-cpp-2027.0.0-alpha-8-linuxsystemcoredebug.zip",
+        sha256 = "93b65633d216d1330ed3e6c7c5a554774f2baf80affcb393897d9f2763f785da",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/drivers:shared.BUILD.bazel",
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_drivers_drivers-cpp_linuxsystemcorestaticdebug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/drivers/drivers-cpp/2027.0.0-alpha-8/drivers-cpp-2027.0.0-alpha-8-linuxsystemcorestaticdebug.zip",
+        sha256 = "612db8709cbb31c3478f1e7a1802f04eaa2554a74e0589d9a351e7c8e879d5c3",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/drivers:static.BUILD.bazel",
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_commandsv2_commandsv2-cpp_headers",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/commandsv2/commandsv2-cpp/2027.0.0-alpha-8/commandsv2-cpp-2027.0.0-alpha-8-headers.zip",
+        sha256 = "61d5c409ad44d9851552d97639ca92d3849fb103f6a03bf4d0dc233f5fb92a19",
+        build_file_content = cc_library_headers,
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_commandsv2_commandsv2-cpp_sources",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/commandsv2/commandsv2-cpp/2027.0.0-alpha-8/commandsv2-cpp-2027.0.0-alpha-8-sources.zip",
+        sha256 = "2a07c11ff04cc9b2643b80017e10e9eef8ed1112e78d9b3bfb223df1fc6fc216",
+        build_file_content = cc_library_sources,
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_commandsv2_commandsv2-cpp_linuxarm64",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/commandsv2/commandsv2-cpp/2027.0.0-alpha-8/commandsv2-cpp-2027.0.0-alpha-8-linuxarm64.zip",
+        sha256 = "731af75b2579285a315760b2f94601892b28471095decd8560c14cab95fc886d",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/commandsv2:shared.BUILD.bazel",
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_commandsv2_commandsv2-cpp_linuxx86-64",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/commandsv2/commandsv2-cpp/2027.0.0-alpha-8/commandsv2-cpp-2027.0.0-alpha-8-linuxx86-64.zip",
+        sha256 = "e022b0cbe8d91fa5385d12d6915cc3b11f30aae496f29d6612428815dbd403d1",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/commandsv2:shared.BUILD.bazel",
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_commandsv2_commandsv2-cpp_osxuniversal",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/commandsv2/commandsv2-cpp/2027.0.0-alpha-8/commandsv2-cpp-2027.0.0-alpha-8-osxuniversal.zip",
+        sha256 = "96872f007db3f44acc48fea5063cad09b4b74756bc50467412712a6a847fa1e3",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/commandsv2:shared.BUILD.bazel",
+        patch_cmds = [
+            "install_name_tool -id @rpath/libcommandsv2.dylib osx/universal/shared/libcommandsv2.dylib",
+            "install_name_tool -change libdatalog.dylib @rpath/libdatalog.dylib osx/universal/shared/libcommandsv2.dylib",
+            "install_name_tool -change libntcore.dylib @rpath/libntcore.dylib osx/universal/shared/libcommandsv2.dylib",
+            "install_name_tool -change libtelemetry.dylib @rpath/libtelemetry.dylib osx/universal/shared/libcommandsv2.dylib",
+            "install_name_tool -change libtunables.dylib @rpath/libtunables.dylib osx/universal/shared/libcommandsv2.dylib",
+            "install_name_tool -change libwpiHal.dylib @rpath/libwpiHal.dylib osx/universal/shared/libcommandsv2.dylib",
+            "install_name_tool -change libwpilibc.dylib @rpath/libwpilibc.dylib osx/universal/shared/libcommandsv2.dylib",
+            "install_name_tool -change libwpimath.dylib @rpath/libwpimath.dylib osx/universal/shared/libcommandsv2.dylib",
+            "install_name_tool -change libwpinet.dylib @rpath/libwpinet.dylib osx/universal/shared/libcommandsv2.dylib",
+            "install_name_tool -change libwpiutil.dylib @rpath/libwpiutil.dylib osx/universal/shared/libcommandsv2.dylib",
+        ],
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_commandsv2_commandsv2-cpp_windowsx86-64",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/commandsv2/commandsv2-cpp/2027.0.0-alpha-8/commandsv2-cpp-2027.0.0-alpha-8-windowsx86-64.zip",
+        sha256 = "c12b823febe160593ea884f2902105c71503730a071787ef20fa3ca245eb2a19",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/commandsv2:shared.BUILD.bazel",
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_commandsv2_commandsv2-cpp_windowsarm64",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/commandsv2/commandsv2-cpp/2027.0.0-alpha-8/commandsv2-cpp-2027.0.0-alpha-8-windowsarm64.zip",
+        sha256 = "4810f79b990aaca5c9c066df3f62945c38e8268397ae46c0164f8eea38624e64",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/commandsv2:shared.BUILD.bazel",
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_commandsv2_commandsv2-cpp_linuxarm64static",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/commandsv2/commandsv2-cpp/2027.0.0-alpha-8/commandsv2-cpp-2027.0.0-alpha-8-linuxarm64static.zip",
+        sha256 = "008a6c3ede9daec49f847b37f5dd7044abea31b02f0ad7dc9a0029773f1d7c02",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/commandsv2:static.BUILD.bazel",
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_commandsv2_commandsv2-cpp_linuxx86-64static",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/commandsv2/commandsv2-cpp/2027.0.0-alpha-8/commandsv2-cpp-2027.0.0-alpha-8-linuxx86-64static.zip",
+        sha256 = "08a0313922f3f11a9e5d0ad9c8507c80f9579258e9eaa988ffa0cbdd3d490873",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/commandsv2:static.BUILD.bazel",
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_commandsv2_commandsv2-cpp_osxuniversalstatic",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/commandsv2/commandsv2-cpp/2027.0.0-alpha-8/commandsv2-cpp-2027.0.0-alpha-8-osxuniversalstatic.zip",
+        sha256 = "5489692247cde5d957cf14895c3b4c6f845771ce8c83f28d0146096f86713c51",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/commandsv2:static.BUILD.bazel",
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_commandsv2_commandsv2-cpp_windowsx86-64static",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/commandsv2/commandsv2-cpp/2027.0.0-alpha-8/commandsv2-cpp-2027.0.0-alpha-8-windowsx86-64static.zip",
+        sha256 = "ff2d64dba638023247f517493219969807bd553d476b2dc63b41ff718443b23f",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/commandsv2:static.BUILD.bazel",
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_commandsv2_commandsv2-cpp_windowsarm64static",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/commandsv2/commandsv2-cpp/2027.0.0-alpha-8/commandsv2-cpp-2027.0.0-alpha-8-windowsarm64static.zip",
+        sha256 = "f4ba0b7d6e5a21e926e6149b83743ae4245a76a641416266f27e0f7e37751175",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/commandsv2:static.BUILD.bazel",
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_commandsv2_commandsv2-cpp_linuxarm64debug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/commandsv2/commandsv2-cpp/2027.0.0-alpha-8/commandsv2-cpp-2027.0.0-alpha-8-linuxarm64debug.zip",
+        sha256 = "48daa112d869c90d0117c525c450ae3552dd73f4c65987c67eeff25a43ef9a28",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/commandsv2:shared.BUILD.bazel",
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_commandsv2_commandsv2-cpp_linuxx86-64debug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/commandsv2/commandsv2-cpp/2027.0.0-alpha-8/commandsv2-cpp-2027.0.0-alpha-8-linuxx86-64debug.zip",
+        sha256 = "a79577d83bd1beba29b52b77ffb3c238d85683bfc0ddc27a5bca0d6b02476061",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/commandsv2:shared.BUILD.bazel",
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_commandsv2_commandsv2-cpp_osxuniversaldebug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/commandsv2/commandsv2-cpp/2027.0.0-alpha-8/commandsv2-cpp-2027.0.0-alpha-8-osxuniversaldebug.zip",
+        sha256 = "02ffbe1d43f8c2bb5daaaa077b44398818b9b45082bace4d95d98fe09373ad75",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/commandsv2:shared.BUILD.bazel",
+        patch_cmds = [
+            "install_name_tool -id @rpath/libcommandsv2.dylib osx/universal/shared/libcommandsv2.dylib",
+            "install_name_tool -change libdatalog.dylib @rpath/libdatalog.dylib osx/universal/shared/libcommandsv2.dylib",
+            "install_name_tool -change libntcore.dylib @rpath/libntcore.dylib osx/universal/shared/libcommandsv2.dylib",
+            "install_name_tool -change libtelemetry.dylib @rpath/libtelemetry.dylib osx/universal/shared/libcommandsv2.dylib",
+            "install_name_tool -change libtunables.dylib @rpath/libtunables.dylib osx/universal/shared/libcommandsv2.dylib",
+            "install_name_tool -change libwpiHal.dylib @rpath/libwpiHal.dylib osx/universal/shared/libcommandsv2.dylib",
+            "install_name_tool -change libwpilibc.dylib @rpath/libwpilibc.dylib osx/universal/shared/libcommandsv2.dylib",
+            "install_name_tool -change libwpimath.dylib @rpath/libwpimath.dylib osx/universal/shared/libcommandsv2.dylib",
+            "install_name_tool -change libwpinet.dylib @rpath/libwpinet.dylib osx/universal/shared/libcommandsv2.dylib",
+            "install_name_tool -change libwpiutil.dylib @rpath/libwpiutil.dylib osx/universal/shared/libcommandsv2.dylib",
+        ],
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_commandsv2_commandsv2-cpp_windowsx86-64debug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/commandsv2/commandsv2-cpp/2027.0.0-alpha-8/commandsv2-cpp-2027.0.0-alpha-8-windowsx86-64debug.zip",
+        sha256 = "a6819326003f62a4357b50acbf80d8fbb2ace512e41911157e79e4fc3fbc692a",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/commandsv2:shared.BUILD.bazel",
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_commandsv2_commandsv2-cpp_windowsarm64debug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/commandsv2/commandsv2-cpp/2027.0.0-alpha-8/commandsv2-cpp-2027.0.0-alpha-8-windowsarm64debug.zip",
+        sha256 = "6e05467882b9b34cd7291ebaada6c793a5fc3e71de4b86bb3fabc707668eeef1",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/commandsv2:shared.BUILD.bazel",
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_commandsv2_commandsv2-cpp_linuxarm64staticdebug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/commandsv2/commandsv2-cpp/2027.0.0-alpha-8/commandsv2-cpp-2027.0.0-alpha-8-linuxarm64staticdebug.zip",
+        sha256 = "383c49e6036d00c1d353d97473b13a1a6dab3ffdad8c649d0aa8ac00d0455225",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/commandsv2:static.BUILD.bazel",
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_commandsv2_commandsv2-cpp_linuxx86-64staticdebug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/commandsv2/commandsv2-cpp/2027.0.0-alpha-8/commandsv2-cpp-2027.0.0-alpha-8-linuxx86-64staticdebug.zip",
+        sha256 = "4c4c39502a74689f9d6483078fee43845ff84deb52f10caaf6e307610fc90fde",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/commandsv2:static.BUILD.bazel",
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_commandsv2_commandsv2-cpp_osxuniversalstaticdebug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/commandsv2/commandsv2-cpp/2027.0.0-alpha-8/commandsv2-cpp-2027.0.0-alpha-8-osxuniversalstaticdebug.zip",
+        sha256 = "353bfe25ae5246c60f118ade5ff195b18ffcd4ba397f0e36349845e7cb4a0375",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/commandsv2:static.BUILD.bazel",
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_commandsv2_commandsv2-cpp_windowsx86-64staticdebug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/commandsv2/commandsv2-cpp/2027.0.0-alpha-8/commandsv2-cpp-2027.0.0-alpha-8-windowsx86-64staticdebug.zip",
+        sha256 = "63bccf3d68087b3b28b4cde375e0fad27fea3b6a8edab3a06103f6eea394d13e",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/commandsv2:static.BUILD.bazel",
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_commandsv2_commandsv2-cpp_windowsarm64staticdebug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/commandsv2/commandsv2-cpp/2027.0.0-alpha-8/commandsv2-cpp-2027.0.0-alpha-8-windowsarm64staticdebug.zip",
+        sha256 = "ff8cb6c1b6c8ac736e422b65900695796aa3cbf347635170658613e33d1a8bb9",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/commandsv2:static.BUILD.bazel",
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_commandsv2_commandsv2-cpp_linuxsystemcore",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/commandsv2/commandsv2-cpp/2027.0.0-alpha-8/commandsv2-cpp-2027.0.0-alpha-8-linuxsystemcore.zip",
+        sha256 = "c0e7e1d472ee41a5d169aa02bad9820674cc3839b0d7a218c49a8dfca13d8c54",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/commandsv2:shared.BUILD.bazel",
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_commandsv2_commandsv2-cpp_linuxsystemcorestatic",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/commandsv2/commandsv2-cpp/2027.0.0-alpha-8/commandsv2-cpp-2027.0.0-alpha-8-linuxsystemcorestatic.zip",
+        sha256 = "1797ee4aa6dda3fea08f126d3465159549ec604d4dedc1ee75ae989afd04158f",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/commandsv2:static.BUILD.bazel",
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_commandsv2_commandsv2-cpp_linuxsystemcoredebug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/commandsv2/commandsv2-cpp/2027.0.0-alpha-8/commandsv2-cpp-2027.0.0-alpha-8-linuxsystemcoredebug.zip",
+        sha256 = "b67b25c1f3994a3ec7c3ed181b6d1d300dba06604bb59ec21263804cae1be68e",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/commandsv2:shared.BUILD.bazel",
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_commandsv2_commandsv2-cpp_linuxsystemcorestaticdebug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/commandsv2/commandsv2-cpp/2027.0.0-alpha-8/commandsv2-cpp-2027.0.0-alpha-8-linuxsystemcorestaticdebug.zip",
+        sha256 = "41e92f19eba61ac96358d92ebaaf953e904da8625cfdeb170b5401fcdca780ce",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/commandsv2:static.BUILD.bazel",
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_romivendordep_romivendordep-cpp_headers",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/romiVendordep/romiVendordep-cpp/2027.0.0-alpha-8/romiVendordep-cpp-2027.0.0-alpha-8-headers.zip",
+        sha256 = "b02123f3deb075e3c369ed4b8f34e42bbbd4b49c70afd5b1de24fa90af118109",
+        build_file_content = cc_library_headers,
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_romivendordep_romivendordep-cpp_sources",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/romiVendordep/romiVendordep-cpp/2027.0.0-alpha-8/romiVendordep-cpp-2027.0.0-alpha-8-sources.zip",
+        sha256 = "d8914ef2f92dd5619cda5d96f87631a45a93468f4499792d0571d75b97fc8fd8",
+        build_file_content = cc_library_sources,
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_romivendordep_romivendordep-cpp_linuxarm64",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/romiVendordep/romiVendordep-cpp/2027.0.0-alpha-8/romiVendordep-cpp-2027.0.0-alpha-8-linuxarm64.zip",
+        sha256 = "811aa42fa16a27d702324d1438252056fdb505082aebe385779592860b0c8815",
         build_file = "@bzlmodrio-allwpilib//private/cpp/romiVendordep:shared.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_romivendordep_romivendordep-cpp_linuxarm64",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/romiVendordep/romiVendordep-cpp/2026.2.2/romiVendordep-cpp-2026.2.2-linuxarm64.zip",
-        sha256 = "44e21b83ddaf975522170f2aef8cd1dd8fe1c1db6c1b2c52b037b89a3d07777d",
+        "bazelrio_org_wpilib_romivendordep_romivendordep-cpp_linuxx86-64",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/romiVendordep/romiVendordep-cpp/2027.0.0-alpha-8/romiVendordep-cpp-2027.0.0-alpha-8-linuxx86-64.zip",
+        sha256 = "a69cf20ef69701c47926cf87a81c55d9556d60878e925569a686ca882e8ef4fe",
         build_file = "@bzlmodrio-allwpilib//private/cpp/romiVendordep:shared.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_romivendordep_romivendordep-cpp_linuxx86-64",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/romiVendordep/romiVendordep-cpp/2026.2.2/romiVendordep-cpp-2026.2.2-linuxx86-64.zip",
-        sha256 = "f5d00472ef08e2bf10f995e56b209ddfeaa0b7aaa4afd0bee1b875fc51d3b5a5",
-        build_file = "@bzlmodrio-allwpilib//private/cpp/romiVendordep:shared.BUILD.bazel",
-    )
-    maybe(
-        http_archive,
-        "bazelrio_edu_wpi_first_romivendordep_romivendordep-cpp_osxuniversal",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/romiVendordep/romiVendordep-cpp/2026.2.2/romiVendordep-cpp-2026.2.2-osxuniversal.zip",
-        sha256 = "4b15fe32339d1e0cf5bf42b05dd98f46ac9a904db5e69f0c46e3b6d7f360b222",
+        "bazelrio_org_wpilib_romivendordep_romivendordep-cpp_osxuniversal",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/romiVendordep/romiVendordep-cpp/2027.0.0-alpha-8/romiVendordep-cpp-2027.0.0-alpha-8-osxuniversal.zip",
+        sha256 = "758c1e9346f76e304e398357feab5186b4d6bfc50e75f84b7814f3d4be2ff85b",
         build_file = "@bzlmodrio-allwpilib//private/cpp/romiVendordep:shared.BUILD.bazel",
         patch_cmds = [
             "install_name_tool -id @rpath/libromiVendordep.dylib osx/universal/shared/libromiVendordep.dylib",
+            "install_name_tool -change libdatalog.dylib @rpath/libdatalog.dylib osx/universal/shared/libromiVendordep.dylib",
             "install_name_tool -change libntcore.dylib @rpath/libntcore.dylib osx/universal/shared/libromiVendordep.dylib",
+            "install_name_tool -change libtelemetry.dylib @rpath/libtelemetry.dylib osx/universal/shared/libromiVendordep.dylib",
+            "install_name_tool -change libtunables.dylib @rpath/libtunables.dylib osx/universal/shared/libromiVendordep.dylib",
             "install_name_tool -change libwpiHal.dylib @rpath/libwpiHal.dylib osx/universal/shared/libromiVendordep.dylib",
             "install_name_tool -change libwpilibc.dylib @rpath/libwpilibc.dylib osx/universal/shared/libromiVendordep.dylib",
             "install_name_tool -change libwpimath.dylib @rpath/libwpimath.dylib osx/universal/shared/libromiVendordep.dylib",
@@ -2288,90 +3109,79 @@ def __setup_bzlmodrio_allwpilib_cpp_dependencies(mctx):
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_romivendordep_romivendordep-cpp_windowsx86-64",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/romiVendordep/romiVendordep-cpp/2026.2.2/romiVendordep-cpp-2026.2.2-windowsx86-64.zip",
-        sha256 = "2b9682f26d7b93d0f3ca568072243c53ad6433df78c00ee2308efb6273e9f2c5",
+        "bazelrio_org_wpilib_romivendordep_romivendordep-cpp_windowsx86-64",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/romiVendordep/romiVendordep-cpp/2027.0.0-alpha-8/romiVendordep-cpp-2027.0.0-alpha-8-windowsx86-64.zip",
+        sha256 = "0790362558cc340d07e0b77e8de827d6f747089b1c845ce414dab514a9407c43",
         build_file = "@bzlmodrio-allwpilib//private/cpp/romiVendordep:shared.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_romivendordep_romivendordep-cpp_windowsarm64",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/romiVendordep/romiVendordep-cpp/2026.2.2/romiVendordep-cpp-2026.2.2-windowsarm64.zip",
-        sha256 = "ea8fea8b3452e3f78989a9d56973d7f773bd39c012faaec86d9306543d201f32",
+        "bazelrio_org_wpilib_romivendordep_romivendordep-cpp_windowsarm64",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/romiVendordep/romiVendordep-cpp/2027.0.0-alpha-8/romiVendordep-cpp-2027.0.0-alpha-8-windowsarm64.zip",
+        sha256 = "d04df8a4912d05207b3b8ecc1538310a5a0f812923d69a47b29ccac7222aba85",
         build_file = "@bzlmodrio-allwpilib//private/cpp/romiVendordep:shared.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_romivendordep_romivendordep-cpp_linuxarm32static",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/romiVendordep/romiVendordep-cpp/2026.2.2/romiVendordep-cpp-2026.2.2-linuxarm32static.zip",
-        sha256 = "1390468aac06a5bd2df781190550a7e2994eddc4cabb30fd31230db5a26abc33",
+        "bazelrio_org_wpilib_romivendordep_romivendordep-cpp_linuxarm64static",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/romiVendordep/romiVendordep-cpp/2027.0.0-alpha-8/romiVendordep-cpp-2027.0.0-alpha-8-linuxarm64static.zip",
+        sha256 = "6f31b72aa3448e340e9dd0c5cc63c816b78fc57c484d7ed47bd64dc8925afa24",
         build_file = "@bzlmodrio-allwpilib//private/cpp/romiVendordep:static.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_romivendordep_romivendordep-cpp_linuxarm64static",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/romiVendordep/romiVendordep-cpp/2026.2.2/romiVendordep-cpp-2026.2.2-linuxarm64static.zip",
-        sha256 = "3e709c3db9c0b39c0f346beb8f7712c7bf9965c65cd688e956eaf4734d24dc2b",
+        "bazelrio_org_wpilib_romivendordep_romivendordep-cpp_linuxx86-64static",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/romiVendordep/romiVendordep-cpp/2027.0.0-alpha-8/romiVendordep-cpp-2027.0.0-alpha-8-linuxx86-64static.zip",
+        sha256 = "ebd685025ccc959053dacadb243e006e583722383f89f1e948cdd04d4ce6d96a",
         build_file = "@bzlmodrio-allwpilib//private/cpp/romiVendordep:static.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_romivendordep_romivendordep-cpp_linuxx86-64static",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/romiVendordep/romiVendordep-cpp/2026.2.2/romiVendordep-cpp-2026.2.2-linuxx86-64static.zip",
-        sha256 = "11a68e179619f520eb5e8ccf6a35f7337627bc5c1dd78e670ef24983009c0beb",
+        "bazelrio_org_wpilib_romivendordep_romivendordep-cpp_osxuniversalstatic",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/romiVendordep/romiVendordep-cpp/2027.0.0-alpha-8/romiVendordep-cpp-2027.0.0-alpha-8-osxuniversalstatic.zip",
+        sha256 = "f8af763019830264dda63232c2b4a83f058309e4522f59b7e5b9a8ca4fa83a6c",
         build_file = "@bzlmodrio-allwpilib//private/cpp/romiVendordep:static.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_romivendordep_romivendordep-cpp_osxuniversalstatic",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/romiVendordep/romiVendordep-cpp/2026.2.2/romiVendordep-cpp-2026.2.2-osxuniversalstatic.zip",
-        sha256 = "9ceeb49ec56ef220e73c979e0841e114799c72c8d8ce9ec26f1ceaaa73ea33db",
+        "bazelrio_org_wpilib_romivendordep_romivendordep-cpp_windowsx86-64static",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/romiVendordep/romiVendordep-cpp/2027.0.0-alpha-8/romiVendordep-cpp-2027.0.0-alpha-8-windowsx86-64static.zip",
+        sha256 = "1c3e20bffe6cb1be94a7ba83c0fe5410c4eddaa5274c08c6c3d87f2dc779a520",
         build_file = "@bzlmodrio-allwpilib//private/cpp/romiVendordep:static.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_romivendordep_romivendordep-cpp_windowsx86-64static",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/romiVendordep/romiVendordep-cpp/2026.2.2/romiVendordep-cpp-2026.2.2-windowsx86-64static.zip",
-        sha256 = "cd887cddadf04c4c38c865528167f521319ffb64c656a67c913956ae0dc2bbb4",
+        "bazelrio_org_wpilib_romivendordep_romivendordep-cpp_windowsarm64static",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/romiVendordep/romiVendordep-cpp/2027.0.0-alpha-8/romiVendordep-cpp-2027.0.0-alpha-8-windowsarm64static.zip",
+        sha256 = "b7ea80967059f0f5ce198701649397d2a4e628939df1e52df4370c8174aa3b64",
         build_file = "@bzlmodrio-allwpilib//private/cpp/romiVendordep:static.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_romivendordep_romivendordep-cpp_windowsarm64static",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/romiVendordep/romiVendordep-cpp/2026.2.2/romiVendordep-cpp-2026.2.2-windowsarm64static.zip",
-        sha256 = "3fbc2c8db595f04992b64fa733bcbbaa6857eea483da084fead0c9cd8c96fb39",
-        build_file = "@bzlmodrio-allwpilib//private/cpp/romiVendordep:static.BUILD.bazel",
-    )
-    maybe(
-        http_archive,
-        "bazelrio_edu_wpi_first_romivendordep_romivendordep-cpp_linuxarm32debug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/romiVendordep/romiVendordep-cpp/2026.2.2/romiVendordep-cpp-2026.2.2-linuxarm32debug.zip",
-        sha256 = "d5f2a2156cebff824b4a528ad33f0eb5af57f9365868b959d1af4b82847f5298",
+        "bazelrio_org_wpilib_romivendordep_romivendordep-cpp_linuxarm64debug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/romiVendordep/romiVendordep-cpp/2027.0.0-alpha-8/romiVendordep-cpp-2027.0.0-alpha-8-linuxarm64debug.zip",
+        sha256 = "d535afff0605842c39e5805a837a7c364a9c8f909357a7e552cbaed213a80f92",
         build_file = "@bzlmodrio-allwpilib//private/cpp/romiVendordep:shared.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_romivendordep_romivendordep-cpp_linuxarm64debug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/romiVendordep/romiVendordep-cpp/2026.2.2/romiVendordep-cpp-2026.2.2-linuxarm64debug.zip",
-        sha256 = "d33b579293ac04671b9747877d16b6fa2e9588f978193eef0bbe99ec009dc3b1",
+        "bazelrio_org_wpilib_romivendordep_romivendordep-cpp_linuxx86-64debug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/romiVendordep/romiVendordep-cpp/2027.0.0-alpha-8/romiVendordep-cpp-2027.0.0-alpha-8-linuxx86-64debug.zip",
+        sha256 = "aceb10e81086957b0489c10810f7a0afbf053bf21882fdd93f6bf72ce3ac3ea5",
         build_file = "@bzlmodrio-allwpilib//private/cpp/romiVendordep:shared.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_romivendordep_romivendordep-cpp_linuxx86-64debug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/romiVendordep/romiVendordep-cpp/2026.2.2/romiVendordep-cpp-2026.2.2-linuxx86-64debug.zip",
-        sha256 = "a854108aa61244b4a84c780b9312d23a09ad4b426c8c1eb0f2d8a2e55f7c23f0",
-        build_file = "@bzlmodrio-allwpilib//private/cpp/romiVendordep:shared.BUILD.bazel",
-    )
-    maybe(
-        http_archive,
-        "bazelrio_edu_wpi_first_romivendordep_romivendordep-cpp_osxuniversaldebug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/romiVendordep/romiVendordep-cpp/2026.2.2/romiVendordep-cpp-2026.2.2-osxuniversaldebug.zip",
-        sha256 = "85a6936d0cc3258406bea896098c410b32c697b5d83dd594e407119e385d144b",
+        "bazelrio_org_wpilib_romivendordep_romivendordep-cpp_osxuniversaldebug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/romiVendordep/romiVendordep-cpp/2027.0.0-alpha-8/romiVendordep-cpp-2027.0.0-alpha-8-osxuniversaldebug.zip",
+        sha256 = "2c596e3a2d836f246bfa43dcde2a34a3dfa278f1b72e5d8042f7c556a4b71a1b",
         build_file = "@bzlmodrio-allwpilib//private/cpp/romiVendordep:shared.BUILD.bazel",
         patch_cmds = [
             "install_name_tool -id @rpath/libromiVendordep.dylib osx/universal/shared/libromiVendordep.dylib",
+            "install_name_tool -change libdatalog.dylib @rpath/libdatalog.dylib osx/universal/shared/libromiVendordep.dylib",
             "install_name_tool -change libntcore.dylib @rpath/libntcore.dylib osx/universal/shared/libromiVendordep.dylib",
+            "install_name_tool -change libtelemetry.dylib @rpath/libtelemetry.dylib osx/universal/shared/libromiVendordep.dylib",
+            "install_name_tool -change libtunables.dylib @rpath/libtunables.dylib osx/universal/shared/libromiVendordep.dylib",
             "install_name_tool -change libwpiHal.dylib @rpath/libwpiHal.dylib osx/universal/shared/libromiVendordep.dylib",
             "install_name_tool -change libwpilibc.dylib @rpath/libwpilibc.dylib osx/universal/shared/libromiVendordep.dylib",
             "install_name_tool -change libwpimath.dylib @rpath/libwpimath.dylib osx/universal/shared/libromiVendordep.dylib",
@@ -2381,132 +3191,121 @@ def __setup_bzlmodrio_allwpilib_cpp_dependencies(mctx):
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_romivendordep_romivendordep-cpp_windowsx86-64debug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/romiVendordep/romiVendordep-cpp/2026.2.2/romiVendordep-cpp-2026.2.2-windowsx86-64debug.zip",
-        sha256 = "09baf9c9dbc17af61a0c0944f1f74fab4b5696e1894cd027d755bfb2ac720e94",
+        "bazelrio_org_wpilib_romivendordep_romivendordep-cpp_windowsx86-64debug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/romiVendordep/romiVendordep-cpp/2027.0.0-alpha-8/romiVendordep-cpp-2027.0.0-alpha-8-windowsx86-64debug.zip",
+        sha256 = "56f560f9f4c8948f722cd8beb59b608abb9a08471504e64c523b649f5fb9d397",
         build_file = "@bzlmodrio-allwpilib//private/cpp/romiVendordep:shared.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_romivendordep_romivendordep-cpp_windowsarm64debug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/romiVendordep/romiVendordep-cpp/2026.2.2/romiVendordep-cpp-2026.2.2-windowsarm64debug.zip",
-        sha256 = "0486013aa72ddd0162f40c08c37708e6643de3077e6314c51d318bbe0df429a2",
+        "bazelrio_org_wpilib_romivendordep_romivendordep-cpp_windowsarm64debug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/romiVendordep/romiVendordep-cpp/2027.0.0-alpha-8/romiVendordep-cpp-2027.0.0-alpha-8-windowsarm64debug.zip",
+        sha256 = "145ef106986e98c93d6b1cc8947df55bc52ae34cb6b43970c5afc9ba08dfb390",
         build_file = "@bzlmodrio-allwpilib//private/cpp/romiVendordep:shared.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_romivendordep_romivendordep-cpp_linuxarm32staticdebug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/romiVendordep/romiVendordep-cpp/2026.2.2/romiVendordep-cpp-2026.2.2-linuxarm32staticdebug.zip",
-        sha256 = "6d233c5855d3c85855779d053e39f97832779e86a91420599db3f3de6acfc55e",
+        "bazelrio_org_wpilib_romivendordep_romivendordep-cpp_linuxarm64staticdebug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/romiVendordep/romiVendordep-cpp/2027.0.0-alpha-8/romiVendordep-cpp-2027.0.0-alpha-8-linuxarm64staticdebug.zip",
+        sha256 = "8c1aac87bcf126b70a87ac1d5bcb2bcedd412428626577f3f1ed0a4b557b35d1",
         build_file = "@bzlmodrio-allwpilib//private/cpp/romiVendordep:static.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_romivendordep_romivendordep-cpp_linuxarm64staticdebug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/romiVendordep/romiVendordep-cpp/2026.2.2/romiVendordep-cpp-2026.2.2-linuxarm64staticdebug.zip",
-        sha256 = "f18f99797342f6b28e701c69b07954e77e2d061fa0bf69c3483a43ca418ab299",
+        "bazelrio_org_wpilib_romivendordep_romivendordep-cpp_linuxx86-64staticdebug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/romiVendordep/romiVendordep-cpp/2027.0.0-alpha-8/romiVendordep-cpp-2027.0.0-alpha-8-linuxx86-64staticdebug.zip",
+        sha256 = "9cf9fc80097752437e115feaf553b119b550c9758f17065c5200fbf60ba1c45b",
         build_file = "@bzlmodrio-allwpilib//private/cpp/romiVendordep:static.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_romivendordep_romivendordep-cpp_linuxx86-64staticdebug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/romiVendordep/romiVendordep-cpp/2026.2.2/romiVendordep-cpp-2026.2.2-linuxx86-64staticdebug.zip",
-        sha256 = "017f336b79c9991c4d42fc52c161cebf38f1d2cbe78bc2cf6a56fe3d917b2b55",
+        "bazelrio_org_wpilib_romivendordep_romivendordep-cpp_osxuniversalstaticdebug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/romiVendordep/romiVendordep-cpp/2027.0.0-alpha-8/romiVendordep-cpp-2027.0.0-alpha-8-osxuniversalstaticdebug.zip",
+        sha256 = "8b4c8220e8bee6b779cb70e721d5296547fa7e00ec6a085d2cda2f772dd382a9",
         build_file = "@bzlmodrio-allwpilib//private/cpp/romiVendordep:static.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_romivendordep_romivendordep-cpp_osxuniversalstaticdebug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/romiVendordep/romiVendordep-cpp/2026.2.2/romiVendordep-cpp-2026.2.2-osxuniversalstaticdebug.zip",
-        sha256 = "957899f09862c8e601e14695c49a1221aaac3e8811fd13947d92cb07ba3983ea",
+        "bazelrio_org_wpilib_romivendordep_romivendordep-cpp_windowsx86-64staticdebug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/romiVendordep/romiVendordep-cpp/2027.0.0-alpha-8/romiVendordep-cpp-2027.0.0-alpha-8-windowsx86-64staticdebug.zip",
+        sha256 = "e79e9a3b5bbc9835d20c6cc0cfee576b7472e03b21137f3541ada9a1f1b2931f",
         build_file = "@bzlmodrio-allwpilib//private/cpp/romiVendordep:static.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_romivendordep_romivendordep-cpp_windowsx86-64staticdebug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/romiVendordep/romiVendordep-cpp/2026.2.2/romiVendordep-cpp-2026.2.2-windowsx86-64staticdebug.zip",
-        sha256 = "8511d3aedefb8df61a16a56cf0872ee559fef52066ed45edc4155c3539b1d749",
+        "bazelrio_org_wpilib_romivendordep_romivendordep-cpp_windowsarm64staticdebug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/romiVendordep/romiVendordep-cpp/2027.0.0-alpha-8/romiVendordep-cpp-2027.0.0-alpha-8-windowsarm64staticdebug.zip",
+        sha256 = "eee0a051f5a5bf5a419a78845ed25c7bcd4cfff4d53ff2d24c14e500473d3384",
         build_file = "@bzlmodrio-allwpilib//private/cpp/romiVendordep:static.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_romivendordep_romivendordep-cpp_windowsarm64staticdebug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/romiVendordep/romiVendordep-cpp/2026.2.2/romiVendordep-cpp-2026.2.2-windowsarm64staticdebug.zip",
-        sha256 = "609e994710484f40a7c7bac709a3194c9885e5cabc7a92026e846c3ff98f4bf5",
-        build_file = "@bzlmodrio-allwpilib//private/cpp/romiVendordep:static.BUILD.bazel",
-    )
-    maybe(
-        http_archive,
-        "bazelrio_edu_wpi_first_romivendordep_romivendordep-cpp_linuxathena",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/romiVendordep/romiVendordep-cpp/2026.2.2/romiVendordep-cpp-2026.2.2-linuxathena.zip",
-        sha256 = "41cbf6f97f3bdd0f15fd1565317fcf1e850709db2a48a7c781030ea1814eb2a7",
+        "bazelrio_org_wpilib_romivendordep_romivendordep-cpp_linuxsystemcore",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/romiVendordep/romiVendordep-cpp/2027.0.0-alpha-8/romiVendordep-cpp-2027.0.0-alpha-8-linuxsystemcore.zip",
+        sha256 = "15109b543fecfa4d9da095d4716ed597227d191ae57716aedd7f8bacfbe7cdc1",
         build_file = "@bzlmodrio-allwpilib//private/cpp/romiVendordep:shared.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_romivendordep_romivendordep-cpp_linuxathenastatic",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/romiVendordep/romiVendordep-cpp/2026.2.2/romiVendordep-cpp-2026.2.2-linuxathenastatic.zip",
-        sha256 = "ba43a8ca4a38b91e1ed07e0861b88324aeaaafbd477957a531c0a31fae8e2f3e",
+        "bazelrio_org_wpilib_romivendordep_romivendordep-cpp_linuxsystemcorestatic",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/romiVendordep/romiVendordep-cpp/2027.0.0-alpha-8/romiVendordep-cpp-2027.0.0-alpha-8-linuxsystemcorestatic.zip",
+        sha256 = "4a511f6a41624bc5004c607702d1416db331a5f9d0e87da227e008f960e06e6f",
         build_file = "@bzlmodrio-allwpilib//private/cpp/romiVendordep:static.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_romivendordep_romivendordep-cpp_linuxathenadebug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/romiVendordep/romiVendordep-cpp/2026.2.2/romiVendordep-cpp-2026.2.2-linuxathenadebug.zip",
-        sha256 = "207f4a7c67b49b098e52ea564a25495ee43ce258c58e27355c08dea30a9b571d",
+        "bazelrio_org_wpilib_romivendordep_romivendordep-cpp_linuxsystemcoredebug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/romiVendordep/romiVendordep-cpp/2027.0.0-alpha-8/romiVendordep-cpp-2027.0.0-alpha-8-linuxsystemcoredebug.zip",
+        sha256 = "9bf5ed946d82a6df8ce754dbb5070274cdefa71e14919191d7e0aabfa868d7f4",
         build_file = "@bzlmodrio-allwpilib//private/cpp/romiVendordep:shared.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_romivendordep_romivendordep-cpp_linuxathenastaticdebug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/romiVendordep/romiVendordep-cpp/2026.2.2/romiVendordep-cpp-2026.2.2-linuxathenastaticdebug.zip",
-        sha256 = "480bcc40bbdb519bf702bfba5babe18cd4b3507c94c11d89823d63c1cddb9df3",
+        "bazelrio_org_wpilib_romivendordep_romivendordep-cpp_linuxsystemcorestaticdebug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/romiVendordep/romiVendordep-cpp/2027.0.0-alpha-8/romiVendordep-cpp-2027.0.0-alpha-8-linuxsystemcorestaticdebug.zip",
+        sha256 = "177adf2583190daf0c91d3dcff1d961a1185a760a4a3f1d0213e764d7db5207d",
         build_file = "@bzlmodrio-allwpilib//private/cpp/romiVendordep:static.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_xrpvendordep_xrpvendordep-cpp_headers",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/xrpVendordep/xrpVendordep-cpp/2026.2.2/xrpVendordep-cpp-2026.2.2-headers.zip",
-        sha256 = "9eeecc832ab52053aed949fe1755d426d8cb6a8afdab41e7b95fe90a6e9462c4",
+        "bazelrio_org_wpilib_xrpvendordep_xrpvendordep-cpp_headers",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/xrpVendordep/xrpVendordep-cpp/2027.0.0-alpha-8/xrpVendordep-cpp-2027.0.0-alpha-8-headers.zip",
+        sha256 = "c830880158cc9968dfb6e856044bee88c8b797827d7a944a3fa409cc45ebaca4",
         build_file_content = cc_library_headers,
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_xrpvendordep_xrpvendordep-cpp_sources",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/xrpVendordep/xrpVendordep-cpp/2026.2.2/xrpVendordep-cpp-2026.2.2-sources.zip",
-        sha256 = "e886b69beb586829a6a8dbc3a935f33bf1fe4b5f6fb0743dd803531060fda54e",
+        "bazelrio_org_wpilib_xrpvendordep_xrpvendordep-cpp_sources",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/xrpVendordep/xrpVendordep-cpp/2027.0.0-alpha-8/xrpVendordep-cpp-2027.0.0-alpha-8-sources.zip",
+        sha256 = "ca20657653d1ca7804bd8266beee4889158cf6813ecba7f6e84910a257740264",
         build_file_content = cc_library_sources,
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_xrpvendordep_xrpvendordep-cpp_linuxarm32",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/xrpVendordep/xrpVendordep-cpp/2026.2.2/xrpVendordep-cpp-2026.2.2-linuxarm32.zip",
-        sha256 = "628015f4c6c8a254f05d4e8246e331d0201529b54c025bcd542a3acec0e85c7e",
+        "bazelrio_org_wpilib_xrpvendordep_xrpvendordep-cpp_linuxarm64",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/xrpVendordep/xrpVendordep-cpp/2027.0.0-alpha-8/xrpVendordep-cpp-2027.0.0-alpha-8-linuxarm64.zip",
+        sha256 = "85a1a628b93a41572e55a52e35c9aaafb2a58d5f5b739755b84a7f4febe52d80",
         build_file = "@bzlmodrio-allwpilib//private/cpp/xrpVendordep:shared.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_xrpvendordep_xrpvendordep-cpp_linuxarm64",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/xrpVendordep/xrpVendordep-cpp/2026.2.2/xrpVendordep-cpp-2026.2.2-linuxarm64.zip",
-        sha256 = "f82cecaeb89e4ec0aa465531b7099244265da9ec166cf6b0572d0f9ff8dd3eec",
+        "bazelrio_org_wpilib_xrpvendordep_xrpvendordep-cpp_linuxx86-64",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/xrpVendordep/xrpVendordep-cpp/2027.0.0-alpha-8/xrpVendordep-cpp-2027.0.0-alpha-8-linuxx86-64.zip",
+        sha256 = "d1b7e16f171fc000f6c6b89823bb73dac985e72865f4693b68d299e0949fb117",
         build_file = "@bzlmodrio-allwpilib//private/cpp/xrpVendordep:shared.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_xrpvendordep_xrpvendordep-cpp_linuxx86-64",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/xrpVendordep/xrpVendordep-cpp/2026.2.2/xrpVendordep-cpp-2026.2.2-linuxx86-64.zip",
-        sha256 = "1f397af0bc9bc0ec02e1b57a0f96772cde3ef61b381e7f1841587caa6c77fd4a",
-        build_file = "@bzlmodrio-allwpilib//private/cpp/xrpVendordep:shared.BUILD.bazel",
-    )
-    maybe(
-        http_archive,
-        "bazelrio_edu_wpi_first_xrpvendordep_xrpvendordep-cpp_osxuniversal",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/xrpVendordep/xrpVendordep-cpp/2026.2.2/xrpVendordep-cpp-2026.2.2-osxuniversal.zip",
-        sha256 = "fb1c29e563f1d30cce2146a1c230747c50f9d1e40df9f2cc89a8b2530f5cae8b",
+        "bazelrio_org_wpilib_xrpvendordep_xrpvendordep-cpp_osxuniversal",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/xrpVendordep/xrpVendordep-cpp/2027.0.0-alpha-8/xrpVendordep-cpp-2027.0.0-alpha-8-osxuniversal.zip",
+        sha256 = "43393565691add4d40e9600db40c8ae4971653089feb9de0d390acc83ac4f16c",
         build_file = "@bzlmodrio-allwpilib//private/cpp/xrpVendordep:shared.BUILD.bazel",
         patch_cmds = [
             "install_name_tool -id @rpath/libxrpVendordep.dylib osx/universal/shared/libxrpVendordep.dylib",
+            "install_name_tool -change libdatalog.dylib @rpath/libdatalog.dylib osx/universal/shared/libxrpVendordep.dylib",
             "install_name_tool -change libntcore.dylib @rpath/libntcore.dylib osx/universal/shared/libxrpVendordep.dylib",
+            "install_name_tool -change libtelemetry.dylib @rpath/libtelemetry.dylib osx/universal/shared/libxrpVendordep.dylib",
+            "install_name_tool -change libtunables.dylib @rpath/libtunables.dylib osx/universal/shared/libxrpVendordep.dylib",
             "install_name_tool -change libwpiHal.dylib @rpath/libwpiHal.dylib osx/universal/shared/libxrpVendordep.dylib",
             "install_name_tool -change libwpilibc.dylib @rpath/libwpilibc.dylib osx/universal/shared/libxrpVendordep.dylib",
             "install_name_tool -change libwpimath.dylib @rpath/libwpimath.dylib osx/universal/shared/libxrpVendordep.dylib",
@@ -2516,90 +3315,79 @@ def __setup_bzlmodrio_allwpilib_cpp_dependencies(mctx):
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_xrpvendordep_xrpvendordep-cpp_windowsx86-64",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/xrpVendordep/xrpVendordep-cpp/2026.2.2/xrpVendordep-cpp-2026.2.2-windowsx86-64.zip",
-        sha256 = "3dde8958af1c69745989c367601e990d910413877cc0c69c5e02ddbd867268ea",
+        "bazelrio_org_wpilib_xrpvendordep_xrpvendordep-cpp_windowsx86-64",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/xrpVendordep/xrpVendordep-cpp/2027.0.0-alpha-8/xrpVendordep-cpp-2027.0.0-alpha-8-windowsx86-64.zip",
+        sha256 = "fec71b134bdd40aa1f67aeccf5d8610cf02d02044ce3289f20ad5e4e615e14e5",
         build_file = "@bzlmodrio-allwpilib//private/cpp/xrpVendordep:shared.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_xrpvendordep_xrpvendordep-cpp_windowsarm64",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/xrpVendordep/xrpVendordep-cpp/2026.2.2/xrpVendordep-cpp-2026.2.2-windowsarm64.zip",
-        sha256 = "7d52828cac1b5853b247a69fb07cd14b5f0001f25364002fee6cd4abc615b92c",
+        "bazelrio_org_wpilib_xrpvendordep_xrpvendordep-cpp_windowsarm64",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/xrpVendordep/xrpVendordep-cpp/2027.0.0-alpha-8/xrpVendordep-cpp-2027.0.0-alpha-8-windowsarm64.zip",
+        sha256 = "7a14376ed36ec09736034f76719d349740ebc3adce5e5119ef3cf8744f14a796",
         build_file = "@bzlmodrio-allwpilib//private/cpp/xrpVendordep:shared.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_xrpvendordep_xrpvendordep-cpp_linuxarm32static",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/xrpVendordep/xrpVendordep-cpp/2026.2.2/xrpVendordep-cpp-2026.2.2-linuxarm32static.zip",
-        sha256 = "2d03b3352499305fb051fd69b5ecad53968c833d0d744470d3ae4e82a429ac82",
+        "bazelrio_org_wpilib_xrpvendordep_xrpvendordep-cpp_linuxarm64static",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/xrpVendordep/xrpVendordep-cpp/2027.0.0-alpha-8/xrpVendordep-cpp-2027.0.0-alpha-8-linuxarm64static.zip",
+        sha256 = "adb162b4220906183e30d4ec9365c6e8c9b72c7f9e949db78c07e9dcf14e7110",
         build_file = "@bzlmodrio-allwpilib//private/cpp/xrpVendordep:static.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_xrpvendordep_xrpvendordep-cpp_linuxarm64static",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/xrpVendordep/xrpVendordep-cpp/2026.2.2/xrpVendordep-cpp-2026.2.2-linuxarm64static.zip",
-        sha256 = "993b528f9be34e47d37bb09537f85f6e580530132ee3981291ce4fc23b69f773",
+        "bazelrio_org_wpilib_xrpvendordep_xrpvendordep-cpp_linuxx86-64static",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/xrpVendordep/xrpVendordep-cpp/2027.0.0-alpha-8/xrpVendordep-cpp-2027.0.0-alpha-8-linuxx86-64static.zip",
+        sha256 = "667cbafbb2dddaf122d086bb43b3dd5eaa311d08307e4e208244e0f55972c593",
         build_file = "@bzlmodrio-allwpilib//private/cpp/xrpVendordep:static.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_xrpvendordep_xrpvendordep-cpp_linuxx86-64static",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/xrpVendordep/xrpVendordep-cpp/2026.2.2/xrpVendordep-cpp-2026.2.2-linuxx86-64static.zip",
-        sha256 = "7af565d48e83adc3b337a8b0b188264b8e894bfd05bd53190f4eb11b0b7021e9",
+        "bazelrio_org_wpilib_xrpvendordep_xrpvendordep-cpp_osxuniversalstatic",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/xrpVendordep/xrpVendordep-cpp/2027.0.0-alpha-8/xrpVendordep-cpp-2027.0.0-alpha-8-osxuniversalstatic.zip",
+        sha256 = "5cb9895ea6d0ca19eae27d47e4b661fced6550eea6811e94bb42a23ba53d65b8",
         build_file = "@bzlmodrio-allwpilib//private/cpp/xrpVendordep:static.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_xrpvendordep_xrpvendordep-cpp_osxuniversalstatic",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/xrpVendordep/xrpVendordep-cpp/2026.2.2/xrpVendordep-cpp-2026.2.2-osxuniversalstatic.zip",
-        sha256 = "f47aa6abb6f3a3f971c3c5172b4ffcd3350e19cac35e67e4d4788623a74f37b5",
+        "bazelrio_org_wpilib_xrpvendordep_xrpvendordep-cpp_windowsx86-64static",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/xrpVendordep/xrpVendordep-cpp/2027.0.0-alpha-8/xrpVendordep-cpp-2027.0.0-alpha-8-windowsx86-64static.zip",
+        sha256 = "63210e168d3f4e04a8d31df676daf20ada285768374784063771b5cc2385f552",
         build_file = "@bzlmodrio-allwpilib//private/cpp/xrpVendordep:static.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_xrpvendordep_xrpvendordep-cpp_windowsx86-64static",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/xrpVendordep/xrpVendordep-cpp/2026.2.2/xrpVendordep-cpp-2026.2.2-windowsx86-64static.zip",
-        sha256 = "832ee9c44aac39de6e568e7f4847793d4ec4ac6effcd621382db196988bc0ffd",
+        "bazelrio_org_wpilib_xrpvendordep_xrpvendordep-cpp_windowsarm64static",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/xrpVendordep/xrpVendordep-cpp/2027.0.0-alpha-8/xrpVendordep-cpp-2027.0.0-alpha-8-windowsarm64static.zip",
+        sha256 = "c2b4b8656aaca0e2da0a1b748b007403916da7b93175d46e07037b205c51cac2",
         build_file = "@bzlmodrio-allwpilib//private/cpp/xrpVendordep:static.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_xrpvendordep_xrpvendordep-cpp_windowsarm64static",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/xrpVendordep/xrpVendordep-cpp/2026.2.2/xrpVendordep-cpp-2026.2.2-windowsarm64static.zip",
-        sha256 = "590cc5c53ad8ef0d3e5efc05d4f72b3e04a9d5a8a7bade0e9b4d3b98e1323bd3",
-        build_file = "@bzlmodrio-allwpilib//private/cpp/xrpVendordep:static.BUILD.bazel",
-    )
-    maybe(
-        http_archive,
-        "bazelrio_edu_wpi_first_xrpvendordep_xrpvendordep-cpp_linuxarm32debug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/xrpVendordep/xrpVendordep-cpp/2026.2.2/xrpVendordep-cpp-2026.2.2-linuxarm32debug.zip",
-        sha256 = "45cdc84fc8224dee988b38dab5c40d3baaa8bb937c49f08c0f64f235326c7104",
+        "bazelrio_org_wpilib_xrpvendordep_xrpvendordep-cpp_linuxarm64debug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/xrpVendordep/xrpVendordep-cpp/2027.0.0-alpha-8/xrpVendordep-cpp-2027.0.0-alpha-8-linuxarm64debug.zip",
+        sha256 = "7b44fd31bcc37503d5552aa61379cb002f989a27f99e3881434a7bb81f0096cf",
         build_file = "@bzlmodrio-allwpilib//private/cpp/xrpVendordep:shared.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_xrpvendordep_xrpvendordep-cpp_linuxarm64debug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/xrpVendordep/xrpVendordep-cpp/2026.2.2/xrpVendordep-cpp-2026.2.2-linuxarm64debug.zip",
-        sha256 = "b383b5c79ef02414e8d44f95c8fc492137fa67318533ff2e6a2ae408b7afc03d",
+        "bazelrio_org_wpilib_xrpvendordep_xrpvendordep-cpp_linuxx86-64debug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/xrpVendordep/xrpVendordep-cpp/2027.0.0-alpha-8/xrpVendordep-cpp-2027.0.0-alpha-8-linuxx86-64debug.zip",
+        sha256 = "c3772854f01e017159397c85689771c98f8e8f8ceb4147a9ed72297152454556",
         build_file = "@bzlmodrio-allwpilib//private/cpp/xrpVendordep:shared.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_xrpvendordep_xrpvendordep-cpp_linuxx86-64debug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/xrpVendordep/xrpVendordep-cpp/2026.2.2/xrpVendordep-cpp-2026.2.2-linuxx86-64debug.zip",
-        sha256 = "f258986648a57e890634ea6c09125329ef9b3b9a8a5274645ccc653265326e6b",
-        build_file = "@bzlmodrio-allwpilib//private/cpp/xrpVendordep:shared.BUILD.bazel",
-    )
-    maybe(
-        http_archive,
-        "bazelrio_edu_wpi_first_xrpvendordep_xrpvendordep-cpp_osxuniversaldebug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/xrpVendordep/xrpVendordep-cpp/2026.2.2/xrpVendordep-cpp-2026.2.2-osxuniversaldebug.zip",
-        sha256 = "903a8515fd35649d9c339a5ae61c39713f14174e4c7a4c50e6c50e08f80d367e",
+        "bazelrio_org_wpilib_xrpvendordep_xrpvendordep-cpp_osxuniversaldebug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/xrpVendordep/xrpVendordep-cpp/2027.0.0-alpha-8/xrpVendordep-cpp-2027.0.0-alpha-8-osxuniversaldebug.zip",
+        sha256 = "1cae3f31242e5ca2e1b74f210942a21aa4f7c91d18e02c8c0be846e767277e33",
         build_file = "@bzlmodrio-allwpilib//private/cpp/xrpVendordep:shared.BUILD.bazel",
         patch_cmds = [
             "install_name_tool -id @rpath/libxrpVendordep.dylib osx/universal/shared/libxrpVendordep.dylib",
+            "install_name_tool -change libdatalog.dylib @rpath/libdatalog.dylib osx/universal/shared/libxrpVendordep.dylib",
             "install_name_tool -change libntcore.dylib @rpath/libntcore.dylib osx/universal/shared/libxrpVendordep.dylib",
+            "install_name_tool -change libtelemetry.dylib @rpath/libtelemetry.dylib osx/universal/shared/libxrpVendordep.dylib",
+            "install_name_tool -change libtunables.dylib @rpath/libtunables.dylib osx/universal/shared/libxrpVendordep.dylib",
             "install_name_tool -change libwpiHal.dylib @rpath/libwpiHal.dylib osx/universal/shared/libxrpVendordep.dylib",
             "install_name_tool -change libwpilibc.dylib @rpath/libwpilibc.dylib osx/universal/shared/libxrpVendordep.dylib",
             "install_name_tool -change libwpimath.dylib @rpath/libwpimath.dylib osx/universal/shared/libxrpVendordep.dylib",
@@ -2609,131 +3397,120 @@ def __setup_bzlmodrio_allwpilib_cpp_dependencies(mctx):
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_xrpvendordep_xrpvendordep-cpp_windowsx86-64debug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/xrpVendordep/xrpVendordep-cpp/2026.2.2/xrpVendordep-cpp-2026.2.2-windowsx86-64debug.zip",
-        sha256 = "618b723339186d1fd17a6cb331ebbacb4e51cbce8ddcd4a1ab83eb767a77586c",
+        "bazelrio_org_wpilib_xrpvendordep_xrpvendordep-cpp_windowsx86-64debug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/xrpVendordep/xrpVendordep-cpp/2027.0.0-alpha-8/xrpVendordep-cpp-2027.0.0-alpha-8-windowsx86-64debug.zip",
+        sha256 = "60f007198ed5e0d55ae98d650ad17d540171c5c9578a0bd34b7c138c6620344b",
         build_file = "@bzlmodrio-allwpilib//private/cpp/xrpVendordep:shared.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_xrpvendordep_xrpvendordep-cpp_windowsarm64debug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/xrpVendordep/xrpVendordep-cpp/2026.2.2/xrpVendordep-cpp-2026.2.2-windowsarm64debug.zip",
-        sha256 = "45bb31d8cc3dcbdf169642add76d77372241efd264f36d3d3d4eb6ebc9492f17",
+        "bazelrio_org_wpilib_xrpvendordep_xrpvendordep-cpp_windowsarm64debug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/xrpVendordep/xrpVendordep-cpp/2027.0.0-alpha-8/xrpVendordep-cpp-2027.0.0-alpha-8-windowsarm64debug.zip",
+        sha256 = "c3377abbf3311056b35eff8171aedae3dc89403013975f1bdb51b8604bda2b5e",
         build_file = "@bzlmodrio-allwpilib//private/cpp/xrpVendordep:shared.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_xrpvendordep_xrpvendordep-cpp_linuxarm32staticdebug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/xrpVendordep/xrpVendordep-cpp/2026.2.2/xrpVendordep-cpp-2026.2.2-linuxarm32staticdebug.zip",
-        sha256 = "1d4c54b7ffe6c08e938ea5feeb4d82021363ad331f934efc712b54e8ec1af664",
+        "bazelrio_org_wpilib_xrpvendordep_xrpvendordep-cpp_linuxarm64staticdebug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/xrpVendordep/xrpVendordep-cpp/2027.0.0-alpha-8/xrpVendordep-cpp-2027.0.0-alpha-8-linuxarm64staticdebug.zip",
+        sha256 = "e66bd373b7f63b499ca71e37b2eb06e24ac91260d36ea6bc0c265acd14fad509",
         build_file = "@bzlmodrio-allwpilib//private/cpp/xrpVendordep:static.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_xrpvendordep_xrpvendordep-cpp_linuxarm64staticdebug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/xrpVendordep/xrpVendordep-cpp/2026.2.2/xrpVendordep-cpp-2026.2.2-linuxarm64staticdebug.zip",
-        sha256 = "603110dc7fe712f1f8f237127ed20c13cc3cc596c451575df6ff80be9d0623f3",
+        "bazelrio_org_wpilib_xrpvendordep_xrpvendordep-cpp_linuxx86-64staticdebug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/xrpVendordep/xrpVendordep-cpp/2027.0.0-alpha-8/xrpVendordep-cpp-2027.0.0-alpha-8-linuxx86-64staticdebug.zip",
+        sha256 = "fadc0f1e1b77b6da6ac63553b782966156c76f697f6d2fd272fa81671e0b588c",
         build_file = "@bzlmodrio-allwpilib//private/cpp/xrpVendordep:static.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_xrpvendordep_xrpvendordep-cpp_linuxx86-64staticdebug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/xrpVendordep/xrpVendordep-cpp/2026.2.2/xrpVendordep-cpp-2026.2.2-linuxx86-64staticdebug.zip",
-        sha256 = "7e1bffc53c20f04ea03a393ab80b8503d45e639ce4c3be68bc6c95d447a142d1",
+        "bazelrio_org_wpilib_xrpvendordep_xrpvendordep-cpp_osxuniversalstaticdebug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/xrpVendordep/xrpVendordep-cpp/2027.0.0-alpha-8/xrpVendordep-cpp-2027.0.0-alpha-8-osxuniversalstaticdebug.zip",
+        sha256 = "5bbb4f3ff763c3b6d38b01f009f336cbaaa5010e0b716cdcfb142d6ce75f5685",
         build_file = "@bzlmodrio-allwpilib//private/cpp/xrpVendordep:static.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_xrpvendordep_xrpvendordep-cpp_osxuniversalstaticdebug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/xrpVendordep/xrpVendordep-cpp/2026.2.2/xrpVendordep-cpp-2026.2.2-osxuniversalstaticdebug.zip",
-        sha256 = "f7d26793e59de3f5600a5887b1226226906faa78323884dfa2cf0cd128bb822c",
+        "bazelrio_org_wpilib_xrpvendordep_xrpvendordep-cpp_windowsx86-64staticdebug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/xrpVendordep/xrpVendordep-cpp/2027.0.0-alpha-8/xrpVendordep-cpp-2027.0.0-alpha-8-windowsx86-64staticdebug.zip",
+        sha256 = "2dd07473443f04d933bde70c3c7210a7aaa7ad71b9492b8141a732fd0827b1a8",
         build_file = "@bzlmodrio-allwpilib//private/cpp/xrpVendordep:static.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_xrpvendordep_xrpvendordep-cpp_windowsx86-64staticdebug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/xrpVendordep/xrpVendordep-cpp/2026.2.2/xrpVendordep-cpp-2026.2.2-windowsx86-64staticdebug.zip",
-        sha256 = "b04b35420f87083c04419b8143ce5484c7e673201d810b906927cf0b7ba54b11",
+        "bazelrio_org_wpilib_xrpvendordep_xrpvendordep-cpp_windowsarm64staticdebug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/xrpVendordep/xrpVendordep-cpp/2027.0.0-alpha-8/xrpVendordep-cpp-2027.0.0-alpha-8-windowsarm64staticdebug.zip",
+        sha256 = "6591d2a11ece2944aca84104eeba6838a1db4fd7366fae58909611eb881b5a7a",
         build_file = "@bzlmodrio-allwpilib//private/cpp/xrpVendordep:static.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_xrpvendordep_xrpvendordep-cpp_windowsarm64staticdebug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/xrpVendordep/xrpVendordep-cpp/2026.2.2/xrpVendordep-cpp-2026.2.2-windowsarm64staticdebug.zip",
-        sha256 = "64cc916890af37244c2e5a0c8b647616db5e0079c6f61e66f35fb913a695f57d",
-        build_file = "@bzlmodrio-allwpilib//private/cpp/xrpVendordep:static.BUILD.bazel",
-    )
-    maybe(
-        http_archive,
-        "bazelrio_edu_wpi_first_xrpvendordep_xrpvendordep-cpp_linuxathena",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/xrpVendordep/xrpVendordep-cpp/2026.2.2/xrpVendordep-cpp-2026.2.2-linuxathena.zip",
-        sha256 = "b273fdc83d85c88bc80950d74a9a30b560ca2a69c67aa4cb9cfd37dac776fc18",
+        "bazelrio_org_wpilib_xrpvendordep_xrpvendordep-cpp_linuxsystemcore",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/xrpVendordep/xrpVendordep-cpp/2027.0.0-alpha-8/xrpVendordep-cpp-2027.0.0-alpha-8-linuxsystemcore.zip",
+        sha256 = "8fbdd6ea268347c6d391dbaed2f66a326bb51d1f09913cf6829c728c1318e5ad",
         build_file = "@bzlmodrio-allwpilib//private/cpp/xrpVendordep:shared.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_xrpvendordep_xrpvendordep-cpp_linuxathenastatic",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/xrpVendordep/xrpVendordep-cpp/2026.2.2/xrpVendordep-cpp-2026.2.2-linuxathenastatic.zip",
-        sha256 = "8e0e186423255e3218909328737830eeb5b7e481cee92195ee7dbc5b5e73538f",
+        "bazelrio_org_wpilib_xrpvendordep_xrpvendordep-cpp_linuxsystemcorestatic",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/xrpVendordep/xrpVendordep-cpp/2027.0.0-alpha-8/xrpVendordep-cpp-2027.0.0-alpha-8-linuxsystemcorestatic.zip",
+        sha256 = "622569afff35ab0c6da9ee3450b4e674e3ad1663ec39b7d36cc726eecf2c008c",
         build_file = "@bzlmodrio-allwpilib//private/cpp/xrpVendordep:static.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_xrpvendordep_xrpvendordep-cpp_linuxathenadebug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/xrpVendordep/xrpVendordep-cpp/2026.2.2/xrpVendordep-cpp-2026.2.2-linuxathenadebug.zip",
-        sha256 = "6614a2be172df082b748a1f4696d43e7c6766a224f2c7e480e54792d837dffb5",
+        "bazelrio_org_wpilib_xrpvendordep_xrpvendordep-cpp_linuxsystemcoredebug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/xrpVendordep/xrpVendordep-cpp/2027.0.0-alpha-8/xrpVendordep-cpp-2027.0.0-alpha-8-linuxsystemcoredebug.zip",
+        sha256 = "b823a907d97c351a5738832d82cc3f9bf162fbf837795d183f6af60a1cc5bf67",
         build_file = "@bzlmodrio-allwpilib//private/cpp/xrpVendordep:shared.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_xrpvendordep_xrpvendordep-cpp_linuxathenastaticdebug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/xrpVendordep/xrpVendordep-cpp/2026.2.2/xrpVendordep-cpp-2026.2.2-linuxathenastaticdebug.zip",
-        sha256 = "33d5706fe20001fd84067b31a6404bd9d7f59345abac5cdb37c86364f2185297",
+        "bazelrio_org_wpilib_xrpvendordep_xrpvendordep-cpp_linuxsystemcorestaticdebug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/xrpVendordep/xrpVendordep-cpp/2027.0.0-alpha-8/xrpVendordep-cpp-2027.0.0-alpha-8-linuxsystemcorestaticdebug.zip",
+        sha256 = "7532be5d2a26951baba65d069dbe41836342a36c53705818126ce279f67c0644",
         build_file = "@bzlmodrio-allwpilib//private/cpp/xrpVendordep:static.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_halsim_halsim_ds_socket_headers",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/halsim/halsim_ds_socket/2026.2.2/halsim_ds_socket-2026.2.2-headers.zip",
-        sha256 = "020f568d719f0402e98c68d2868e129e68b5c94b5aab34444422986d470d6e1f",
+        "bazelrio_org_wpilib_halsim_halsim_ds_socket_headers",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/halsim/halsim_ds_socket/2027.0.0-alpha-8/halsim_ds_socket-2027.0.0-alpha-8-headers.zip",
+        sha256 = "bbe8988b5bb01ff054557288f5b98b4fc5c8c44e4e731f9b287f3d7d08620e82",
         build_file_content = cc_library_headers,
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_halsim_halsim_ds_socket_sources",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/halsim/halsim_ds_socket/2026.2.2/halsim_ds_socket-2026.2.2-sources.zip",
-        sha256 = "f6f3427b4b0451f53c73a0667666db40bfd6f4494e528b0ec9bfa6d3d1bea164",
+        "bazelrio_org_wpilib_halsim_halsim_ds_socket_sources",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/halsim/halsim_ds_socket/2027.0.0-alpha-8/halsim_ds_socket-2027.0.0-alpha-8-sources.zip",
+        sha256 = "d11e20bcf41d4542d504a02888009259c14181a6c438672ced90a48a6794362d",
         build_file_content = cc_library_sources,
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_halsim_halsim_ds_socket_linuxarm32",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/halsim/halsim_ds_socket/2026.2.2/halsim_ds_socket-2026.2.2-linuxarm32.zip",
-        sha256 = "c3b6fce0cab268eba761b9a4d09dfefc4212aa15006fba001ae99d898d76ece0",
+        "bazelrio_org_wpilib_halsim_halsim_ds_socket_linuxarm64",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/halsim/halsim_ds_socket/2027.0.0-alpha-8/halsim_ds_socket-2027.0.0-alpha-8-linuxarm64.zip",
+        sha256 = "2dc76f515482993793daae5e1471b66aaa6e1e48f85c883c02fabee8e7e992e6",
         build_file = "@bzlmodrio-allwpilib//private/cpp/halsim_ds_socket:shared.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_halsim_halsim_ds_socket_linuxarm64",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/halsim/halsim_ds_socket/2026.2.2/halsim_ds_socket-2026.2.2-linuxarm64.zip",
-        sha256 = "2ae321b6c3c4f5355f2e5846e4e7af38727f839378f73d5af321329fbd425a9f",
+        "bazelrio_org_wpilib_halsim_halsim_ds_socket_linuxx86-64",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/halsim/halsim_ds_socket/2027.0.0-alpha-8/halsim_ds_socket-2027.0.0-alpha-8-linuxx86-64.zip",
+        sha256 = "426a1502fe97e90922713c2ed40742b424695e54438e9a83dff8861b4dcf33d7",
         build_file = "@bzlmodrio-allwpilib//private/cpp/halsim_ds_socket:shared.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_halsim_halsim_ds_socket_linuxx86-64",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/halsim/halsim_ds_socket/2026.2.2/halsim_ds_socket-2026.2.2-linuxx86-64.zip",
-        sha256 = "d0a357c09e12cf3665cc767d5023247936fc82e994648ccd9df80a0619de5af3",
-        build_file = "@bzlmodrio-allwpilib//private/cpp/halsim_ds_socket:shared.BUILD.bazel",
-    )
-    maybe(
-        http_archive,
-        "bazelrio_edu_wpi_first_halsim_halsim_ds_socket_osxuniversal",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/halsim/halsim_ds_socket/2026.2.2/halsim_ds_socket-2026.2.2-osxuniversal.zip",
-        sha256 = "edf79d9f7b26b6cfbfd48a17d95a90f49f0f7a386052333829cb404761c31554",
+        "bazelrio_org_wpilib_halsim_halsim_ds_socket_osxuniversal",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/halsim/halsim_ds_socket/2027.0.0-alpha-8/halsim_ds_socket-2027.0.0-alpha-8-osxuniversal.zip",
+        sha256 = "125cbc1b5e66cf28e37ff5dac54dfc02aa7f1124ed2250ce0bbb2b72e2ebd30b",
         build_file = "@bzlmodrio-allwpilib//private/cpp/halsim_ds_socket:shared.BUILD.bazel",
         patch_cmds = [
             "install_name_tool -id @rpath/libhalsim_ds_socket.dylib osx/universal/shared/libhalsim_ds_socket.dylib",
+            "install_name_tool -change libdatalog.dylib @rpath/libdatalog.dylib osx/universal/shared/libhalsim_ds_socket.dylib",
+            "install_name_tool -change libmrclib.dylib @rpath/libmrclib.dylib osx/universal/shared/libhalsim_ds_socket.dylib",
+            "install_name_tool -change libntcore.dylib @rpath/libntcore.dylib osx/universal/shared/libhalsim_ds_socket.dylib",
             "install_name_tool -change libwpiHal.dylib @rpath/libwpiHal.dylib osx/universal/shared/libhalsim_ds_socket.dylib",
             "install_name_tool -change libwpinet.dylib @rpath/libwpinet.dylib osx/universal/shared/libhalsim_ds_socket.dylib",
             "install_name_tool -change libwpiutil.dylib @rpath/libwpiutil.dylib osx/universal/shared/libhalsim_ds_socket.dylib",
@@ -2741,89 +3518,78 @@ def __setup_bzlmodrio_allwpilib_cpp_dependencies(mctx):
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_halsim_halsim_ds_socket_windowsx86-64",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/halsim/halsim_ds_socket/2026.2.2/halsim_ds_socket-2026.2.2-windowsx86-64.zip",
-        sha256 = "571789ee76dbed9d038df1abcea7d1d85373c5ed34119897860158c03bad679e",
+        "bazelrio_org_wpilib_halsim_halsim_ds_socket_windowsx86-64",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/halsim/halsim_ds_socket/2027.0.0-alpha-8/halsim_ds_socket-2027.0.0-alpha-8-windowsx86-64.zip",
+        sha256 = "4a35f3008359658e4d119e520f1831d27f89d78d6e8a7510082228f4a1a60333",
         build_file = "@bzlmodrio-allwpilib//private/cpp/halsim_ds_socket:shared.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_halsim_halsim_ds_socket_windowsarm64",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/halsim/halsim_ds_socket/2026.2.2/halsim_ds_socket-2026.2.2-windowsarm64.zip",
-        sha256 = "f4b0eb57aa623ed6c605945a47a056fdf53f28ac4db3ff5d6fc252bf84fd07ad",
+        "bazelrio_org_wpilib_halsim_halsim_ds_socket_windowsarm64",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/halsim/halsim_ds_socket/2027.0.0-alpha-8/halsim_ds_socket-2027.0.0-alpha-8-windowsarm64.zip",
+        sha256 = "d3bfe7dedfcb0b286bd856ad79d681bcd0afdff2a9753b72ec7c00ed6eefdcea",
         build_file = "@bzlmodrio-allwpilib//private/cpp/halsim_ds_socket:shared.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_halsim_halsim_ds_socket_linuxarm32static",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/halsim/halsim_ds_socket/2026.2.2/halsim_ds_socket-2026.2.2-linuxarm32static.zip",
-        sha256 = "e50f442178d2ac5d6bb44203447e0ce8d0348221b8595cc1f1b2da6fceabd497",
+        "bazelrio_org_wpilib_halsim_halsim_ds_socket_linuxarm64static",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/halsim/halsim_ds_socket/2027.0.0-alpha-8/halsim_ds_socket-2027.0.0-alpha-8-linuxarm64static.zip",
+        sha256 = "cc5ba7bf4c68d9fe353b127b740ae49b1588c84ab5c20139c046f2f4cd5a27c9",
         build_file = "@bzlmodrio-allwpilib//private/cpp/halsim_ds_socket:static.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_halsim_halsim_ds_socket_linuxarm64static",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/halsim/halsim_ds_socket/2026.2.2/halsim_ds_socket-2026.2.2-linuxarm64static.zip",
-        sha256 = "2185a4265cf421961c7c525ce559247129b4a12214c698b0f81cee362421ba7f",
+        "bazelrio_org_wpilib_halsim_halsim_ds_socket_linuxx86-64static",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/halsim/halsim_ds_socket/2027.0.0-alpha-8/halsim_ds_socket-2027.0.0-alpha-8-linuxx86-64static.zip",
+        sha256 = "ce83e40567e131e444847f85fa7ba43f62c74d0784fb489987a65fee22824a9d",
         build_file = "@bzlmodrio-allwpilib//private/cpp/halsim_ds_socket:static.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_halsim_halsim_ds_socket_linuxx86-64static",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/halsim/halsim_ds_socket/2026.2.2/halsim_ds_socket-2026.2.2-linuxx86-64static.zip",
-        sha256 = "14665806187bea0104dc4bb95116995e3bfc2e09ba5d5b57ed3765fae0935922",
+        "bazelrio_org_wpilib_halsim_halsim_ds_socket_osxuniversalstatic",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/halsim/halsim_ds_socket/2027.0.0-alpha-8/halsim_ds_socket-2027.0.0-alpha-8-osxuniversalstatic.zip",
+        sha256 = "fe8828d5148a919753fede0ef7e9acb338bfd535e377eb411671c0bbf088657e",
         build_file = "@bzlmodrio-allwpilib//private/cpp/halsim_ds_socket:static.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_halsim_halsim_ds_socket_osxuniversalstatic",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/halsim/halsim_ds_socket/2026.2.2/halsim_ds_socket-2026.2.2-osxuniversalstatic.zip",
-        sha256 = "aa5595b60e36733110e622da236a93bbd8390225dd6b0c1f5ba9ce6c74337a0a",
+        "bazelrio_org_wpilib_halsim_halsim_ds_socket_windowsx86-64static",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/halsim/halsim_ds_socket/2027.0.0-alpha-8/halsim_ds_socket-2027.0.0-alpha-8-windowsx86-64static.zip",
+        sha256 = "a192bde859e8f0ab426df49d97484fbf1e011c510898541380bfc366b6d6d7c0",
         build_file = "@bzlmodrio-allwpilib//private/cpp/halsim_ds_socket:static.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_halsim_halsim_ds_socket_windowsx86-64static",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/halsim/halsim_ds_socket/2026.2.2/halsim_ds_socket-2026.2.2-windowsx86-64static.zip",
-        sha256 = "eca6d248c4a746ac2c23963f191698c4abbfa0deaa45ba24d96ba56e281d165d",
+        "bazelrio_org_wpilib_halsim_halsim_ds_socket_windowsarm64static",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/halsim/halsim_ds_socket/2027.0.0-alpha-8/halsim_ds_socket-2027.0.0-alpha-8-windowsarm64static.zip",
+        sha256 = "9539a6e10f63308ad86d8d7f6e10027f99f36ca25ca3e47e02fd0bc9b224beb2",
         build_file = "@bzlmodrio-allwpilib//private/cpp/halsim_ds_socket:static.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_halsim_halsim_ds_socket_windowsarm64static",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/halsim/halsim_ds_socket/2026.2.2/halsim_ds_socket-2026.2.2-windowsarm64static.zip",
-        sha256 = "d687a38955037a7b65914b621cfc9958b2f09ef604dfaf73d6f931b36d380063",
-        build_file = "@bzlmodrio-allwpilib//private/cpp/halsim_ds_socket:static.BUILD.bazel",
-    )
-    maybe(
-        http_archive,
-        "bazelrio_edu_wpi_first_halsim_halsim_ds_socket_linuxarm32debug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/halsim/halsim_ds_socket/2026.2.2/halsim_ds_socket-2026.2.2-linuxarm32debug.zip",
-        sha256 = "50995ced371698f5634c2858fc8c8d26f6db26af61470198076ac61e6bf62d4f",
+        "bazelrio_org_wpilib_halsim_halsim_ds_socket_linuxarm64debug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/halsim/halsim_ds_socket/2027.0.0-alpha-8/halsim_ds_socket-2027.0.0-alpha-8-linuxarm64debug.zip",
+        sha256 = "4a1daf8ec06e9f8652f790e5a266c2c7822873391556f673cbe62d85cef2cc86",
         build_file = "@bzlmodrio-allwpilib//private/cpp/halsim_ds_socket:shared.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_halsim_halsim_ds_socket_linuxarm64debug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/halsim/halsim_ds_socket/2026.2.2/halsim_ds_socket-2026.2.2-linuxarm64debug.zip",
-        sha256 = "f42b03da1adb962b1788dac8115c076389eac6f2b53560df74a75b530f1de6ae",
+        "bazelrio_org_wpilib_halsim_halsim_ds_socket_linuxx86-64debug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/halsim/halsim_ds_socket/2027.0.0-alpha-8/halsim_ds_socket-2027.0.0-alpha-8-linuxx86-64debug.zip",
+        sha256 = "d77f6a8aba69950355300cb34a2df93ad44116aa0e8e69d1a4d0b94b2a0cba0b",
         build_file = "@bzlmodrio-allwpilib//private/cpp/halsim_ds_socket:shared.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_halsim_halsim_ds_socket_linuxx86-64debug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/halsim/halsim_ds_socket/2026.2.2/halsim_ds_socket-2026.2.2-linuxx86-64debug.zip",
-        sha256 = "96029ed4156566700fa8a4840a08bcf0c43d0e83f878f9c981b01c955d75bb9c",
-        build_file = "@bzlmodrio-allwpilib//private/cpp/halsim_ds_socket:shared.BUILD.bazel",
-    )
-    maybe(
-        http_archive,
-        "bazelrio_edu_wpi_first_halsim_halsim_ds_socket_osxuniversaldebug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/halsim/halsim_ds_socket/2026.2.2/halsim_ds_socket-2026.2.2-osxuniversaldebug.zip",
-        sha256 = "f42b1e0270f04c24248afca0fbb693c8604278ba65541597045b20eaf7a7e803",
+        "bazelrio_org_wpilib_halsim_halsim_ds_socket_osxuniversaldebug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/halsim/halsim_ds_socket/2027.0.0-alpha-8/halsim_ds_socket-2027.0.0-alpha-8-osxuniversaldebug.zip",
+        sha256 = "b372864ce7b8e5618f65e493dcbab596a67c08286beb5d9826fa86f40f23baf5",
         build_file = "@bzlmodrio-allwpilib//private/cpp/halsim_ds_socket:shared.BUILD.bazel",
         patch_cmds = [
             "install_name_tool -id @rpath/libhalsim_ds_socket.dylib osx/universal/shared/libhalsim_ds_socket.dylib",
+            "install_name_tool -change libdatalog.dylib @rpath/libdatalog.dylib osx/universal/shared/libhalsim_ds_socket.dylib",
+            "install_name_tool -change libmrclib.dylib @rpath/libmrclib.dylib osx/universal/shared/libhalsim_ds_socket.dylib",
+            "install_name_tool -change libntcore.dylib @rpath/libntcore.dylib osx/universal/shared/libhalsim_ds_socket.dylib",
             "install_name_tool -change libwpiHal.dylib @rpath/libwpiHal.dylib osx/universal/shared/libhalsim_ds_socket.dylib",
             "install_name_tool -change libwpinet.dylib @rpath/libwpinet.dylib osx/universal/shared/libhalsim_ds_socket.dylib",
             "install_name_tool -change libwpiutil.dylib @rpath/libwpiutil.dylib osx/universal/shared/libhalsim_ds_socket.dylib",
@@ -2831,104 +3597,93 @@ def __setup_bzlmodrio_allwpilib_cpp_dependencies(mctx):
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_halsim_halsim_ds_socket_windowsx86-64debug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/halsim/halsim_ds_socket/2026.2.2/halsim_ds_socket-2026.2.2-windowsx86-64debug.zip",
-        sha256 = "ff73d15db21e154b905148669b1b44b36da84d9d64a755e8c1f5fc98c8f06fda",
+        "bazelrio_org_wpilib_halsim_halsim_ds_socket_windowsx86-64debug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/halsim/halsim_ds_socket/2027.0.0-alpha-8/halsim_ds_socket-2027.0.0-alpha-8-windowsx86-64debug.zip",
+        sha256 = "3b0e2b4d11407d8a404130ded77415d688ecb502b019161eb7b9f611806df18c",
         build_file = "@bzlmodrio-allwpilib//private/cpp/halsim_ds_socket:shared.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_halsim_halsim_ds_socket_windowsarm64debug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/halsim/halsim_ds_socket/2026.2.2/halsim_ds_socket-2026.2.2-windowsarm64debug.zip",
-        sha256 = "09000ccb0a364b0e3cef94c15a12fe9c0508c45f92b37fdde296f0d21c8edfca",
+        "bazelrio_org_wpilib_halsim_halsim_ds_socket_windowsarm64debug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/halsim/halsim_ds_socket/2027.0.0-alpha-8/halsim_ds_socket-2027.0.0-alpha-8-windowsarm64debug.zip",
+        sha256 = "fbbd64b68021876ebe15433689a2bef7782ab0dfc82a8e31fef1ac53e043f230",
         build_file = "@bzlmodrio-allwpilib//private/cpp/halsim_ds_socket:shared.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_halsim_halsim_ds_socket_linuxarm32staticdebug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/halsim/halsim_ds_socket/2026.2.2/halsim_ds_socket-2026.2.2-linuxarm32staticdebug.zip",
-        sha256 = "4e9f46bf263ed38dcea44abe3d626092ff0061fc6299f5064efea9b5e575878d",
+        "bazelrio_org_wpilib_halsim_halsim_ds_socket_linuxarm64staticdebug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/halsim/halsim_ds_socket/2027.0.0-alpha-8/halsim_ds_socket-2027.0.0-alpha-8-linuxarm64staticdebug.zip",
+        sha256 = "af53706fce5d2857fa71d98a570079d72cff5ed70ba7507cb637954ad01823b0",
         build_file = "@bzlmodrio-allwpilib//private/cpp/halsim_ds_socket:static.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_halsim_halsim_ds_socket_linuxarm64staticdebug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/halsim/halsim_ds_socket/2026.2.2/halsim_ds_socket-2026.2.2-linuxarm64staticdebug.zip",
-        sha256 = "f71abe43b2e4b05b5508cba5709fb372c3980e2ae55e361681e7ee0a93ddb4b5",
+        "bazelrio_org_wpilib_halsim_halsim_ds_socket_linuxx86-64staticdebug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/halsim/halsim_ds_socket/2027.0.0-alpha-8/halsim_ds_socket-2027.0.0-alpha-8-linuxx86-64staticdebug.zip",
+        sha256 = "c71f11225d709c26532865b490324185c53e2ffd9739334c18fd6b21cc48da4c",
         build_file = "@bzlmodrio-allwpilib//private/cpp/halsim_ds_socket:static.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_halsim_halsim_ds_socket_linuxx86-64staticdebug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/halsim/halsim_ds_socket/2026.2.2/halsim_ds_socket-2026.2.2-linuxx86-64staticdebug.zip",
-        sha256 = "d7b56618e7e348bdc1109bf83b39089f6eba7f09f3d237a66dcbd79bcdccf95a",
+        "bazelrio_org_wpilib_halsim_halsim_ds_socket_osxuniversalstaticdebug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/halsim/halsim_ds_socket/2027.0.0-alpha-8/halsim_ds_socket-2027.0.0-alpha-8-osxuniversalstaticdebug.zip",
+        sha256 = "2dcba90340ffff0b0e29780ff00e3d54321cd06b569d89cd829e142e82c91b63",
         build_file = "@bzlmodrio-allwpilib//private/cpp/halsim_ds_socket:static.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_halsim_halsim_ds_socket_osxuniversalstaticdebug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/halsim/halsim_ds_socket/2026.2.2/halsim_ds_socket-2026.2.2-osxuniversalstaticdebug.zip",
-        sha256 = "a62a2bcb54b4f5e7bd0b76898e791a7a61b8a5683a4771e7ac4d484308e6b6d9",
+        "bazelrio_org_wpilib_halsim_halsim_ds_socket_windowsx86-64staticdebug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/halsim/halsim_ds_socket/2027.0.0-alpha-8/halsim_ds_socket-2027.0.0-alpha-8-windowsx86-64staticdebug.zip",
+        sha256 = "eb0bbc4e9954a610e4ffc418f70a82fce89d08429116fdb4a0e6b7bfcf454a2f",
         build_file = "@bzlmodrio-allwpilib//private/cpp/halsim_ds_socket:static.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_halsim_halsim_ds_socket_windowsx86-64staticdebug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/halsim/halsim_ds_socket/2026.2.2/halsim_ds_socket-2026.2.2-windowsx86-64staticdebug.zip",
-        sha256 = "f36a100f781764d1f7bd4a211b0736ab9d1063e340b276f45019fb1801d0d2dc",
+        "bazelrio_org_wpilib_halsim_halsim_ds_socket_windowsarm64staticdebug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/halsim/halsim_ds_socket/2027.0.0-alpha-8/halsim_ds_socket-2027.0.0-alpha-8-windowsarm64staticdebug.zip",
+        sha256 = "4f0d3002d71690f13b84fe12f19fee1267b5751e27fb708c1ba4fbe1d5d8213d",
         build_file = "@bzlmodrio-allwpilib//private/cpp/halsim_ds_socket:static.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_halsim_halsim_ds_socket_windowsarm64staticdebug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/halsim/halsim_ds_socket/2026.2.2/halsim_ds_socket-2026.2.2-windowsarm64staticdebug.zip",
-        sha256 = "e5231c8f05f6c2a0d068006362ae64fa868ac9bb52cfe73ea6bac323bec0de9d",
-        build_file = "@bzlmodrio-allwpilib//private/cpp/halsim_ds_socket:static.BUILD.bazel",
-    )
-    maybe(
-        http_archive,
-        "bazelrio_edu_wpi_first_halsim_halsim_gui_headers",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/halsim/halsim_gui/2026.2.2/halsim_gui-2026.2.2-headers.zip",
-        sha256 = "fd1319be5411c48a7377058c0a8d839ac90ae871ec8e164c712d75c7710f43f9",
+        "bazelrio_org_wpilib_halsim_halsim_gui_headers",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/halsim/halsim_gui/2027.0.0-alpha-8/halsim_gui-2027.0.0-alpha-8-headers.zip",
+        sha256 = "4a455521b896bbc6881d1e0f25472ce9ca9c80b3a9419abfe09a8d2ea7ffe45e",
         build_file_content = cc_library_headers,
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_halsim_halsim_gui_sources",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/halsim/halsim_gui/2026.2.2/halsim_gui-2026.2.2-sources.zip",
-        sha256 = "cd1b68d7a1a51031ef59e4c5c63fdfadae8f0dedb5e2d0df8edfc97da204dce4",
+        "bazelrio_org_wpilib_halsim_halsim_gui_sources",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/halsim/halsim_gui/2027.0.0-alpha-8/halsim_gui-2027.0.0-alpha-8-sources.zip",
+        sha256 = "8126a4d80e4eeb7c29ee03ff7600510bf1067c82c72c00dd53f7e2ffe233167e",
         build_file_content = cc_library_sources,
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_halsim_halsim_gui_linuxarm32",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/halsim/halsim_gui/2026.2.2/halsim_gui-2026.2.2-linuxarm32.zip",
-        sha256 = "b16d4c70d9be7545df0be3524e7aad0b2cac9ad304b36a00a4d5e0b117ee1207",
+        "bazelrio_org_wpilib_halsim_halsim_gui_linuxarm64",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/halsim/halsim_gui/2027.0.0-alpha-8/halsim_gui-2027.0.0-alpha-8-linuxarm64.zip",
+        sha256 = "a020f67387018092fddebd63be6fe6d1629de196f4733247325b2827fe132467",
         build_file = "@bzlmodrio-allwpilib//private/cpp/halsim_gui:shared.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_halsim_halsim_gui_linuxarm64",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/halsim/halsim_gui/2026.2.2/halsim_gui-2026.2.2-linuxarm64.zip",
-        sha256 = "989bed8c966177c7fba5c1dda65ac1b131d5a4b6daa7bf1fdf86bf513d131cf3",
+        "bazelrio_org_wpilib_halsim_halsim_gui_linuxx86-64",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/halsim/halsim_gui/2027.0.0-alpha-8/halsim_gui-2027.0.0-alpha-8-linuxx86-64.zip",
+        sha256 = "eb8c4c68857cb0d8d927d22f543ef59f8d68da70cd869012ccf5eadf51c349fe",
         build_file = "@bzlmodrio-allwpilib//private/cpp/halsim_gui:shared.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_halsim_halsim_gui_linuxx86-64",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/halsim/halsim_gui/2026.2.2/halsim_gui-2026.2.2-linuxx86-64.zip",
-        sha256 = "84703f4111ac643cc2f9d8aecbe360c479c2eed416dcd5ac1cdc8421c3a87760",
-        build_file = "@bzlmodrio-allwpilib//private/cpp/halsim_gui:shared.BUILD.bazel",
-    )
-    maybe(
-        http_archive,
-        "bazelrio_edu_wpi_first_halsim_halsim_gui_osxuniversal",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/halsim/halsim_gui/2026.2.2/halsim_gui-2026.2.2-osxuniversal.zip",
-        sha256 = "a8ad8dcbdf2d3400d571995972df012a72f9b58143ff1ca88b3ec202992b9daf",
+        "bazelrio_org_wpilib_halsim_halsim_gui_osxuniversal",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/halsim/halsim_gui/2027.0.0-alpha-8/halsim_gui-2027.0.0-alpha-8-osxuniversal.zip",
+        sha256 = "9996bb524e7ba915b71b485f3a0fbac6b9abaaff4a47e16690edbc04b9e7c3e5",
         build_file = "@bzlmodrio-allwpilib//private/cpp/halsim_gui:shared.BUILD.bazel",
         patch_cmds = [
             "install_name_tool -id @rpath/libhalsim_gui.dylib osx/universal/shared/libhalsim_gui.dylib",
+            "install_name_tool -change libdatalog.dylib @rpath/libdatalog.dylib osx/universal/shared/libhalsim_gui.dylib",
             "install_name_tool -change libntcore.dylib @rpath/libntcore.dylib osx/universal/shared/libhalsim_gui.dylib",
+            "install_name_tool -change libtelemetry.dylib @rpath/libtelemetry.dylib osx/universal/shared/libhalsim_gui.dylib",
+            "install_name_tool -change libtunables.dylib @rpath/libtunables.dylib osx/universal/shared/libhalsim_gui.dylib",
             "install_name_tool -change libwpiHal.dylib @rpath/libwpiHal.dylib osx/universal/shared/libhalsim_gui.dylib",
             "install_name_tool -change libwpimath.dylib @rpath/libwpimath.dylib osx/universal/shared/libhalsim_gui.dylib",
             "install_name_tool -change libwpinet.dylib @rpath/libwpinet.dylib osx/universal/shared/libhalsim_gui.dylib",
@@ -2937,90 +3692,79 @@ def __setup_bzlmodrio_allwpilib_cpp_dependencies(mctx):
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_halsim_halsim_gui_windowsx86-64",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/halsim/halsim_gui/2026.2.2/halsim_gui-2026.2.2-windowsx86-64.zip",
-        sha256 = "8e03b5445a36b09a9defbf1d4aec5e06f941b6dd88fc136036dd0b68a150c81f",
+        "bazelrio_org_wpilib_halsim_halsim_gui_windowsx86-64",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/halsim/halsim_gui/2027.0.0-alpha-8/halsim_gui-2027.0.0-alpha-8-windowsx86-64.zip",
+        sha256 = "aaf4c0721ccb2f41755af90d1589097179a0b2c35386d001ccded6d2854f657d",
         build_file = "@bzlmodrio-allwpilib//private/cpp/halsim_gui:shared.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_halsim_halsim_gui_windowsarm64",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/halsim/halsim_gui/2026.2.2/halsim_gui-2026.2.2-windowsarm64.zip",
-        sha256 = "57e142b4f65c246b9ff1fe187dc1cece1658c34ddda131c606b8715729390366",
+        "bazelrio_org_wpilib_halsim_halsim_gui_windowsarm64",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/halsim/halsim_gui/2027.0.0-alpha-8/halsim_gui-2027.0.0-alpha-8-windowsarm64.zip",
+        sha256 = "5135fbe10834799868a90bd1fa74058beb15d6733e00af0d0db88dad2b6fa002",
         build_file = "@bzlmodrio-allwpilib//private/cpp/halsim_gui:shared.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_halsim_halsim_gui_linuxarm32static",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/halsim/halsim_gui/2026.2.2/halsim_gui-2026.2.2-linuxarm32static.zip",
-        sha256 = "0267271ce4bcd02e656f09296283f85fad54cadcd9934e1cab19fe3beef3da94",
+        "bazelrio_org_wpilib_halsim_halsim_gui_linuxarm64static",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/halsim/halsim_gui/2027.0.0-alpha-8/halsim_gui-2027.0.0-alpha-8-linuxarm64static.zip",
+        sha256 = "0b8322f436d6519944f8ffee47988b1f9de18a42bde43286c87b3739fefbc084",
         build_file = "@bzlmodrio-allwpilib//private/cpp/halsim_gui:static.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_halsim_halsim_gui_linuxarm64static",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/halsim/halsim_gui/2026.2.2/halsim_gui-2026.2.2-linuxarm64static.zip",
-        sha256 = "21d584db7cbbd871329b66716c69fcd53d1d48ad02305c8029c9350ea819b22b",
+        "bazelrio_org_wpilib_halsim_halsim_gui_linuxx86-64static",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/halsim/halsim_gui/2027.0.0-alpha-8/halsim_gui-2027.0.0-alpha-8-linuxx86-64static.zip",
+        sha256 = "2653439255b4a99bac77beb73f759871ed0564a50bfb1f043ad0d4e65024c040",
         build_file = "@bzlmodrio-allwpilib//private/cpp/halsim_gui:static.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_halsim_halsim_gui_linuxx86-64static",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/halsim/halsim_gui/2026.2.2/halsim_gui-2026.2.2-linuxx86-64static.zip",
-        sha256 = "a9ee7b1070e7ac66b9aa5f20b0f5aea305855fc22638bfcb7ea4c772b12cd272",
+        "bazelrio_org_wpilib_halsim_halsim_gui_osxuniversalstatic",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/halsim/halsim_gui/2027.0.0-alpha-8/halsim_gui-2027.0.0-alpha-8-osxuniversalstatic.zip",
+        sha256 = "ed6a3beeb8f2c2bc301fe48c1d5154b6bcce43d7e987e9ae7d6fd3e74f468cd5",
         build_file = "@bzlmodrio-allwpilib//private/cpp/halsim_gui:static.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_halsim_halsim_gui_osxuniversalstatic",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/halsim/halsim_gui/2026.2.2/halsim_gui-2026.2.2-osxuniversalstatic.zip",
-        sha256 = "49cec79f32f661fd5ed650713db77646f5a4fa576141ad9d70a276f4054143b5",
+        "bazelrio_org_wpilib_halsim_halsim_gui_windowsx86-64static",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/halsim/halsim_gui/2027.0.0-alpha-8/halsim_gui-2027.0.0-alpha-8-windowsx86-64static.zip",
+        sha256 = "a0627072c68d7efae3fdf07a17f18fa79be3e15bb22e114ed87202eaf4ba74fd",
         build_file = "@bzlmodrio-allwpilib//private/cpp/halsim_gui:static.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_halsim_halsim_gui_windowsx86-64static",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/halsim/halsim_gui/2026.2.2/halsim_gui-2026.2.2-windowsx86-64static.zip",
-        sha256 = "6b1792d42bee146fd7ecc33d4c16c2ffe1d6004b31da430b45a42bb1d40b7d19",
+        "bazelrio_org_wpilib_halsim_halsim_gui_windowsarm64static",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/halsim/halsim_gui/2027.0.0-alpha-8/halsim_gui-2027.0.0-alpha-8-windowsarm64static.zip",
+        sha256 = "491e7fe597b9ff4d79af0081bf3603b77b6944b5b4025b69faec4eb3a88e9a44",
         build_file = "@bzlmodrio-allwpilib//private/cpp/halsim_gui:static.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_halsim_halsim_gui_windowsarm64static",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/halsim/halsim_gui/2026.2.2/halsim_gui-2026.2.2-windowsarm64static.zip",
-        sha256 = "272e91fdd835c751f4f137629e2a8b31353c43baa425c2e80f9a88ef787a68c9",
-        build_file = "@bzlmodrio-allwpilib//private/cpp/halsim_gui:static.BUILD.bazel",
-    )
-    maybe(
-        http_archive,
-        "bazelrio_edu_wpi_first_halsim_halsim_gui_linuxarm32debug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/halsim/halsim_gui/2026.2.2/halsim_gui-2026.2.2-linuxarm32debug.zip",
-        sha256 = "ef9206939b6d5aaaf415b323be9dc9c770e45e07a164e00a008292fdb0fbd0f6",
+        "bazelrio_org_wpilib_halsim_halsim_gui_linuxarm64debug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/halsim/halsim_gui/2027.0.0-alpha-8/halsim_gui-2027.0.0-alpha-8-linuxarm64debug.zip",
+        sha256 = "173400f1457571bdcd647890851eb9ae5431c6374088dae3a268afeb17e26cc3",
         build_file = "@bzlmodrio-allwpilib//private/cpp/halsim_gui:shared.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_halsim_halsim_gui_linuxarm64debug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/halsim/halsim_gui/2026.2.2/halsim_gui-2026.2.2-linuxarm64debug.zip",
-        sha256 = "992269affe5dae9c29b207656647f7a593b6c2e5cfd7db7e9693ed3861dc1337",
+        "bazelrio_org_wpilib_halsim_halsim_gui_linuxx86-64debug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/halsim/halsim_gui/2027.0.0-alpha-8/halsim_gui-2027.0.0-alpha-8-linuxx86-64debug.zip",
+        sha256 = "162ba64e17c798bddf6671a8b45267a15312a733b07656e963baf32ddd2a6d35",
         build_file = "@bzlmodrio-allwpilib//private/cpp/halsim_gui:shared.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_halsim_halsim_gui_linuxx86-64debug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/halsim/halsim_gui/2026.2.2/halsim_gui-2026.2.2-linuxx86-64debug.zip",
-        sha256 = "eefddf102d7c715a990390a2131d545760f4fbe8ff0c05c24c0584a858159a05",
-        build_file = "@bzlmodrio-allwpilib//private/cpp/halsim_gui:shared.BUILD.bazel",
-    )
-    maybe(
-        http_archive,
-        "bazelrio_edu_wpi_first_halsim_halsim_gui_osxuniversaldebug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/halsim/halsim_gui/2026.2.2/halsim_gui-2026.2.2-osxuniversaldebug.zip",
-        sha256 = "de15beb8cfb8ae9401b1309558034debe90ebebfc383cd01b8d8e6e72edbf62f",
+        "bazelrio_org_wpilib_halsim_halsim_gui_osxuniversaldebug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/halsim/halsim_gui/2027.0.0-alpha-8/halsim_gui-2027.0.0-alpha-8-osxuniversaldebug.zip",
+        sha256 = "ee5c29271053a34103e818d6e5e2617e8b2c965052e5e387aae0ff2af8b6ecf9",
         build_file = "@bzlmodrio-allwpilib//private/cpp/halsim_gui:shared.BUILD.bazel",
         patch_cmds = [
             "install_name_tool -id @rpath/libhalsim_gui.dylib osx/universal/shared/libhalsim_gui.dylib",
+            "install_name_tool -change libdatalog.dylib @rpath/libdatalog.dylib osx/universal/shared/libhalsim_gui.dylib",
             "install_name_tool -change libntcore.dylib @rpath/libntcore.dylib osx/universal/shared/libhalsim_gui.dylib",
+            "install_name_tool -change libtelemetry.dylib @rpath/libtelemetry.dylib osx/universal/shared/libhalsim_gui.dylib",
+            "install_name_tool -change libtunables.dylib @rpath/libtunables.dylib osx/universal/shared/libhalsim_gui.dylib",
             "install_name_tool -change libwpiHal.dylib @rpath/libwpiHal.dylib osx/universal/shared/libhalsim_gui.dylib",
             "install_name_tool -change libwpimath.dylib @rpath/libwpimath.dylib osx/universal/shared/libhalsim_gui.dylib",
             "install_name_tool -change libwpinet.dylib @rpath/libwpinet.dylib osx/universal/shared/libhalsim_gui.dylib",
@@ -3029,103 +3773,91 @@ def __setup_bzlmodrio_allwpilib_cpp_dependencies(mctx):
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_halsim_halsim_gui_windowsx86-64debug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/halsim/halsim_gui/2026.2.2/halsim_gui-2026.2.2-windowsx86-64debug.zip",
-        sha256 = "713585e2e952ea5dae70b549aba3c6019b1d3b8f5f7f6b6d6efb850322eaf786",
+        "bazelrio_org_wpilib_halsim_halsim_gui_windowsx86-64debug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/halsim/halsim_gui/2027.0.0-alpha-8/halsim_gui-2027.0.0-alpha-8-windowsx86-64debug.zip",
+        sha256 = "9a5decc999181f1ce2a30245e9126306519c2b2db08c672a1322e2168cce45e0",
         build_file = "@bzlmodrio-allwpilib//private/cpp/halsim_gui:shared.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_halsim_halsim_gui_windowsarm64debug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/halsim/halsim_gui/2026.2.2/halsim_gui-2026.2.2-windowsarm64debug.zip",
-        sha256 = "f4c23b9daf3e7f0d1d208c0ccfc1d5b27e076992d7151d3930c0291386e673ef",
+        "bazelrio_org_wpilib_halsim_halsim_gui_windowsarm64debug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/halsim/halsim_gui/2027.0.0-alpha-8/halsim_gui-2027.0.0-alpha-8-windowsarm64debug.zip",
+        sha256 = "9d97b076ee571c56abe47a48be264c7e28ee974d5f3b74b76905979d8a78ff37",
         build_file = "@bzlmodrio-allwpilib//private/cpp/halsim_gui:shared.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_halsim_halsim_gui_linuxarm32staticdebug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/halsim/halsim_gui/2026.2.2/halsim_gui-2026.2.2-linuxarm32staticdebug.zip",
-        sha256 = "5b0db179e42414f2c9579f8f2fe5e0277f124d7ec6ea66acfd20ec5ffda5a593",
+        "bazelrio_org_wpilib_halsim_halsim_gui_linuxarm64staticdebug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/halsim/halsim_gui/2027.0.0-alpha-8/halsim_gui-2027.0.0-alpha-8-linuxarm64staticdebug.zip",
+        sha256 = "77f5f55ed7aa9fb4c63e12eeaf17203731ca5f444388627aa4c4456fbf48e023",
         build_file = "@bzlmodrio-allwpilib//private/cpp/halsim_gui:static.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_halsim_halsim_gui_linuxarm64staticdebug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/halsim/halsim_gui/2026.2.2/halsim_gui-2026.2.2-linuxarm64staticdebug.zip",
-        sha256 = "93e5e26e6f1ae086c4cb320cf01b871a8ce7dd0d696727a03a36d422f448f894",
+        "bazelrio_org_wpilib_halsim_halsim_gui_linuxx86-64staticdebug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/halsim/halsim_gui/2027.0.0-alpha-8/halsim_gui-2027.0.0-alpha-8-linuxx86-64staticdebug.zip",
+        sha256 = "250b2a4c427086922daa66414ca8bfd6d365f6ad70d202687c779d9a4dda4e6a",
         build_file = "@bzlmodrio-allwpilib//private/cpp/halsim_gui:static.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_halsim_halsim_gui_linuxx86-64staticdebug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/halsim/halsim_gui/2026.2.2/halsim_gui-2026.2.2-linuxx86-64staticdebug.zip",
-        sha256 = "b5d2ee09cb34bf8cf52267d09fc15900683fb731b0452a515d878739f0c8c747",
+        "bazelrio_org_wpilib_halsim_halsim_gui_osxuniversalstaticdebug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/halsim/halsim_gui/2027.0.0-alpha-8/halsim_gui-2027.0.0-alpha-8-osxuniversalstaticdebug.zip",
+        sha256 = "2dfec04cd29d1de07c1b080e0cb7b7d0dfdcf087a9c89a79bedb959d16fa41e6",
         build_file = "@bzlmodrio-allwpilib//private/cpp/halsim_gui:static.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_halsim_halsim_gui_osxuniversalstaticdebug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/halsim/halsim_gui/2026.2.2/halsim_gui-2026.2.2-osxuniversalstaticdebug.zip",
-        sha256 = "f2db87cf0350053e2ce1cab664bb596f72837c7bb0da06e84c09afc7a3cf1468",
+        "bazelrio_org_wpilib_halsim_halsim_gui_windowsx86-64staticdebug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/halsim/halsim_gui/2027.0.0-alpha-8/halsim_gui-2027.0.0-alpha-8-windowsx86-64staticdebug.zip",
+        sha256 = "0abf0d1e6ffff4013a0826f9bad570c1b93316b301976597cb705182f3ea60e6",
         build_file = "@bzlmodrio-allwpilib//private/cpp/halsim_gui:static.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_halsim_halsim_gui_windowsx86-64staticdebug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/halsim/halsim_gui/2026.2.2/halsim_gui-2026.2.2-windowsx86-64staticdebug.zip",
-        sha256 = "3fe695ec8fed9e308cec9e02d84ab0117ef39bd1e5c643f4a583918c0a7e13b5",
+        "bazelrio_org_wpilib_halsim_halsim_gui_windowsarm64staticdebug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/halsim/halsim_gui/2027.0.0-alpha-8/halsim_gui-2027.0.0-alpha-8-windowsarm64staticdebug.zip",
+        sha256 = "99c9965da0a1ec8ebf3f70f4ba68eab52318af02eb87de8a8553997c03619c02",
         build_file = "@bzlmodrio-allwpilib//private/cpp/halsim_gui:static.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_halsim_halsim_gui_windowsarm64staticdebug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/halsim/halsim_gui/2026.2.2/halsim_gui-2026.2.2-windowsarm64staticdebug.zip",
-        sha256 = "a27a451d0c848c2d9a1792671e633895bb42abb1a38a076a1123139c6f38987c",
-        build_file = "@bzlmodrio-allwpilib//private/cpp/halsim_gui:static.BUILD.bazel",
-    )
-    maybe(
-        http_archive,
-        "bazelrio_edu_wpi_first_halsim_halsim_ws_client_headers",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/halsim/halsim_ws_client/2026.2.2/halsim_ws_client-2026.2.2-headers.zip",
-        sha256 = "c7f072d5b1163bad07c6aea817c939eefd5caf697699790932ed456ffd2f3a88",
+        "bazelrio_org_wpilib_halsim_halsim_ws_client_headers",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/halsim/halsim_ws_client/2027.0.0-alpha-8/halsim_ws_client-2027.0.0-alpha-8-headers.zip",
+        sha256 = "b6023364ca78cbb2716233d3318a0d74fa31a1fd9844235951e4b8e48ebf3c7e",
         build_file_content = cc_library_headers,
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_halsim_halsim_ws_client_sources",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/halsim/halsim_ws_client/2026.2.2/halsim_ws_client-2026.2.2-sources.zip",
-        sha256 = "e8fd32aedc3239e9a858af3e86d705a4632800b2956d52b126b531f78a97ffa4",
+        "bazelrio_org_wpilib_halsim_halsim_ws_client_sources",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/halsim/halsim_ws_client/2027.0.0-alpha-8/halsim_ws_client-2027.0.0-alpha-8-sources.zip",
+        sha256 = "9a300453a4ea0cd8665c435a667d2f8291fa530510ee0b69c589fad49dc36a4c",
         build_file_content = cc_library_sources,
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_halsim_halsim_ws_client_linuxarm32",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/halsim/halsim_ws_client/2026.2.2/halsim_ws_client-2026.2.2-linuxarm32.zip",
-        sha256 = "7a0d657b005a930ed5db291e45a83bfdb18da64afe6372528a70657bd1933b0a",
+        "bazelrio_org_wpilib_halsim_halsim_ws_client_linuxarm64",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/halsim/halsim_ws_client/2027.0.0-alpha-8/halsim_ws_client-2027.0.0-alpha-8-linuxarm64.zip",
+        sha256 = "1dc63054b456c8eb5e30439d2bb6b1151b3694a3d7c1ae38badfbb947d64d78b",
         build_file = "@bzlmodrio-allwpilib//private/cpp/halsim_ws_client:shared.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_halsim_halsim_ws_client_linuxarm64",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/halsim/halsim_ws_client/2026.2.2/halsim_ws_client-2026.2.2-linuxarm64.zip",
-        sha256 = "b76f26d0e65a6eeb483132f8f8f81cab92d4b8b1e12e95b034e169f3a5abe0e2",
+        "bazelrio_org_wpilib_halsim_halsim_ws_client_linuxx86-64",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/halsim/halsim_ws_client/2027.0.0-alpha-8/halsim_ws_client-2027.0.0-alpha-8-linuxx86-64.zip",
+        sha256 = "df0c31c3f593bd521991c0345e36ea19e7db7fb39af31017ef2565043e30449b",
         build_file = "@bzlmodrio-allwpilib//private/cpp/halsim_ws_client:shared.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_halsim_halsim_ws_client_linuxx86-64",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/halsim/halsim_ws_client/2026.2.2/halsim_ws_client-2026.2.2-linuxx86-64.zip",
-        sha256 = "a1db2e7fbd1aacfb16e399b3f0a06db314eac74c142a84379ad48fa6386a20b1",
-        build_file = "@bzlmodrio-allwpilib//private/cpp/halsim_ws_client:shared.BUILD.bazel",
-    )
-    maybe(
-        http_archive,
-        "bazelrio_edu_wpi_first_halsim_halsim_ws_client_osxuniversal",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/halsim/halsim_ws_client/2026.2.2/halsim_ws_client-2026.2.2-osxuniversal.zip",
-        sha256 = "2bc7bab3a5ebf9cd598ebac47e53c0b6eccda26ff89cda205be3e2fb54b5268e",
+        "bazelrio_org_wpilib_halsim_halsim_ws_client_osxuniversal",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/halsim/halsim_ws_client/2027.0.0-alpha-8/halsim_ws_client-2027.0.0-alpha-8-osxuniversal.zip",
+        sha256 = "70236c2f12def1bf844890323ef3c392d12ff023ec25c3df219eaf5a53bcb5c4",
         build_file = "@bzlmodrio-allwpilib//private/cpp/halsim_ws_client:shared.BUILD.bazel",
         patch_cmds = [
             "install_name_tool -id @rpath/libhalsim_ws_client.dylib osx/universal/shared/libhalsim_ws_client.dylib",
+            "install_name_tool -change libdatalog.dylib @rpath/libdatalog.dylib osx/universal/shared/libhalsim_ws_client.dylib",
+            "install_name_tool -change libntcore.dylib @rpath/libntcore.dylib osx/universal/shared/libhalsim_ws_client.dylib",
             "install_name_tool -change libwpiHal.dylib @rpath/libwpiHal.dylib osx/universal/shared/libhalsim_ws_client.dylib",
             "install_name_tool -change libwpinet.dylib @rpath/libwpinet.dylib osx/universal/shared/libhalsim_ws_client.dylib",
             "install_name_tool -change libwpiutil.dylib @rpath/libwpiutil.dylib osx/universal/shared/libhalsim_ws_client.dylib",
@@ -3133,89 +3865,77 @@ def __setup_bzlmodrio_allwpilib_cpp_dependencies(mctx):
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_halsim_halsim_ws_client_windowsx86-64",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/halsim/halsim_ws_client/2026.2.2/halsim_ws_client-2026.2.2-windowsx86-64.zip",
-        sha256 = "c0424ccce1a95aaf6c4e79eae1d65a47a21a5441baef1aa2b25c0f9f02d522ce",
+        "bazelrio_org_wpilib_halsim_halsim_ws_client_windowsx86-64",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/halsim/halsim_ws_client/2027.0.0-alpha-8/halsim_ws_client-2027.0.0-alpha-8-windowsx86-64.zip",
+        sha256 = "a555a730053340d02f5eac7d41c3dc28b617285e666847953166db0d4c110cd5",
         build_file = "@bzlmodrio-allwpilib//private/cpp/halsim_ws_client:shared.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_halsim_halsim_ws_client_windowsarm64",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/halsim/halsim_ws_client/2026.2.2/halsim_ws_client-2026.2.2-windowsarm64.zip",
-        sha256 = "befc095ad21890234fa17924163bcb5f6d5263dbda2fce9bf91a03bef2d455f6",
+        "bazelrio_org_wpilib_halsim_halsim_ws_client_windowsarm64",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/halsim/halsim_ws_client/2027.0.0-alpha-8/halsim_ws_client-2027.0.0-alpha-8-windowsarm64.zip",
+        sha256 = "e28abbd9d2af6bee9a71a5a6e73857599b4fe9d1c5ad51ddf0cd0eb30742fe96",
         build_file = "@bzlmodrio-allwpilib//private/cpp/halsim_ws_client:shared.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_halsim_halsim_ws_client_linuxarm32static",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/halsim/halsim_ws_client/2026.2.2/halsim_ws_client-2026.2.2-linuxarm32static.zip",
-        sha256 = "83c48cdf3fb3b48510072a249187bbd26b060f67e88c4e0bd64561a8b001133a",
+        "bazelrio_org_wpilib_halsim_halsim_ws_client_linuxarm64static",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/halsim/halsim_ws_client/2027.0.0-alpha-8/halsim_ws_client-2027.0.0-alpha-8-linuxarm64static.zip",
+        sha256 = "e5b18d98625d86fdb8694b0cb403acbaf4e6a94052ae7bdb8e439cf5679a8592",
         build_file = "@bzlmodrio-allwpilib//private/cpp/halsim_ws_client:static.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_halsim_halsim_ws_client_linuxarm64static",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/halsim/halsim_ws_client/2026.2.2/halsim_ws_client-2026.2.2-linuxarm64static.zip",
-        sha256 = "70660a2382fc125284a597eacf858f6379e283c231e4e3e6b173cad0321a6bf6",
+        "bazelrio_org_wpilib_halsim_halsim_ws_client_linuxx86-64static",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/halsim/halsim_ws_client/2027.0.0-alpha-8/halsim_ws_client-2027.0.0-alpha-8-linuxx86-64static.zip",
+        sha256 = "86bb1d4b8cef69a9ab13205d2db2b363a3c8b9493fa2447d678072999447a55d",
         build_file = "@bzlmodrio-allwpilib//private/cpp/halsim_ws_client:static.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_halsim_halsim_ws_client_linuxx86-64static",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/halsim/halsim_ws_client/2026.2.2/halsim_ws_client-2026.2.2-linuxx86-64static.zip",
-        sha256 = "b004b616ac8da692f36b508d37608965208e57ad1375bce29d4088804e8ebfbc",
+        "bazelrio_org_wpilib_halsim_halsim_ws_client_osxuniversalstatic",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/halsim/halsim_ws_client/2027.0.0-alpha-8/halsim_ws_client-2027.0.0-alpha-8-osxuniversalstatic.zip",
+        sha256 = "395e9c856212b0634ae66725c7485b3fff951cde9d75830ec3bd041de75dd672",
         build_file = "@bzlmodrio-allwpilib//private/cpp/halsim_ws_client:static.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_halsim_halsim_ws_client_osxuniversalstatic",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/halsim/halsim_ws_client/2026.2.2/halsim_ws_client-2026.2.2-osxuniversalstatic.zip",
-        sha256 = "efc7af7be6b0358a04d8aea8f353008432be326265a98e6e51e7dab269c466a2",
+        "bazelrio_org_wpilib_halsim_halsim_ws_client_windowsx86-64static",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/halsim/halsim_ws_client/2027.0.0-alpha-8/halsim_ws_client-2027.0.0-alpha-8-windowsx86-64static.zip",
+        sha256 = "fa79c02144a2ec19c6b6b97e4e5c05590d4d30eb64cd5964edb7dd6ed69f09c0",
         build_file = "@bzlmodrio-allwpilib//private/cpp/halsim_ws_client:static.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_halsim_halsim_ws_client_windowsx86-64static",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/halsim/halsim_ws_client/2026.2.2/halsim_ws_client-2026.2.2-windowsx86-64static.zip",
-        sha256 = "fe56110162717f4d8238ed918da8e5de208426a30c1d7c3ab03e55f986951afa",
+        "bazelrio_org_wpilib_halsim_halsim_ws_client_windowsarm64static",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/halsim/halsim_ws_client/2027.0.0-alpha-8/halsim_ws_client-2027.0.0-alpha-8-windowsarm64static.zip",
+        sha256 = "770f106f72a169764c169e460ca8582b010364e2570cdd7a5e95775443d11df3",
         build_file = "@bzlmodrio-allwpilib//private/cpp/halsim_ws_client:static.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_halsim_halsim_ws_client_windowsarm64static",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/halsim/halsim_ws_client/2026.2.2/halsim_ws_client-2026.2.2-windowsarm64static.zip",
-        sha256 = "5d6fb38c51317729ba15d9ce874f3264815c23717a94431adc86624e4e9a6973",
-        build_file = "@bzlmodrio-allwpilib//private/cpp/halsim_ws_client:static.BUILD.bazel",
-    )
-    maybe(
-        http_archive,
-        "bazelrio_edu_wpi_first_halsim_halsim_ws_client_linuxarm32debug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/halsim/halsim_ws_client/2026.2.2/halsim_ws_client-2026.2.2-linuxarm32debug.zip",
-        sha256 = "ceb43dc063dacceea13c1b8d988d012340facac40b8abaa0c03ec7ddde76c5df",
+        "bazelrio_org_wpilib_halsim_halsim_ws_client_linuxarm64debug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/halsim/halsim_ws_client/2027.0.0-alpha-8/halsim_ws_client-2027.0.0-alpha-8-linuxarm64debug.zip",
+        sha256 = "e0a58a66b3ac680746759066bcdf5870c57fdee0a1aa024cb45e09229ef15cbf",
         build_file = "@bzlmodrio-allwpilib//private/cpp/halsim_ws_client:shared.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_halsim_halsim_ws_client_linuxarm64debug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/halsim/halsim_ws_client/2026.2.2/halsim_ws_client-2026.2.2-linuxarm64debug.zip",
-        sha256 = "d521b57f269692742ee52c0b1842eaf5448e8ae49e82029d788209a53e493875",
+        "bazelrio_org_wpilib_halsim_halsim_ws_client_linuxx86-64debug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/halsim/halsim_ws_client/2027.0.0-alpha-8/halsim_ws_client-2027.0.0-alpha-8-linuxx86-64debug.zip",
+        sha256 = "106b5d05842d0611400b4d1d662885dbbda33505d2ed5a896bfa005c2372162b",
         build_file = "@bzlmodrio-allwpilib//private/cpp/halsim_ws_client:shared.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_halsim_halsim_ws_client_linuxx86-64debug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/halsim/halsim_ws_client/2026.2.2/halsim_ws_client-2026.2.2-linuxx86-64debug.zip",
-        sha256 = "5df7a20499fa7f04e5af76acf54acfaf63d55833e5909487cb06fe7fe618475c",
-        build_file = "@bzlmodrio-allwpilib//private/cpp/halsim_ws_client:shared.BUILD.bazel",
-    )
-    maybe(
-        http_archive,
-        "bazelrio_edu_wpi_first_halsim_halsim_ws_client_osxuniversaldebug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/halsim/halsim_ws_client/2026.2.2/halsim_ws_client-2026.2.2-osxuniversaldebug.zip",
-        sha256 = "adf0fd8167456a41dc30c4a379d3073dbd8946e2e2d9b75016876f00f1983113",
+        "bazelrio_org_wpilib_halsim_halsim_ws_client_osxuniversaldebug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/halsim/halsim_ws_client/2027.0.0-alpha-8/halsim_ws_client-2027.0.0-alpha-8-osxuniversaldebug.zip",
+        sha256 = "d7e7f2fed2ef6e9c08d037b0d86e909605c415d0d7e2a07f1eeccd565a17a850",
         build_file = "@bzlmodrio-allwpilib//private/cpp/halsim_ws_client:shared.BUILD.bazel",
         patch_cmds = [
             "install_name_tool -id @rpath/libhalsim_ws_client.dylib osx/universal/shared/libhalsim_ws_client.dylib",
+            "install_name_tool -change libdatalog.dylib @rpath/libdatalog.dylib osx/universal/shared/libhalsim_ws_client.dylib",
+            "install_name_tool -change libntcore.dylib @rpath/libntcore.dylib osx/universal/shared/libhalsim_ws_client.dylib",
             "install_name_tool -change libwpiHal.dylib @rpath/libwpiHal.dylib osx/universal/shared/libhalsim_ws_client.dylib",
             "install_name_tool -change libwpinet.dylib @rpath/libwpinet.dylib osx/universal/shared/libhalsim_ws_client.dylib",
             "install_name_tool -change libwpiutil.dylib @rpath/libwpiutil.dylib osx/universal/shared/libhalsim_ws_client.dylib",
@@ -3223,103 +3943,91 @@ def __setup_bzlmodrio_allwpilib_cpp_dependencies(mctx):
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_halsim_halsim_ws_client_windowsx86-64debug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/halsim/halsim_ws_client/2026.2.2/halsim_ws_client-2026.2.2-windowsx86-64debug.zip",
-        sha256 = "9dba3435374f635b791ac598b0d7b1b40f8511c795c7ec668aa8721616686fb8",
+        "bazelrio_org_wpilib_halsim_halsim_ws_client_windowsx86-64debug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/halsim/halsim_ws_client/2027.0.0-alpha-8/halsim_ws_client-2027.0.0-alpha-8-windowsx86-64debug.zip",
+        sha256 = "21618a38f45f44fc9ed553f13eb187b790a9b46b4f1b54b9cb19038f42fc538e",
         build_file = "@bzlmodrio-allwpilib//private/cpp/halsim_ws_client:shared.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_halsim_halsim_ws_client_windowsarm64debug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/halsim/halsim_ws_client/2026.2.2/halsim_ws_client-2026.2.2-windowsarm64debug.zip",
-        sha256 = "5d63f31e97bea1beaac723842fdf4b0c9cba1a126f7dfe37fafeacb79064c670",
+        "bazelrio_org_wpilib_halsim_halsim_ws_client_windowsarm64debug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/halsim/halsim_ws_client/2027.0.0-alpha-8/halsim_ws_client-2027.0.0-alpha-8-windowsarm64debug.zip",
+        sha256 = "7aa3a763c01dff290596775bce6b0ec5654123fb87af2ec16b086dad7a1450fb",
         build_file = "@bzlmodrio-allwpilib//private/cpp/halsim_ws_client:shared.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_halsim_halsim_ws_client_linuxarm32staticdebug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/halsim/halsim_ws_client/2026.2.2/halsim_ws_client-2026.2.2-linuxarm32staticdebug.zip",
-        sha256 = "8807c84a35397de191b71344b054352b184ec5cbb1a8ae1b336d90c857fcd00f",
+        "bazelrio_org_wpilib_halsim_halsim_ws_client_linuxarm64staticdebug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/halsim/halsim_ws_client/2027.0.0-alpha-8/halsim_ws_client-2027.0.0-alpha-8-linuxarm64staticdebug.zip",
+        sha256 = "93f8680c5199fb6ca0804d8b899ca095d5447c01427e19eb27a7e73cafdcd18d",
         build_file = "@bzlmodrio-allwpilib//private/cpp/halsim_ws_client:static.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_halsim_halsim_ws_client_linuxarm64staticdebug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/halsim/halsim_ws_client/2026.2.2/halsim_ws_client-2026.2.2-linuxarm64staticdebug.zip",
-        sha256 = "acefd43f2d2c950418e0bd66fdb7d7eaa1a17bc12416ea107481875299a646f9",
+        "bazelrio_org_wpilib_halsim_halsim_ws_client_linuxx86-64staticdebug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/halsim/halsim_ws_client/2027.0.0-alpha-8/halsim_ws_client-2027.0.0-alpha-8-linuxx86-64staticdebug.zip",
+        sha256 = "4039b5fa592bf5fc7b853d258ca45447dc36c3a57ddc02d6ea2bdbfa885720c2",
         build_file = "@bzlmodrio-allwpilib//private/cpp/halsim_ws_client:static.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_halsim_halsim_ws_client_linuxx86-64staticdebug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/halsim/halsim_ws_client/2026.2.2/halsim_ws_client-2026.2.2-linuxx86-64staticdebug.zip",
-        sha256 = "a0a3897b40b403a1a7eec58e2b31d9bc55eefc9263e03f01829c4d8753baae36",
+        "bazelrio_org_wpilib_halsim_halsim_ws_client_osxuniversalstaticdebug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/halsim/halsim_ws_client/2027.0.0-alpha-8/halsim_ws_client-2027.0.0-alpha-8-osxuniversalstaticdebug.zip",
+        sha256 = "2695a409c647e1d8cfa3084ebe21847052dc64e558b503a5653830e23ad4d406",
         build_file = "@bzlmodrio-allwpilib//private/cpp/halsim_ws_client:static.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_halsim_halsim_ws_client_osxuniversalstaticdebug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/halsim/halsim_ws_client/2026.2.2/halsim_ws_client-2026.2.2-osxuniversalstaticdebug.zip",
-        sha256 = "55a3ce3c8531234cef38c1b4b633723a7acaeef016f2b16e4349267ffc598450",
+        "bazelrio_org_wpilib_halsim_halsim_ws_client_windowsx86-64staticdebug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/halsim/halsim_ws_client/2027.0.0-alpha-8/halsim_ws_client-2027.0.0-alpha-8-windowsx86-64staticdebug.zip",
+        sha256 = "69480f7ed4c5006ea411fda65134769d9f9ed23ede595505d394a1e025b52fb4",
         build_file = "@bzlmodrio-allwpilib//private/cpp/halsim_ws_client:static.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_halsim_halsim_ws_client_windowsx86-64staticdebug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/halsim/halsim_ws_client/2026.2.2/halsim_ws_client-2026.2.2-windowsx86-64staticdebug.zip",
-        sha256 = "5f863a02b87f2211a8b43c1fbcac67e0c74ecb20caae8e9769fb604338589eeb",
+        "bazelrio_org_wpilib_halsim_halsim_ws_client_windowsarm64staticdebug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/halsim/halsim_ws_client/2027.0.0-alpha-8/halsim_ws_client-2027.0.0-alpha-8-windowsarm64staticdebug.zip",
+        sha256 = "2423c589f60245a4cef9c4b501b62ac43e0d75711e8551843b2d0c02e09a7435",
         build_file = "@bzlmodrio-allwpilib//private/cpp/halsim_ws_client:static.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_halsim_halsim_ws_client_windowsarm64staticdebug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/halsim/halsim_ws_client/2026.2.2/halsim_ws_client-2026.2.2-windowsarm64staticdebug.zip",
-        sha256 = "2a9e550d4c4a554456f64e6b4130b5a41e0fa343230b764ab716e3d533b9a605",
-        build_file = "@bzlmodrio-allwpilib//private/cpp/halsim_ws_client:static.BUILD.bazel",
-    )
-    maybe(
-        http_archive,
-        "bazelrio_edu_wpi_first_halsim_halsim_ws_server_headers",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/halsim/halsim_ws_server/2026.2.2/halsim_ws_server-2026.2.2-headers.zip",
-        sha256 = "d8d169debaa4c850c2d6b7854984a72de4568721a99ed08ef7f160729dd51ce1",
+        "bazelrio_org_wpilib_halsim_halsim_ws_server_headers",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/halsim/halsim_ws_server/2027.0.0-alpha-8/halsim_ws_server-2027.0.0-alpha-8-headers.zip",
+        sha256 = "b1a70f1886d53485c7df1626fcb0879c35d4941cfd0ea2a68745f4f438a62363",
         build_file_content = cc_library_headers,
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_halsim_halsim_ws_server_sources",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/halsim/halsim_ws_server/2026.2.2/halsim_ws_server-2026.2.2-sources.zip",
-        sha256 = "65109ed6f949d42b646817a2b60923c0246a7d4e98371905c4c684d86149bd95",
+        "bazelrio_org_wpilib_halsim_halsim_ws_server_sources",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/halsim/halsim_ws_server/2027.0.0-alpha-8/halsim_ws_server-2027.0.0-alpha-8-sources.zip",
+        sha256 = "7a15734166717daf4fb19cb7b5e201b798927b444a1b6ce81eddd0011020cc4f",
         build_file_content = cc_library_sources,
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_halsim_halsim_ws_server_linuxarm32",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/halsim/halsim_ws_server/2026.2.2/halsim_ws_server-2026.2.2-linuxarm32.zip",
-        sha256 = "d9a64f2a1ac77932f8cd739602454aac5c84d95f6bf9fb6697ea75816b6de643",
+        "bazelrio_org_wpilib_halsim_halsim_ws_server_linuxarm64",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/halsim/halsim_ws_server/2027.0.0-alpha-8/halsim_ws_server-2027.0.0-alpha-8-linuxarm64.zip",
+        sha256 = "d6eae73b9a8046e41cb593fe3e189bb7e41d93429dee5f8bc0fe5ed4f4b4b5b4",
         build_file = "@bzlmodrio-allwpilib//private/cpp/halsim_ws_server:shared.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_halsim_halsim_ws_server_linuxarm64",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/halsim/halsim_ws_server/2026.2.2/halsim_ws_server-2026.2.2-linuxarm64.zip",
-        sha256 = "b91f9ed927f206a4b3225db5e2b8257327505ba19bf178275242c331743fc458",
+        "bazelrio_org_wpilib_halsim_halsim_ws_server_linuxx86-64",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/halsim/halsim_ws_server/2027.0.0-alpha-8/halsim_ws_server-2027.0.0-alpha-8-linuxx86-64.zip",
+        sha256 = "4d014393716126857de95a73d20fd0155b65cccf58cefb8d59fdc8615651e56c",
         build_file = "@bzlmodrio-allwpilib//private/cpp/halsim_ws_server:shared.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_halsim_halsim_ws_server_linuxx86-64",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/halsim/halsim_ws_server/2026.2.2/halsim_ws_server-2026.2.2-linuxx86-64.zip",
-        sha256 = "e7848e8ea3c00e1f272279675d75b66316d7e7da6af7f6ff526f149831e886ff",
-        build_file = "@bzlmodrio-allwpilib//private/cpp/halsim_ws_server:shared.BUILD.bazel",
-    )
-    maybe(
-        http_archive,
-        "bazelrio_edu_wpi_first_halsim_halsim_ws_server_osxuniversal",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/halsim/halsim_ws_server/2026.2.2/halsim_ws_server-2026.2.2-osxuniversal.zip",
-        sha256 = "c808edcb6bdc285407b7aa6b16a8e8bcad81fc15cb0daa35559085582f14a7f5",
+        "bazelrio_org_wpilib_halsim_halsim_ws_server_osxuniversal",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/halsim/halsim_ws_server/2027.0.0-alpha-8/halsim_ws_server-2027.0.0-alpha-8-osxuniversal.zip",
+        sha256 = "ea2a85c3ff74816330feea1947dce14234ff49f323498363161a8f602e834002",
         build_file = "@bzlmodrio-allwpilib//private/cpp/halsim_ws_server:shared.BUILD.bazel",
         patch_cmds = [
             "install_name_tool -id @rpath/libhalsim_ws_server.dylib osx/universal/shared/libhalsim_ws_server.dylib",
+            "install_name_tool -change libdatalog.dylib @rpath/libdatalog.dylib osx/universal/shared/libhalsim_ws_server.dylib",
+            "install_name_tool -change libntcore.dylib @rpath/libntcore.dylib osx/universal/shared/libhalsim_ws_server.dylib",
             "install_name_tool -change libwpiHal.dylib @rpath/libwpiHal.dylib osx/universal/shared/libhalsim_ws_server.dylib",
             "install_name_tool -change libwpinet.dylib @rpath/libwpinet.dylib osx/universal/shared/libhalsim_ws_server.dylib",
             "install_name_tool -change libwpiutil.dylib @rpath/libwpiutil.dylib osx/universal/shared/libhalsim_ws_server.dylib",
@@ -3327,89 +4035,77 @@ def __setup_bzlmodrio_allwpilib_cpp_dependencies(mctx):
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_halsim_halsim_ws_server_windowsx86-64",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/halsim/halsim_ws_server/2026.2.2/halsim_ws_server-2026.2.2-windowsx86-64.zip",
-        sha256 = "0e0fd8968f0f84eadbb4158e561c4e937a0582085055aab21c3c58e6e7764be2",
+        "bazelrio_org_wpilib_halsim_halsim_ws_server_windowsx86-64",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/halsim/halsim_ws_server/2027.0.0-alpha-8/halsim_ws_server-2027.0.0-alpha-8-windowsx86-64.zip",
+        sha256 = "1588834118f4355d3633310000456026c70b8f9d9885ee1f063083b1a0940f19",
         build_file = "@bzlmodrio-allwpilib//private/cpp/halsim_ws_server:shared.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_halsim_halsim_ws_server_windowsarm64",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/halsim/halsim_ws_server/2026.2.2/halsim_ws_server-2026.2.2-windowsarm64.zip",
-        sha256 = "08f937bc542cba150d2ac3fb709197601faeb6b9b13798d30f31d6ad29419c90",
+        "bazelrio_org_wpilib_halsim_halsim_ws_server_windowsarm64",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/halsim/halsim_ws_server/2027.0.0-alpha-8/halsim_ws_server-2027.0.0-alpha-8-windowsarm64.zip",
+        sha256 = "ab15454896e5c70ce0015745a3735cc0159506c345017ab05258a0c4f84b9e51",
         build_file = "@bzlmodrio-allwpilib//private/cpp/halsim_ws_server:shared.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_halsim_halsim_ws_server_linuxarm32static",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/halsim/halsim_ws_server/2026.2.2/halsim_ws_server-2026.2.2-linuxarm32static.zip",
-        sha256 = "f4ba25086565786399eb6138c0c35fec9b20bf655b81d69bbffe7011a916f66d",
+        "bazelrio_org_wpilib_halsim_halsim_ws_server_linuxarm64static",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/halsim/halsim_ws_server/2027.0.0-alpha-8/halsim_ws_server-2027.0.0-alpha-8-linuxarm64static.zip",
+        sha256 = "eb070e193596cc32a2d432f521952aa1134eb401e688194a7feb5e17475ecbf2",
         build_file = "@bzlmodrio-allwpilib//private/cpp/halsim_ws_server:static.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_halsim_halsim_ws_server_linuxarm64static",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/halsim/halsim_ws_server/2026.2.2/halsim_ws_server-2026.2.2-linuxarm64static.zip",
-        sha256 = "7704e044693381e62f101eccb0dfb2a511c5d752fbe173dd74ce7134623a82e3",
+        "bazelrio_org_wpilib_halsim_halsim_ws_server_linuxx86-64static",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/halsim/halsim_ws_server/2027.0.0-alpha-8/halsim_ws_server-2027.0.0-alpha-8-linuxx86-64static.zip",
+        sha256 = "4ee0a9978ff4f0bd8925643aeb528468f7764528d556b0cc9c5190dc6798e1b0",
         build_file = "@bzlmodrio-allwpilib//private/cpp/halsim_ws_server:static.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_halsim_halsim_ws_server_linuxx86-64static",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/halsim/halsim_ws_server/2026.2.2/halsim_ws_server-2026.2.2-linuxx86-64static.zip",
-        sha256 = "6be15abfcef7ad8cf59f6b20917d3fae5e9dbccc3e4cad3b43e884d828b0f4ab",
+        "bazelrio_org_wpilib_halsim_halsim_ws_server_osxuniversalstatic",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/halsim/halsim_ws_server/2027.0.0-alpha-8/halsim_ws_server-2027.0.0-alpha-8-osxuniversalstatic.zip",
+        sha256 = "8e44976ce55c81ab3b00ecc99262856b67207e5ca89c0e4183dcd57a7b833ca3",
         build_file = "@bzlmodrio-allwpilib//private/cpp/halsim_ws_server:static.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_halsim_halsim_ws_server_osxuniversalstatic",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/halsim/halsim_ws_server/2026.2.2/halsim_ws_server-2026.2.2-osxuniversalstatic.zip",
-        sha256 = "ef8dc77eeab70a5f368c283b5f3ae6f2cc24b191bf9e163785bacb5b3b4743f7",
+        "bazelrio_org_wpilib_halsim_halsim_ws_server_windowsx86-64static",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/halsim/halsim_ws_server/2027.0.0-alpha-8/halsim_ws_server-2027.0.0-alpha-8-windowsx86-64static.zip",
+        sha256 = "361db91d66a0fdd8c7ab84e8f91c6f2847d66c0328afd9beb694caed5e8a8930",
         build_file = "@bzlmodrio-allwpilib//private/cpp/halsim_ws_server:static.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_halsim_halsim_ws_server_windowsx86-64static",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/halsim/halsim_ws_server/2026.2.2/halsim_ws_server-2026.2.2-windowsx86-64static.zip",
-        sha256 = "8709e024e0db23c86a14dbbc33dfeb21756095df4adea58b5e853076fd171dd3",
+        "bazelrio_org_wpilib_halsim_halsim_ws_server_windowsarm64static",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/halsim/halsim_ws_server/2027.0.0-alpha-8/halsim_ws_server-2027.0.0-alpha-8-windowsarm64static.zip",
+        sha256 = "1c2594d98efcc84ba28e0334b27ffd9221e7eff50d1abdd037842512533274a2",
         build_file = "@bzlmodrio-allwpilib//private/cpp/halsim_ws_server:static.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_halsim_halsim_ws_server_windowsarm64static",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/halsim/halsim_ws_server/2026.2.2/halsim_ws_server-2026.2.2-windowsarm64static.zip",
-        sha256 = "1905ab512cf606444ef94132957c92f2deeeebf162365d85dc36bcb65052f683",
-        build_file = "@bzlmodrio-allwpilib//private/cpp/halsim_ws_server:static.BUILD.bazel",
-    )
-    maybe(
-        http_archive,
-        "bazelrio_edu_wpi_first_halsim_halsim_ws_server_linuxarm32debug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/halsim/halsim_ws_server/2026.2.2/halsim_ws_server-2026.2.2-linuxarm32debug.zip",
-        sha256 = "5b94e457bdd49c5a1e46a81040c9c582183a1216e8c0550a27d64f1d1af4c740",
+        "bazelrio_org_wpilib_halsim_halsim_ws_server_linuxarm64debug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/halsim/halsim_ws_server/2027.0.0-alpha-8/halsim_ws_server-2027.0.0-alpha-8-linuxarm64debug.zip",
+        sha256 = "ac251bbab27a8a76dc0118d35bf951a3dfa08b8c8ed7c5f5499e958dbe56ea38",
         build_file = "@bzlmodrio-allwpilib//private/cpp/halsim_ws_server:shared.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_halsim_halsim_ws_server_linuxarm64debug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/halsim/halsim_ws_server/2026.2.2/halsim_ws_server-2026.2.2-linuxarm64debug.zip",
-        sha256 = "df9964149ec1c88820c332aea6e6ebe9bd5fc439131a47cafc29ec6102f99177",
+        "bazelrio_org_wpilib_halsim_halsim_ws_server_linuxx86-64debug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/halsim/halsim_ws_server/2027.0.0-alpha-8/halsim_ws_server-2027.0.0-alpha-8-linuxx86-64debug.zip",
+        sha256 = "2c861f49b61ccc874faa85a7788ad1734b20df129abf2b2d96f28ffb3f6d13aa",
         build_file = "@bzlmodrio-allwpilib//private/cpp/halsim_ws_server:shared.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_halsim_halsim_ws_server_linuxx86-64debug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/halsim/halsim_ws_server/2026.2.2/halsim_ws_server-2026.2.2-linuxx86-64debug.zip",
-        sha256 = "7ded2b15fa2dc81d7c0cf6a59726bed77f3caa8085a72c0eddda9221b5677231",
-        build_file = "@bzlmodrio-allwpilib//private/cpp/halsim_ws_server:shared.BUILD.bazel",
-    )
-    maybe(
-        http_archive,
-        "bazelrio_edu_wpi_first_halsim_halsim_ws_server_osxuniversaldebug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/halsim/halsim_ws_server/2026.2.2/halsim_ws_server-2026.2.2-osxuniversaldebug.zip",
-        sha256 = "4c99adc69e20caae7badb6b6e6e40603bf575d0fae22ec90da3862b95c19f473",
+        "bazelrio_org_wpilib_halsim_halsim_ws_server_osxuniversaldebug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/halsim/halsim_ws_server/2027.0.0-alpha-8/halsim_ws_server-2027.0.0-alpha-8-osxuniversaldebug.zip",
+        sha256 = "b98b058b402e74a877f0b4c4f3fe2e1f89173afe7572f61b1f05b7718d424ab9",
         build_file = "@bzlmodrio-allwpilib//private/cpp/halsim_ws_server:shared.BUILD.bazel",
         patch_cmds = [
             "install_name_tool -id @rpath/libhalsim_ws_server.dylib osx/universal/shared/libhalsim_ws_server.dylib",
+            "install_name_tool -change libdatalog.dylib @rpath/libdatalog.dylib osx/universal/shared/libhalsim_ws_server.dylib",
+            "install_name_tool -change libntcore.dylib @rpath/libntcore.dylib osx/universal/shared/libhalsim_ws_server.dylib",
             "install_name_tool -change libwpiHal.dylib @rpath/libwpiHal.dylib osx/universal/shared/libhalsim_ws_server.dylib",
             "install_name_tool -change libwpinet.dylib @rpath/libwpinet.dylib osx/universal/shared/libhalsim_ws_server.dylib",
             "install_name_tool -change libwpiutil.dylib @rpath/libwpiutil.dylib osx/universal/shared/libhalsim_ws_server.dylib",
@@ -3417,345 +4113,401 @@ def __setup_bzlmodrio_allwpilib_cpp_dependencies(mctx):
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_halsim_halsim_ws_server_windowsx86-64debug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/halsim/halsim_ws_server/2026.2.2/halsim_ws_server-2026.2.2-windowsx86-64debug.zip",
-        sha256 = "e9d04538030c7f515296d7110c75707e85c9d5f515a750a1031d2b4fb852a857",
+        "bazelrio_org_wpilib_halsim_halsim_ws_server_windowsx86-64debug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/halsim/halsim_ws_server/2027.0.0-alpha-8/halsim_ws_server-2027.0.0-alpha-8-windowsx86-64debug.zip",
+        sha256 = "20116565202295ad96f63134019eb6f17452ea3f301428a01446d496450e64c2",
         build_file = "@bzlmodrio-allwpilib//private/cpp/halsim_ws_server:shared.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_halsim_halsim_ws_server_windowsarm64debug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/halsim/halsim_ws_server/2026.2.2/halsim_ws_server-2026.2.2-windowsarm64debug.zip",
-        sha256 = "2a7de365442fbe6c89b7ec8f43c20247597784d7c275f11ffb72ea4d508e7f72",
+        "bazelrio_org_wpilib_halsim_halsim_ws_server_windowsarm64debug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/halsim/halsim_ws_server/2027.0.0-alpha-8/halsim_ws_server-2027.0.0-alpha-8-windowsarm64debug.zip",
+        sha256 = "52ab8169ab2a457b763ae57100e7b30af353304f9feaff8925f835ae20b046ad",
         build_file = "@bzlmodrio-allwpilib//private/cpp/halsim_ws_server:shared.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_halsim_halsim_ws_server_linuxarm32staticdebug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/halsim/halsim_ws_server/2026.2.2/halsim_ws_server-2026.2.2-linuxarm32staticdebug.zip",
-        sha256 = "7c79ba155cc12090b792daa48cc899659448ef63abb4cd9b5f4ff7ee521e840b",
+        "bazelrio_org_wpilib_halsim_halsim_ws_server_linuxarm64staticdebug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/halsim/halsim_ws_server/2027.0.0-alpha-8/halsim_ws_server-2027.0.0-alpha-8-linuxarm64staticdebug.zip",
+        sha256 = "0ac81f8d662a1b81f413cca2e91913e0a26a9233c7e0c91d09bf2f43145716d6",
         build_file = "@bzlmodrio-allwpilib//private/cpp/halsim_ws_server:static.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_halsim_halsim_ws_server_linuxarm64staticdebug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/halsim/halsim_ws_server/2026.2.2/halsim_ws_server-2026.2.2-linuxarm64staticdebug.zip",
-        sha256 = "04b67f79e61cc6cb526702412dcf2c44e7b2a2308f409933be3a4271b91a37e2",
+        "bazelrio_org_wpilib_halsim_halsim_ws_server_linuxx86-64staticdebug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/halsim/halsim_ws_server/2027.0.0-alpha-8/halsim_ws_server-2027.0.0-alpha-8-linuxx86-64staticdebug.zip",
+        sha256 = "0d7093b52a817db04db3a9bc6f6d49b0d0c64ca319ec63f306d0ad97e543bae3",
         build_file = "@bzlmodrio-allwpilib//private/cpp/halsim_ws_server:static.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_halsim_halsim_ws_server_linuxx86-64staticdebug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/halsim/halsim_ws_server/2026.2.2/halsim_ws_server-2026.2.2-linuxx86-64staticdebug.zip",
-        sha256 = "5c77e36a51f6be521bce156d192d96ad2bf58f283b068497b9f5fa2b4fe5e7cf",
+        "bazelrio_org_wpilib_halsim_halsim_ws_server_osxuniversalstaticdebug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/halsim/halsim_ws_server/2027.0.0-alpha-8/halsim_ws_server-2027.0.0-alpha-8-osxuniversalstaticdebug.zip",
+        sha256 = "6becd836f1c516fb854a79deca5f1ddc77e1953fa7495c08e7c40acc906acbda",
         build_file = "@bzlmodrio-allwpilib//private/cpp/halsim_ws_server:static.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_halsim_halsim_ws_server_osxuniversalstaticdebug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/halsim/halsim_ws_server/2026.2.2/halsim_ws_server-2026.2.2-osxuniversalstaticdebug.zip",
-        sha256 = "473e075c8ebe21cf307cd79e6d9addd5aebb41772afade50da8072511214f6d6",
+        "bazelrio_org_wpilib_halsim_halsim_ws_server_windowsx86-64staticdebug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/halsim/halsim_ws_server/2027.0.0-alpha-8/halsim_ws_server-2027.0.0-alpha-8-windowsx86-64staticdebug.zip",
+        sha256 = "a0f47fbe5b9fbcda50d0f3252e9762356ede8a1a83b30ffa288b83812aa9bed7",
         build_file = "@bzlmodrio-allwpilib//private/cpp/halsim_ws_server:static.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_halsim_halsim_ws_server_windowsx86-64staticdebug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/halsim/halsim_ws_server/2026.2.2/halsim_ws_server-2026.2.2-windowsx86-64staticdebug.zip",
-        sha256 = "bce426424a64029b3f8e689aedb9fea0cd3f397dcd1537587c1dc54005e0b81b",
+        "bazelrio_org_wpilib_halsim_halsim_ws_server_windowsarm64staticdebug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/halsim/halsim_ws_server/2027.0.0-alpha-8/halsim_ws_server-2027.0.0-alpha-8-windowsarm64staticdebug.zip",
+        sha256 = "abff44e404c8e97efdec2d98cbcfb2b06a88abf05309e1170994c6c8bfa778e4",
         build_file = "@bzlmodrio-allwpilib//private/cpp/halsim_ws_server:static.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_edu_wpi_first_halsim_halsim_ws_server_windowsarm64staticdebug",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/halsim/halsim_ws_server/2026.2.2/halsim_ws_server-2026.2.2-windowsarm64staticdebug.zip",
-        sha256 = "f2b34129101b4e2bd57c9de926070f2b6b97d510876b8a5bbd752dcff3ee4483",
-        build_file = "@bzlmodrio-allwpilib//private/cpp/halsim_ws_server:static.BUILD.bazel",
-    )
-    maybe(
-        http_jar,
-        name = "bazelrio_edu_wpi_first_tools_smartdashboard_linuxx64",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/tools/SmartDashboard/2026.2.2/SmartDashboard-2026.2.2-linuxx64.jar",
-        sha256 = "3e082d1fb0b88a3a371d7ef088d8a438e57e266dec891df048686abcc2ad1603",
-    )
-    maybe(
-        http_jar,
-        name = "bazelrio_edu_wpi_first_tools_smartdashboard_macx64",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/tools/SmartDashboard/2026.2.2/SmartDashboard-2026.2.2-macx64.jar",
-        sha256 = "383e1079d09f62da4cdd5b12e84eaa0f7a9c926a88d6875b2ad49879c666cb7f",
-    )
-    maybe(
-        http_jar,
-        name = "bazelrio_edu_wpi_first_tools_smartdashboard_winx64",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/tools/SmartDashboard/2026.2.2/SmartDashboard-2026.2.2-winx64.jar",
-        sha256 = "7180cfb23ab6a304cfecf7cee2cb0b6af62f86a0f365e66a74d04bfdfbdf6362",
-    )
-    maybe(
-        http_jar,
-        name = "bazelrio_edu_wpi_first_tools_pathweaver_linuxarm32",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/tools/PathWeaver/2026.2.2/PathWeaver-2026.2.2-linuxarm32.jar",
-        sha256 = "33f4d1c8856576d5696c3bf2094653fab3a14867d2f6eaa8feb4709ed44015c4",
-    )
-    maybe(
-        http_jar,
-        name = "bazelrio_edu_wpi_first_tools_pathweaver_linuxarm64",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/tools/PathWeaver/2026.2.2/PathWeaver-2026.2.2-linuxarm64.jar",
-        sha256 = "7e1bb5575fea04092c2b2ea98ec239343766027b1e80a1b26b4ce589f924b7a0",
-    )
-    maybe(
-        http_jar,
-        name = "bazelrio_edu_wpi_first_tools_pathweaver_linuxx64",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/tools/PathWeaver/2026.2.2/PathWeaver-2026.2.2-linuxx64.jar",
-        sha256 = "9614b8eed9fa790718da8ca0550ca12ef1063a059732ac650e9cad8b1509e870",
-    )
-    maybe(
-        http_jar,
-        name = "bazelrio_edu_wpi_first_tools_pathweaver_macx64",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/tools/PathWeaver/2026.2.2/PathWeaver-2026.2.2-macx64.jar",
-        sha256 = "ce0496d73ccc4922f673a26d40f00e6c401efd4411cb282daabbffa82bc94fb9",
-    )
-    maybe(
-        http_jar,
-        name = "bazelrio_edu_wpi_first_tools_pathweaver_winx64",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/tools/PathWeaver/2026.2.2/PathWeaver-2026.2.2-winx64.jar",
-        sha256 = "d0ba1d4775b4276d2c4e4404d7220b2b5695ccca3aa0e06603601cd051541f70",
-    )
-    maybe(
-        http_jar,
-        name = "bazelrio_edu_wpi_first_tools_robotbuilder",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/tools/RobotBuilder/2026.2.2/RobotBuilder-2026.2.2.jar",
-        sha256 = "2136fb095008dcb88926bbb4a990666ebdbf53b6610cd5f075d97bfcff649407",
-    )
-    maybe(
-        http_jar,
-        name = "bazelrio_edu_wpi_first_tools_shuffleboard_linuxarm32",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/tools/Shuffleboard/2026.2.2/Shuffleboard-2026.2.2-linuxarm32.jar",
-        sha256 = "aeefa095e38b4c2f308b5073a4331c21210c0cbfc5c221e4c971915b7e6da104",
-    )
-    maybe(
-        http_jar,
-        name = "bazelrio_edu_wpi_first_tools_shuffleboard_linuxarm64",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/tools/Shuffleboard/2026.2.2/Shuffleboard-2026.2.2-linuxarm64.jar",
-        sha256 = "d40c65a3fcccc7a0eab7bbb6a089ad0afc697d9dd6f57bfa652afd3662b5b599",
-    )
-    maybe(
-        http_jar,
-        name = "bazelrio_edu_wpi_first_tools_shuffleboard_linuxx64",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/tools/Shuffleboard/2026.2.2/Shuffleboard-2026.2.2-linuxx64.jar",
-        sha256 = "77e23036bca0da16480093f66fa73130dc85905910585b2954d62c74d88a3a64",
-    )
-    maybe(
-        http_jar,
-        name = "bazelrio_edu_wpi_first_tools_shuffleboard_macarm64",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/tools/Shuffleboard/2026.2.2/Shuffleboard-2026.2.2-macarm64.jar",
-        sha256 = "7a6792371542f4d1acaa85e271031c64405466db5f96abf918178151ce23324f",
-    )
-    maybe(
-        http_jar,
-        name = "bazelrio_edu_wpi_first_tools_shuffleboard_macx64",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/tools/Shuffleboard/2026.2.2/Shuffleboard-2026.2.2-macx64.jar",
-        sha256 = "fee4b0ae66ef69fbeac27777555f51541c6565623a4633b4fea005d3fc68891a",
-    )
-    maybe(
-        http_jar,
-        name = "bazelrio_edu_wpi_first_tools_shuffleboard_winx64",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/tools/Shuffleboard/2026.2.2/Shuffleboard-2026.2.2-winx64.jar",
-        sha256 = "76c5a936dea71aa5afca16d618903a4e63c36c0e079bed700ae516401e901814",
+        "bazelrio_org_wpilib_halsim_halsim_xrp_headers",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/halsim/halsim_xrp/2027.0.0-alpha-8/halsim_xrp-2027.0.0-alpha-8-headers.zip",
+        sha256 = "d91d1f184918d14b60ead89a30d73e57efcf7a424dcbf964c2834188132b1629",
+        build_file_content = cc_library_headers,
     )
     maybe(
         http_archive,
-        name = "bazelrio_edu_wpi_first_tools_glass_linuxarm32",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/tools/Glass/2026.2.2/Glass-2026.2.2-linuxarm32.zip",
-        sha256 = "c68da7f2ad7390dd5a3cbb475da0c89accb16849d689e7c621e52d56e0c3c8a4",
+        "bazelrio_org_wpilib_halsim_halsim_xrp_sources",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/halsim/halsim_xrp/2027.0.0-alpha-8/halsim_xrp-2027.0.0-alpha-8-sources.zip",
+        sha256 = "62b71391d37633c1882d57f2bc8640f2677f0dd2f8cf5cbfda2fbd3768b734ce",
+        build_file_content = cc_library_sources,
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_halsim_halsim_xrp_linuxarm64",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/halsim/halsim_xrp/2027.0.0-alpha-8/halsim_xrp-2027.0.0-alpha-8-linuxarm64.zip",
+        sha256 = "484b1a221d4cd9b65bbcf483ab81397eaa11d56e676b147031a3e438ca1c07db",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/halsim_xrp:shared.BUILD.bazel",
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_halsim_halsim_xrp_linuxx86-64",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/halsim/halsim_xrp/2027.0.0-alpha-8/halsim_xrp-2027.0.0-alpha-8-linuxx86-64.zip",
+        sha256 = "f8bc3684481c90a0e93d560cc15174cb11d49007cac6102ed695ce6bd5af6fb0",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/halsim_xrp:shared.BUILD.bazel",
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_halsim_halsim_xrp_osxuniversal",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/halsim/halsim_xrp/2027.0.0-alpha-8/halsim_xrp-2027.0.0-alpha-8-osxuniversal.zip",
+        sha256 = "a758efe0a19c2ab347f4812b4076af064ccc5b0dc3c234a581fb5018ec9c1328",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/halsim_xrp:shared.BUILD.bazel",
+        patch_cmds = [
+            "install_name_tool -id @rpath/libhalsim_xrp.dylib osx/universal/shared/libhalsim_xrp.dylib",
+            "install_name_tool -change libdatalog.dylib @rpath/libdatalog.dylib osx/universal/shared/libhalsim_xrp.dylib",
+            "install_name_tool -change libntcore.dylib @rpath/libntcore.dylib osx/universal/shared/libhalsim_xrp.dylib",
+            "install_name_tool -change libwpiHal.dylib @rpath/libwpiHal.dylib osx/universal/shared/libhalsim_xrp.dylib",
+            "install_name_tool -change libwpinet.dylib @rpath/libwpinet.dylib osx/universal/shared/libhalsim_xrp.dylib",
+            "install_name_tool -change libwpiutil.dylib @rpath/libwpiutil.dylib osx/universal/shared/libhalsim_xrp.dylib",
+        ],
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_halsim_halsim_xrp_windowsx86-64",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/halsim/halsim_xrp/2027.0.0-alpha-8/halsim_xrp-2027.0.0-alpha-8-windowsx86-64.zip",
+        sha256 = "ef140b4ec1717d44891d66c72fc5f57c610a7c0de6786632c2da4409e5bb8ba5",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/halsim_xrp:shared.BUILD.bazel",
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_halsim_halsim_xrp_windowsarm64",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/halsim/halsim_xrp/2027.0.0-alpha-8/halsim_xrp-2027.0.0-alpha-8-windowsarm64.zip",
+        sha256 = "2e2954a2c433c4e13eb44255caff30c93dc1316729f3d4e9e3dc3fde98efbebd",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/halsim_xrp:shared.BUILD.bazel",
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_halsim_halsim_xrp_linuxarm64static",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/halsim/halsim_xrp/2027.0.0-alpha-8/halsim_xrp-2027.0.0-alpha-8-linuxarm64static.zip",
+        sha256 = "b60e35ff61b0bd9d4fd5d6d8a00b626f42de4f4e2c86a956b94158848c098bed",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/halsim_xrp:static.BUILD.bazel",
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_halsim_halsim_xrp_linuxx86-64static",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/halsim/halsim_xrp/2027.0.0-alpha-8/halsim_xrp-2027.0.0-alpha-8-linuxx86-64static.zip",
+        sha256 = "fe34e544e064da270e4ad04104a6af0eb119cf5b131b3cec8dadf6faf3f165fa",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/halsim_xrp:static.BUILD.bazel",
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_halsim_halsim_xrp_osxuniversalstatic",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/halsim/halsim_xrp/2027.0.0-alpha-8/halsim_xrp-2027.0.0-alpha-8-osxuniversalstatic.zip",
+        sha256 = "d65624ab00bf20526e276b867453d3bb3d1101a1e18cc329baeff7d9fafb9cc8",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/halsim_xrp:static.BUILD.bazel",
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_halsim_halsim_xrp_windowsx86-64static",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/halsim/halsim_xrp/2027.0.0-alpha-8/halsim_xrp-2027.0.0-alpha-8-windowsx86-64static.zip",
+        sha256 = "80306308a645c823b85706bcb7912283055c52952e46bf84c2f99f39af522f17",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/halsim_xrp:static.BUILD.bazel",
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_halsim_halsim_xrp_windowsarm64static",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/halsim/halsim_xrp/2027.0.0-alpha-8/halsim_xrp-2027.0.0-alpha-8-windowsarm64static.zip",
+        sha256 = "8508c9d31f31cda65baf21a5ba4864891499cde87460261771ec90321b134b2a",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/halsim_xrp:static.BUILD.bazel",
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_halsim_halsim_xrp_linuxarm64debug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/halsim/halsim_xrp/2027.0.0-alpha-8/halsim_xrp-2027.0.0-alpha-8-linuxarm64debug.zip",
+        sha256 = "225a7ed85b8a95418334c0d16c193b3b9d43c60e938d62636a97c30afa0c90d3",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/halsim_xrp:shared.BUILD.bazel",
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_halsim_halsim_xrp_linuxx86-64debug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/halsim/halsim_xrp/2027.0.0-alpha-8/halsim_xrp-2027.0.0-alpha-8-linuxx86-64debug.zip",
+        sha256 = "4baf3bcdb357e7a6f150b3d584bdea29a4cf4fb78520498b684fdbecd9df479a",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/halsim_xrp:shared.BUILD.bazel",
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_halsim_halsim_xrp_osxuniversaldebug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/halsim/halsim_xrp/2027.0.0-alpha-8/halsim_xrp-2027.0.0-alpha-8-osxuniversaldebug.zip",
+        sha256 = "075ed247e3d5781355ca4117a61c846ab83f8c44f2d5c27d75ed4033e5265a68",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/halsim_xrp:shared.BUILD.bazel",
+        patch_cmds = [
+            "install_name_tool -id @rpath/libhalsim_xrp.dylib osx/universal/shared/libhalsim_xrp.dylib",
+            "install_name_tool -change libdatalog.dylib @rpath/libdatalog.dylib osx/universal/shared/libhalsim_xrp.dylib",
+            "install_name_tool -change libntcore.dylib @rpath/libntcore.dylib osx/universal/shared/libhalsim_xrp.dylib",
+            "install_name_tool -change libwpiHal.dylib @rpath/libwpiHal.dylib osx/universal/shared/libhalsim_xrp.dylib",
+            "install_name_tool -change libwpinet.dylib @rpath/libwpinet.dylib osx/universal/shared/libhalsim_xrp.dylib",
+            "install_name_tool -change libwpiutil.dylib @rpath/libwpiutil.dylib osx/universal/shared/libhalsim_xrp.dylib",
+        ],
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_halsim_halsim_xrp_windowsx86-64debug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/halsim/halsim_xrp/2027.0.0-alpha-8/halsim_xrp-2027.0.0-alpha-8-windowsx86-64debug.zip",
+        sha256 = "5a5e0d200ef74a019a9e38c1143e73e69d7f97702232db4bce6191d33089bdaa",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/halsim_xrp:shared.BUILD.bazel",
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_halsim_halsim_xrp_windowsarm64debug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/halsim/halsim_xrp/2027.0.0-alpha-8/halsim_xrp-2027.0.0-alpha-8-windowsarm64debug.zip",
+        sha256 = "dbc67e554f142c647bf5bd128f28e509aaa750e00ba339cf248db410f964d37d",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/halsim_xrp:shared.BUILD.bazel",
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_halsim_halsim_xrp_linuxarm64staticdebug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/halsim/halsim_xrp/2027.0.0-alpha-8/halsim_xrp-2027.0.0-alpha-8-linuxarm64staticdebug.zip",
+        sha256 = "dbf12574a7a0b1978c24261ca77cbac8bc107a36ac035ba03e85d5dbe61d337d",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/halsim_xrp:static.BUILD.bazel",
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_halsim_halsim_xrp_linuxx86-64staticdebug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/halsim/halsim_xrp/2027.0.0-alpha-8/halsim_xrp-2027.0.0-alpha-8-linuxx86-64staticdebug.zip",
+        sha256 = "9434472b548839c0836b7429119de0066e837e3a2810789936e2c26ad6c49001",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/halsim_xrp:static.BUILD.bazel",
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_halsim_halsim_xrp_osxuniversalstaticdebug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/halsim/halsim_xrp/2027.0.0-alpha-8/halsim_xrp-2027.0.0-alpha-8-osxuniversalstaticdebug.zip",
+        sha256 = "09083b17379fe1f26c32a491a4f26dee33cdaa5ebb3bbaf5c4ce91c4d71ed067",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/halsim_xrp:static.BUILD.bazel",
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_halsim_halsim_xrp_windowsx86-64staticdebug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/halsim/halsim_xrp/2027.0.0-alpha-8/halsim_xrp-2027.0.0-alpha-8-windowsx86-64staticdebug.zip",
+        sha256 = "68da033377d749dbb478fe11c28493d7062ae7e8e0226afd183d8be2794ccde4",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/halsim_xrp:static.BUILD.bazel",
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_halsim_halsim_xrp_windowsarm64staticdebug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/halsim/halsim_xrp/2027.0.0-alpha-8/halsim_xrp-2027.0.0-alpha-8-windowsarm64staticdebug.zip",
+        sha256 = "0c14550c0b01045a29ab095bce772ec8f1bdc6c30969422e30f3f2e982aa0638",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/halsim_xrp:static.BUILD.bazel",
+    )
+    maybe(
+        http_archive,
+        name = "bazelrio_org_wpilib_tools_datalogtool_linuxarm64",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/tools/DataLogTool/2027.0.0-alpha-8/DataLogTool-2027.0.0-alpha-8-linuxarm64.zip",
+        sha256 = "8fb076c300243efbe21f4f898f79548e5d33878631cfb566407567ea40c0d4a3",
         build_file_content = "filegroup(name='all', srcs=glob(['**']), visibility=['//visibility:public'])",
     )
     maybe(
         http_archive,
-        name = "bazelrio_edu_wpi_first_tools_glass_linuxarm64",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/tools/Glass/2026.2.2/Glass-2026.2.2-linuxarm64.zip",
-        sha256 = "838a3f5f295c8c7c129df857aa4f3edcf00493a74e3cebd619aa88aa80047715",
+        name = "bazelrio_org_wpilib_tools_datalogtool_linuxx86-64",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/tools/DataLogTool/2027.0.0-alpha-8/DataLogTool-2027.0.0-alpha-8-linuxx86-64.zip",
+        sha256 = "c7add8f64e4846b69b4df7e30e583a21e6622d50cc3bef66d9cf4d31a944b2c6",
         build_file_content = "filegroup(name='all', srcs=glob(['**']), visibility=['//visibility:public'])",
     )
     maybe(
         http_archive,
-        name = "bazelrio_edu_wpi_first_tools_glass_linuxx86-64",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/tools/Glass/2026.2.2/Glass-2026.2.2-linuxx86-64.zip",
-        sha256 = "a20ea2daa921e4261b2906fb8624c8a02e74d8840442081fb8dc795242f92d2c",
+        name = "bazelrio_org_wpilib_tools_datalogtool_osxuniversal",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/tools/DataLogTool/2027.0.0-alpha-8/DataLogTool-2027.0.0-alpha-8-osxuniversal.zip",
+        sha256 = "bf762cfc3d5788a96e262b28366a55e7a794110e366eeafbcdc9249a3824b972",
         build_file_content = "filegroup(name='all', srcs=glob(['**']), visibility=['//visibility:public'])",
     )
     maybe(
         http_archive,
-        name = "bazelrio_edu_wpi_first_tools_glass_osxuniversal",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/tools/Glass/2026.2.2/Glass-2026.2.2-osxuniversal.zip",
-        sha256 = "0baa99018a2bb0c1694a1df3c8839033e0544812f28922c3378ea3db557d4d8c",
+        name = "bazelrio_org_wpilib_tools_datalogtool_windowsx86-64",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/tools/DataLogTool/2027.0.0-alpha-8/DataLogTool-2027.0.0-alpha-8-windowsx86-64.zip",
+        sha256 = "b1aba302515be3bf4114e035935de67560be0c091b3946c77a6cbf217a763aa9",
         build_file_content = "filegroup(name='all', srcs=glob(['**']), visibility=['//visibility:public'])",
     )
     maybe(
         http_archive,
-        name = "bazelrio_edu_wpi_first_tools_glass_windowsx86-64",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/tools/Glass/2026.2.2/Glass-2026.2.2-windowsx86-64.zip",
-        sha256 = "cb05bfbd0465d35e5481ac16965b3d1a76674479b9472fc6f9b85ade78fe84c7",
+        name = "bazelrio_org_wpilib_tools_datalogtool_windowsarm64",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/tools/DataLogTool/2027.0.0-alpha-8/DataLogTool-2027.0.0-alpha-8-windowsarm64.zip",
+        sha256 = "5f4b0c01a60490421f2df1c9773cb98b7b8af7773193e8cc69ab1d59c9cd70d2",
         build_file_content = "filegroup(name='all', srcs=glob(['**']), visibility=['//visibility:public'])",
     )
     maybe(
         http_archive,
-        name = "bazelrio_edu_wpi_first_tools_glass_windowsarm64",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/tools/Glass/2026.2.2/Glass-2026.2.2-windowsarm64.zip",
-        sha256 = "6b2924dfb54cca3512f9ae08582c9b88b3835db891397753ade2df3fda6bce6d",
+        name = "bazelrio_org_wpilib_tools_glass_linuxarm64",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/tools/Glass/2027.0.0-alpha-8/Glass-2027.0.0-alpha-8-linuxarm64.zip",
+        sha256 = "1a4ed5ce3d49a0fb4ec5919da940a2cd98454ad2aa156d08efbf9cdd6e0ac4be",
         build_file_content = "filegroup(name='all', srcs=glob(['**']), visibility=['//visibility:public'])",
     )
     maybe(
         http_archive,
-        name = "bazelrio_edu_wpi_first_tools_outlineviewer_linuxarm32",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/tools/OutlineViewer/2026.2.2/OutlineViewer-2026.2.2-linuxarm32.zip",
-        sha256 = "46ca2f6d093d391218903a2169183c92ded42b9832d919e099871127ac808f44",
+        name = "bazelrio_org_wpilib_tools_glass_linuxx86-64",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/tools/Glass/2027.0.0-alpha-8/Glass-2027.0.0-alpha-8-linuxx86-64.zip",
+        sha256 = "0a4951a7e2d855bf2cd36b12cdab301d60125d9fb9334bf36f008ac77da8dc09",
         build_file_content = "filegroup(name='all', srcs=glob(['**']), visibility=['//visibility:public'])",
     )
     maybe(
         http_archive,
-        name = "bazelrio_edu_wpi_first_tools_outlineviewer_linuxarm64",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/tools/OutlineViewer/2026.2.2/OutlineViewer-2026.2.2-linuxarm64.zip",
-        sha256 = "b80052727820d0f5102014f9d765bccd2e156f09c7254502cf4ac212a5c4ac6a",
+        name = "bazelrio_org_wpilib_tools_glass_osxuniversal",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/tools/Glass/2027.0.0-alpha-8/Glass-2027.0.0-alpha-8-osxuniversal.zip",
+        sha256 = "c8130116203d674b77e31a4ab790156903afd61a2c11deececabcbe6be14b9b2",
         build_file_content = "filegroup(name='all', srcs=glob(['**']), visibility=['//visibility:public'])",
     )
     maybe(
         http_archive,
-        name = "bazelrio_edu_wpi_first_tools_outlineviewer_linuxx86-64",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/tools/OutlineViewer/2026.2.2/OutlineViewer-2026.2.2-linuxx86-64.zip",
-        sha256 = "1a54a2e2f449712acffce1ec0e4c2ea96965910d18d32bbcbc0e1d080094cb42",
+        name = "bazelrio_org_wpilib_tools_glass_windowsx86-64",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/tools/Glass/2027.0.0-alpha-8/Glass-2027.0.0-alpha-8-windowsx86-64.zip",
+        sha256 = "f163b19c23f0fbea4814be93f13ad002d029d243dd02a4c39f6e2b16660bd6c5",
         build_file_content = "filegroup(name='all', srcs=glob(['**']), visibility=['//visibility:public'])",
     )
     maybe(
         http_archive,
-        name = "bazelrio_edu_wpi_first_tools_outlineviewer_osxuniversal",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/tools/OutlineViewer/2026.2.2/OutlineViewer-2026.2.2-osxuniversal.zip",
-        sha256 = "bfbdc911e1cc736fdcb67a74fbddd243aa5a1da170391d602ad13ad8f40475db",
+        name = "bazelrio_org_wpilib_tools_glass_windowsarm64",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/tools/Glass/2027.0.0-alpha-8/Glass-2027.0.0-alpha-8-windowsarm64.zip",
+        sha256 = "70d53e61eaa01c76f2cf56ad70061d860c5e1cf03bc0ca888440f1aa035c4f3f",
         build_file_content = "filegroup(name='all', srcs=glob(['**']), visibility=['//visibility:public'])",
     )
     maybe(
         http_archive,
-        name = "bazelrio_edu_wpi_first_tools_outlineviewer_windowsx86-64",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/tools/OutlineViewer/2026.2.2/OutlineViewer-2026.2.2-windowsx86-64.zip",
-        sha256 = "0ee8d3f2d5b6a8f7b4553f44fdb2f0fe7ac37b408b44e43f8b11dea959653eef",
+        name = "bazelrio_org_wpilib_tools_outlineviewer_linuxarm64",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/tools/OutlineViewer/2027.0.0-alpha-8/OutlineViewer-2027.0.0-alpha-8-linuxarm64.zip",
+        sha256 = "5a0b21f050af15c4a47e63cc67825f4ff6ef70169640edf5ee0f7646481354c4",
         build_file_content = "filegroup(name='all', srcs=glob(['**']), visibility=['//visibility:public'])",
     )
     maybe(
         http_archive,
-        name = "bazelrio_edu_wpi_first_tools_outlineviewer_windowsarm64",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/tools/OutlineViewer/2026.2.2/OutlineViewer-2026.2.2-windowsarm64.zip",
-        sha256 = "ebd3e5fbbc241208c661fc118ad1a08b1b416a7a7f5dcac0b28eeb79170edf41",
+        name = "bazelrio_org_wpilib_tools_outlineviewer_linuxx86-64",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/tools/OutlineViewer/2027.0.0-alpha-8/OutlineViewer-2027.0.0-alpha-8-linuxx86-64.zip",
+        sha256 = "109fbc313a73d8a74ec8295dc760ebb241452b89bd8db772f3c83b5eeed47993",
         build_file_content = "filegroup(name='all', srcs=glob(['**']), visibility=['//visibility:public'])",
     )
     maybe(
         http_archive,
-        name = "bazelrio_edu_wpi_first_tools_roborioteamnumbersetter_linuxarm32",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/tools/roboRIOTeamNumberSetter/2026.2.2/roboRIOTeamNumberSetter-2026.2.2-linuxarm32.zip",
-        sha256 = "de3a66be9a3952d831d1e67d0322117cdd813d2aeca5c295763a5f80467ebbc0",
+        name = "bazelrio_org_wpilib_tools_outlineviewer_osxuniversal",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/tools/OutlineViewer/2027.0.0-alpha-8/OutlineViewer-2027.0.0-alpha-8-osxuniversal.zip",
+        sha256 = "cf833f21f676068393004007c66b4cf51d425523a994731347ebdffe3648ca36",
         build_file_content = "filegroup(name='all', srcs=glob(['**']), visibility=['//visibility:public'])",
     )
     maybe(
         http_archive,
-        name = "bazelrio_edu_wpi_first_tools_roborioteamnumbersetter_linuxarm64",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/tools/roboRIOTeamNumberSetter/2026.2.2/roboRIOTeamNumberSetter-2026.2.2-linuxarm64.zip",
-        sha256 = "231ab36a505df32690a8509ee85b1cfbbf235ac9c68a210c2e036e68df97a5ae",
+        name = "bazelrio_org_wpilib_tools_outlineviewer_windowsx86-64",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/tools/OutlineViewer/2027.0.0-alpha-8/OutlineViewer-2027.0.0-alpha-8-windowsx86-64.zip",
+        sha256 = "bff53197ca4125865ba907a644328a62c4d6ee3b474169e920f995b88fb3e349",
         build_file_content = "filegroup(name='all', srcs=glob(['**']), visibility=['//visibility:public'])",
     )
     maybe(
         http_archive,
-        name = "bazelrio_edu_wpi_first_tools_roborioteamnumbersetter_linuxx86-64",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/tools/roboRIOTeamNumberSetter/2026.2.2/roboRIOTeamNumberSetter-2026.2.2-linuxx86-64.zip",
-        sha256 = "af4c09578c0e57aac9cbcac6023acf1b2e309d920413a56ce077cc29298d71b8",
+        name = "bazelrio_org_wpilib_tools_outlineviewer_windowsarm64",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/tools/OutlineViewer/2027.0.0-alpha-8/OutlineViewer-2027.0.0-alpha-8-windowsarm64.zip",
+        sha256 = "ed2cdf0a4e5b7a1758b918be5609c23eeae6993573bef82cdd8315ac88e07c34",
         build_file_content = "filegroup(name='all', srcs=glob(['**']), visibility=['//visibility:public'])",
     )
     maybe(
         http_archive,
-        name = "bazelrio_edu_wpi_first_tools_roborioteamnumbersetter_osxuniversal",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/tools/roboRIOTeamNumberSetter/2026.2.2/roboRIOTeamNumberSetter-2026.2.2-osxuniversal.zip",
-        sha256 = "041a96cc4a21d1ed15d220b5107b4b22051c1641245395b3c5faf4966f6c9825",
+        name = "bazelrio_org_wpilib_tools_sysid_linuxarm64",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/tools/SysId/2027.0.0-alpha-8/SysId-2027.0.0-alpha-8-linuxarm64.zip",
+        sha256 = "dbb34451ddd7a015675977633b3fe801a210cfed34c11dda36b141e72c7a973e",
         build_file_content = "filegroup(name='all', srcs=glob(['**']), visibility=['//visibility:public'])",
     )
     maybe(
         http_archive,
-        name = "bazelrio_edu_wpi_first_tools_roborioteamnumbersetter_windowsx86-64",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/tools/roboRIOTeamNumberSetter/2026.2.2/roboRIOTeamNumberSetter-2026.2.2-windowsx86-64.zip",
-        sha256 = "0e1f16d77842768f124032ed7069328b57a96c03084c92e4e994abceed093e34",
+        name = "bazelrio_org_wpilib_tools_sysid_linuxx86-64",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/tools/SysId/2027.0.0-alpha-8/SysId-2027.0.0-alpha-8-linuxx86-64.zip",
+        sha256 = "52b9bfa12e50b149d9137e401f3d993ccc3ed9ec2768ff34d36b1908ec144616",
         build_file_content = "filegroup(name='all', srcs=glob(['**']), visibility=['//visibility:public'])",
     )
     maybe(
         http_archive,
-        name = "bazelrio_edu_wpi_first_tools_roborioteamnumbersetter_windowsarm64",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/tools/roboRIOTeamNumberSetter/2026.2.2/roboRIOTeamNumberSetter-2026.2.2-windowsarm64.zip",
-        sha256 = "f599f37b2709e3f53657001f826f13491d7ea6697c823a43e7fc9ebc33d42f2b",
+        name = "bazelrio_org_wpilib_tools_sysid_osxuniversal",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/tools/SysId/2027.0.0-alpha-8/SysId-2027.0.0-alpha-8-osxuniversal.zip",
+        sha256 = "ca47ef15eac0f730f9753ed0e7c77bfd4ec7958f4e7ecea687607192f5432206",
         build_file_content = "filegroup(name='all', srcs=glob(['**']), visibility=['//visibility:public'])",
     )
     maybe(
         http_archive,
-        name = "bazelrio_edu_wpi_first_tools_datalogtool_linuxarm32",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/tools/DataLogTool/2026.2.2/DataLogTool-2026.2.2-linuxarm32.zip",
-        sha256 = "fc9fcf2d4ead64762115ccdcee3b33802654afa5311fa690ddbb216ecb3cfd17",
+        name = "bazelrio_org_wpilib_tools_sysid_windowsx86-64",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/tools/SysId/2027.0.0-alpha-8/SysId-2027.0.0-alpha-8-windowsx86-64.zip",
+        sha256 = "0dce5e93b7b410978b8700fcac47ec860b96418d9ea67823615d63e52906bbe6",
         build_file_content = "filegroup(name='all', srcs=glob(['**']), visibility=['//visibility:public'])",
     )
     maybe(
         http_archive,
-        name = "bazelrio_edu_wpi_first_tools_datalogtool_linuxarm64",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/tools/DataLogTool/2026.2.2/DataLogTool-2026.2.2-linuxarm64.zip",
-        sha256 = "4ec5104d1f5ca88df695837ae361977367a400d759df4f77c2c64da549d508f8",
+        name = "bazelrio_org_wpilib_tools_sysid_windowsarm64",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/tools/SysId/2027.0.0-alpha-8/SysId-2027.0.0-alpha-8-windowsarm64.zip",
+        sha256 = "987589c62f0773e8dfa7b47cccf685a0d1cebc4e7bd57d886f77824e82c4350f",
         build_file_content = "filegroup(name='all', srcs=glob(['**']), visibility=['//visibility:public'])",
     )
     maybe(
         http_archive,
-        name = "bazelrio_edu_wpi_first_tools_datalogtool_linuxx86-64",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/tools/DataLogTool/2026.2.2/DataLogTool-2026.2.2-linuxx86-64.zip",
-        sha256 = "207632e5df702924a6686fde1db2c39b318f8ab0298907808602dff5c1a41965",
+        name = "bazelrio_org_wpilib_tools_wpical_linuxarm64",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/tools/wpical/2027.0.0-alpha-8/wpical-2027.0.0-alpha-8-linuxarm64.zip",
+        sha256 = "58f06d75203fe34679a4cb41a9c8f487fe39f2ba6d12c74b266556093c864442",
         build_file_content = "filegroup(name='all', srcs=glob(['**']), visibility=['//visibility:public'])",
     )
     maybe(
         http_archive,
-        name = "bazelrio_edu_wpi_first_tools_datalogtool_osxuniversal",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/tools/DataLogTool/2026.2.2/DataLogTool-2026.2.2-osxuniversal.zip",
-        sha256 = "a44daabe3adf88fb71bd29a367534721e0d742d416496033a8384dd2b5189d3a",
+        name = "bazelrio_org_wpilib_tools_wpical_linuxx86-64",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/tools/wpical/2027.0.0-alpha-8/wpical-2027.0.0-alpha-8-linuxx86-64.zip",
+        sha256 = "0d36a4bc3e196885c5d189b3aa7206a8fae94f292d521c07a06eedeec384bcad",
         build_file_content = "filegroup(name='all', srcs=glob(['**']), visibility=['//visibility:public'])",
     )
     maybe(
         http_archive,
-        name = "bazelrio_edu_wpi_first_tools_datalogtool_windowsx86-64",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/tools/DataLogTool/2026.2.2/DataLogTool-2026.2.2-windowsx86-64.zip",
-        sha256 = "1e2d30df739bf8ac8029721d3488f83421951111e28180665d2761d6fe511eb9",
+        name = "bazelrio_org_wpilib_tools_wpical_osxuniversal",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/tools/wpical/2027.0.0-alpha-8/wpical-2027.0.0-alpha-8-osxuniversal.zip",
+        sha256 = "f7112c7dd27cc382cc32d075b8a8e3136db50c500a3f04985ebc8dc0253311c6",
         build_file_content = "filegroup(name='all', srcs=glob(['**']), visibility=['//visibility:public'])",
     )
     maybe(
         http_archive,
-        name = "bazelrio_edu_wpi_first_tools_datalogtool_windowsarm64",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/tools/DataLogTool/2026.2.2/DataLogTool-2026.2.2-windowsarm64.zip",
-        sha256 = "02bb476b7d8a3e403e363a70fd895005fe94be0d13be5001a153f2e005871036",
+        name = "bazelrio_org_wpilib_tools_wpical_windowsx86-64",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/tools/wpical/2027.0.0-alpha-8/wpical-2027.0.0-alpha-8-windowsx86-64.zip",
+        sha256 = "86e18d50e0f0fe4ca5e084603862a3da2aa29b3fbe7c44b19d455e06acd5b804",
         build_file_content = "filegroup(name='all', srcs=glob(['**']), visibility=['//visibility:public'])",
     )
     maybe(
         http_archive,
-        name = "bazelrio_edu_wpi_first_tools_sysid_linuxx86-64",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/tools/SysId/2026.2.2/SysId-2026.2.2-linuxx86-64.zip",
-        sha256 = "074b4afa1e27645feb8cc0b28677b5af96a4ce7026850fcae441cda86b0893a3",
+        name = "bazelrio_org_wpilib_tools_wpical_windowsarm64",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/tools/wpical/2027.0.0-alpha-8/wpical-2027.0.0-alpha-8-windowsarm64.zip",
+        sha256 = "67b7a3ba9c4636ae55dcfa9f43edce441ed6847071fbd137dedbffc097b7b8ce",
         build_file_content = "filegroup(name='all', srcs=glob(['**']), visibility=['//visibility:public'])",
     )
-    maybe(
-        http_archive,
-        name = "bazelrio_edu_wpi_first_tools_sysid_osxuniversal",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/tools/SysId/2026.2.2/SysId-2026.2.2-osxuniversal.zip",
-        sha256 = "f0855a09e11107f164a6a41267151cf917aa315ef97ee7c8c8f27e1b6b49f42e",
-        build_file_content = "filegroup(name='all', srcs=glob(['**']), visibility=['//visibility:public'])",
-    )
-    maybe(
-        http_archive,
-        name = "bazelrio_edu_wpi_first_tools_sysid_windowsx86-64",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/tools/SysId/2026.2.2/SysId-2026.2.2-windowsx86-64.zip",
-        sha256 = "40403c684f072974170f0e8c305809a51372b7860ffe76a2be5f1b2a6dc91706",
-        build_file_content = "filegroup(name='all', srcs=glob(['**']), visibility=['//visibility:public'])",
-    )
-    maybe(
-        http_archive,
-        name = "bazelrio_edu_wpi_first_tools_sysid_windowsarm64",
-        url = "https://frcmaven.wpi.edu/release/edu/wpi/first/tools/SysId/2026.2.2/SysId-2026.2.2-windowsarm64.zip",
-        sha256 = "d1c1b6bfc0e0d2394d618a2f819ffa7e9fd161b05e6fab8971f702a877ef966e",
-        build_file_content = "filegroup(name='all', srcs=glob(['**']), visibility=['//visibility:public'])",
+
+    return mctx.extension_metadata(
+        reproducible = True,
     )
 
 deps = module_extension(

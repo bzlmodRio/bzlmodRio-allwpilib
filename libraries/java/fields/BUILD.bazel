@@ -1,0 +1,15 @@
+load("@rules_java//java:defs.bzl", "java_import")
+load("@rules_jvm_external//:defs.bzl", "artifact")
+
+java_import(
+    name = "fields",
+    jars = ["@org_wpilib_fields_fields_java//jar:file"],
+    visibility = ["//visibility:public"],
+    deps = [
+        "@bzlmodrio-allwpilib//libraries/cpp/wpimath:jni",
+        "@bzlmodrio-allwpilib//libraries/cpp/wpiutil:jni",
+        "@bzlmodrio-allwpilib//libraries/java/wpimath",
+        "@bzlmodrio-allwpilib//libraries/java/wpiutil",
+        artifact("io.avaje:avaje-jsonb"),
+    ],
+)

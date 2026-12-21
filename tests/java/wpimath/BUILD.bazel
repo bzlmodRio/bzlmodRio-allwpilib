@@ -13,7 +13,7 @@ bazelrio_java_binary(
     deps = [
         "@bzlmodrio-allwpilib//libraries/java/wpimath",
         "@bzlmodrio-allwpilib//libraries/java/wpiutil",
-        artifact("org.ejml:ejml-simple"),
+        artifact("org.ejml:ejml-java9module"),
     ],
 )
 
