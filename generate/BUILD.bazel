@@ -6,7 +6,6 @@ py_library(
     visibility = ["//visibility:public"],
     deps = [
         "@bzlmodrio-gentool//bazelrio_gentool",
-        "@bzlmodrio-ni-gentool//:get_ni_dependencies",
         "@bzlmodrio-opencv-gentool//:get_opencv_dependencies",
     ],
 )
