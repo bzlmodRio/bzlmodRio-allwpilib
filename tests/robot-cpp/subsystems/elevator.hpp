@@ -2,10 +2,10 @@
 
 #include <wpi/commands2/Subsystem.hpp>
 #include <wpi/drivers/motor/PWMVictorSPX.hpp>
-#include <wpi/hardware/rotation/Encoder.hpp>
+#include <wpi/hardware/rotation/QuadratureEncoder.hpp>
 #include <wpi/math/controller/PIDController.hpp>
 #include <wpi/simulation/ElevatorSim.hpp>
-#include <wpi/simulation/EncoderSim.hpp>
+#include <wpi/simulation/QuadratureEncoderSim.hpp>
 
 #include "robot-cpp/subsystems/ports.hpp"
 
@@ -29,9 +29,9 @@ class Elevator : public wpi::cmd::Subsystem {
   void Log();
 
   wpi::PWMVictorSPX m_motor{kElevatorMotorPort};
-  wpi::Encoder m_encoder{kElevatorEncoderPortA, kElevatorEncoderPortB};
+  wpi::QuadratureEncoder m_encoder{kElevatorEncoderPortA, kElevatorEncoderPortB};
   wpi::math::PIDController m_controller;
 
-  wpi::sim::EncoderSim m_encoderSim{m_encoder};
+  wpi::sim::QuadratureEncoderSim m_encoderSim{m_encoder};
   wpi::sim::ElevatorSim m_elevatorSim;
 };

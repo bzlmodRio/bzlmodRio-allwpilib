@@ -177,7 +177,7 @@ def get_allwpilib_dependencies(
         group_id="org.wpilib.mrclib",
         parent_folder="mrclib",
         # Keep in sync with mrclib in allwpilib's gradle/libs.versions.toml
-        version="2027.1.0-alpha-1-116-g5288562",
+        version="2027.1.3",
         headers="headers",
         sources=None,
         resources=mrclib_platforms
@@ -228,7 +228,7 @@ def get_allwpilib_dependencies(
         group,
         "hal",
         has_jni=True,
-        dependencies=["wpiutil-cpp", "ntcore-cpp", "datalog-cpp"],
+        dependencies=["wpiutil-cpp", "ntcore-cpp", "datalog-cpp", "wpinet-cpp"],
         artifact_install_name="wpiHal",
     )
     _cc_dependency(
@@ -246,6 +246,7 @@ def get_allwpilib_dependencies(
             "wpimath-cpp",
             "ntcore-cpp",
             "hal-cpp",
+            "datalog-cpp",
             "wpinet-cpp",
             "telemetry-cpp",
             "tunables-cpp",
@@ -268,7 +269,14 @@ def get_allwpilib_dependencies(
         group,
         "drivers",
         has_jni=False,
-        dependencies=["wpilibc-cpp"],
+        dependencies=[
+            "wpiutil-cpp",
+            "wpimath-cpp",
+            "ntcore-cpp",
+            "hal-cpp",
+            "telemetry-cpp",
+            "wpilibc-cpp",
+        ],
     )
     _cc_dependency(
         group,
@@ -291,6 +299,7 @@ def get_allwpilib_dependencies(
         "romiVendordep",
         has_jni=False,
         dependencies=[
+            "hal-cpp",
             "wpilibc-cpp",
             "telemetry-cpp",
         ],
@@ -301,6 +310,7 @@ def get_allwpilib_dependencies(
         "xrpVendordep",
         has_jni=False,
         dependencies=[
+            "hal-cpp",
             "wpilibc-cpp",
         ],
     )
@@ -312,7 +322,7 @@ def get_allwpilib_dependencies(
         "wpiutil",
         dependencies=["wpiutil-cpp"],
         maven_deps=[
-            ("io.avaje:avaje-jsonb", "3.14"),
+            ("io.avaje:avaje-jsonb", "3.16"),
             ("us.hebi.quickbuf:quickbuf-runtime", "1.4"),
         ],
     )
@@ -338,7 +348,7 @@ def get_allwpilib_dependencies(
             "wpimath-cpp",
         ],
         maven_deps=[
-            ("io.avaje:avaje-jsonb", "3.14"),
+            ("io.avaje:avaje-jsonb", "3.16"),
             ("org.ejml:ejml-java9module", "0.46.0"),
         ],
     )
@@ -401,6 +411,8 @@ def get_allwpilib_dependencies(
             "cscore-java",
             "ntcore-java",
             "ntcore-cpp",
+            "hal-cpp",
+            "hal-java",
             "opencv-cpp",
             "opencv-java",
             "wpilibj-java",
@@ -414,9 +426,14 @@ def get_allwpilib_dependencies(
             "wpiutil-java",
             "wpimath-cpp",
             "wpimath-java",
+            "ntcore-cpp",
+            "ntcore-java",
             "hal-cpp",
             "hal-java",
             "wpilibj-java",
+            "annotations-java",
+            "telemetry-java",
+            "wpiunits-java",
         ],
     )
     _java_dependency(
@@ -453,6 +470,7 @@ def get_allwpilib_dependencies(
             "hal-java",
             "wpilibj-java",
             "annotations-java",
+            "tunables-java",
             "wpiunits-java",
         ],
     )
@@ -468,7 +486,7 @@ def get_allwpilib_dependencies(
         "fields",
         dependencies=["wpiutil-java", "wpiutil-cpp", "wpimath-java", "wpimath-cpp"],
         maven_deps=[
-            ("io.avaje:avaje-jsonb", "3.14"),
+            ("io.avaje:avaje-jsonb", "3.16"),
         ],
     )
 
@@ -491,7 +509,12 @@ def get_allwpilib_dependencies(
     _halsim_dependency(
         group,
         "halsim_gui",
-        dependencies=["hal-cpp", "wpimath-cpp", "wpiutil-cpp", "ntcore-cpp"],
+        dependencies=[
+            "hal-cpp",
+            "wpimath-cpp",
+            "wpiutil-cpp",
+            "ntcore-cpp",
+        ],
     )
     _halsim_dependency(
         group, "halsim_ws_client", dependencies=["hal-cpp", "wpinet-cpp", "wpiutil-cpp"]
@@ -504,6 +527,7 @@ def get_allwpilib_dependencies(
     )
 
     _executable_tool(group, "DataLogTool", lower_target_name=True)
+    _executable_tool(group, "FilterDesigner", lower_target_name=True)
     _executable_tool(group, "Glass", lower_target_name=True)
     _executable_tool(group, "OutlineViewer", lower_target_name=True)
     _executable_tool(group, "SysId", lower_target_name=True)

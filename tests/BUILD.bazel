@@ -8,6 +8,15 @@ alias(
 )
 
 alias(
+    name = "FilterDesigner",
+    actual = "@bzlmodrio-allwpilib//libraries/tools/filterdesigner",
+    tags = [
+        "no-systemcore",
+        "no-trixie64",
+    ],
+)
+
+alias(
     name = "Glass",
     actual = "@bzlmodrio-allwpilib//libraries/tools/glass",
     tags = [

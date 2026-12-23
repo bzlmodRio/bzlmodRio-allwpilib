@@ -45,7 +45,12 @@ cc_library(
     srcs = [":shared_raw"],
     visibility = ["@bzlmodrio-allwpilib//:__subpackages__"],
     deps = [
+        "@bzlmodrio-allwpilib//libraries/cpp/hal:shared",
+        "@bzlmodrio-allwpilib//libraries/cpp/ntcore:shared",
+        "@bzlmodrio-allwpilib//libraries/cpp/telemetry:shared",
         "@bzlmodrio-allwpilib//libraries/cpp/wpilibc:shared",
+        "@bzlmodrio-allwpilib//libraries/cpp/wpimath:shared",
+        "@bzlmodrio-allwpilib//libraries/cpp/wpiutil:shared",
     ] + select({
         "@wpilib_toolchains//conditions:windows_arm64": [":shared_interface"],
         "@wpilib_toolchains//conditions:windows_x86_64": [":shared_interface"],

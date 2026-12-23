@@ -214,29 +214,29 @@ def __setup_bzlmodrio_allwpilib_cpp_dependencies(mctx):
     maybe(
         http_archive,
         "bazelrio_org_wpilib_mrclib_mrclib-cpp_headers",
-        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/mrclib/mrclib-cpp/2027.1.0-alpha-1-116-g5288562/mrclib-cpp-2027.1.0-alpha-1-116-g5288562-headers.zip",
-        sha256 = "1020629cbdd8218e9a13f72c1b31b284ee79ecbbc10373d44a938c873783e003",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/mrclib/mrclib-cpp/2027.1.3/mrclib-cpp-2027.1.3-headers.zip",
+        sha256 = "5a259c5bc18f98127f0367bb3de3c75815df63e611d9e1d90248c1ddd0d4cfd0",
         build_file_content = cc_library_headers,
     )
     maybe(
         http_archive,
         "bazelrio_org_wpilib_mrclib_mrclib-cpp_linuxarm64",
-        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/mrclib/mrclib-cpp/2027.1.0-alpha-1-116-g5288562/mrclib-cpp-2027.1.0-alpha-1-116-g5288562-linuxarm64.zip",
-        sha256 = "de65721300dcc7d99a19750647c118ad2cf66936375b12f38e16515d80d0c809",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/mrclib/mrclib-cpp/2027.1.3/mrclib-cpp-2027.1.3-linuxarm64.zip",
+        sha256 = "a5336fec10a9582769fc7cc0c256b65b6baf01636c19123b088288b733c83794",
         build_file = "@bzlmodrio-allwpilib//private/cpp/mrclib:shared.BUILD.bazel",
     )
     maybe(
         http_archive,
         "bazelrio_org_wpilib_mrclib_mrclib-cpp_linuxx86-64",
-        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/mrclib/mrclib-cpp/2027.1.0-alpha-1-116-g5288562/mrclib-cpp-2027.1.0-alpha-1-116-g5288562-linuxx86-64.zip",
-        sha256 = "5edd36845bbf51bae2dc2dbe0cbce37f11b3990e11ca8d8fd889e83ae89326b0",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/mrclib/mrclib-cpp/2027.1.3/mrclib-cpp-2027.1.3-linuxx86-64.zip",
+        sha256 = "440e818329856ad0877f486a7b503f6a8b5020f2b5c2b31768c47e521b56b5eb",
         build_file = "@bzlmodrio-allwpilib//private/cpp/mrclib:shared.BUILD.bazel",
     )
     maybe(
         http_archive,
         "bazelrio_org_wpilib_mrclib_mrclib-cpp_osxuniversal",
-        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/mrclib/mrclib-cpp/2027.1.0-alpha-1-116-g5288562/mrclib-cpp-2027.1.0-alpha-1-116-g5288562-osxuniversal.zip",
-        sha256 = "13cd4ec2890f40de96e9d942297dfb4ed19861318a3b842910c1d26d1da9822d",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/mrclib/mrclib-cpp/2027.1.3/mrclib-cpp-2027.1.3-osxuniversal.zip",
+        sha256 = "1ff540b23c19d1082e0f20857849cbbacf95ac4a6216a86c86de8795e353fec5",
         build_file = "@bzlmodrio-allwpilib//private/cpp/mrclib:shared.BUILD.bazel",
         patch_cmds = [
             "install_name_tool -id @rpath/libmrclib.dylib osx/universal/shared/libmrclib.dylib",
@@ -245,43 +245,43 @@ def __setup_bzlmodrio_allwpilib_cpp_dependencies(mctx):
     maybe(
         http_archive,
         "bazelrio_org_wpilib_mrclib_mrclib-cpp_windowsx86-64",
-        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/mrclib/mrclib-cpp/2027.1.0-alpha-1-116-g5288562/mrclib-cpp-2027.1.0-alpha-1-116-g5288562-windowsx86-64.zip",
-        sha256 = "95b7cb77b4a4fed6d610ce6872d705d27178bcd1a5d1326c267c9cbe4fc71d5c",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/mrclib/mrclib-cpp/2027.1.3/mrclib-cpp-2027.1.3-windowsx86-64.zip",
+        sha256 = "8365e77d48d56013b4e0d323e003b9de47b7678ed9cebc107dc49bef3b1980ce",
         build_file = "@bzlmodrio-allwpilib//private/cpp/mrclib:shared.BUILD.bazel",
     )
     maybe(
         http_archive,
         "bazelrio_org_wpilib_mrclib_mrclib-cpp_windowsarm64",
-        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/mrclib/mrclib-cpp/2027.1.0-alpha-1-116-g5288562/mrclib-cpp-2027.1.0-alpha-1-116-g5288562-windowsarm64.zip",
-        sha256 = "34c3bfa2a1693e2181554383ba72245eb11a57325c25d1c07ec28f02233d6518",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/mrclib/mrclib-cpp/2027.1.3/mrclib-cpp-2027.1.3-windowsarm64.zip",
+        sha256 = "2b86f455dd20ccdeb4791ff13a92f35beccb24efaf188a7f73ea348e861ac979",
         build_file = "@bzlmodrio-allwpilib//private/cpp/mrclib:shared.BUILD.bazel",
     )
     maybe(
         http_archive,
         "bazelrio_org_wpilib_mrclib_mrclib-cpp_linuxsystemcore",
-        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/mrclib/mrclib-cpp/2027.1.0-alpha-1-116-g5288562/mrclib-cpp-2027.1.0-alpha-1-116-g5288562-linuxsystemcore.zip",
-        sha256 = "505b960fed9f66661fc1f52baa10b85ebcf257bdb9f65dac08b9321169b65dc3",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/mrclib/mrclib-cpp/2027.1.3/mrclib-cpp-2027.1.3-linuxsystemcore.zip",
+        sha256 = "53bb1c6c7526bdfd12b4713468fd08dcead0cff2a0a1e2640a590092895efa84",
         build_file = "@bzlmodrio-allwpilib//private/cpp/mrclib:shared.BUILD.bazel",
     )
     maybe(
         http_archive,
         "bazelrio_org_wpilib_mrclib_mrclib-cpp_linuxarm64debug",
-        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/mrclib/mrclib-cpp/2027.1.0-alpha-1-116-g5288562/mrclib-cpp-2027.1.0-alpha-1-116-g5288562-linuxarm64.zip",
-        sha256 = "de65721300dcc7d99a19750647c118ad2cf66936375b12f38e16515d80d0c809",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/mrclib/mrclib-cpp/2027.1.3/mrclib-cpp-2027.1.3-linuxarm64.zip",
+        sha256 = "a5336fec10a9582769fc7cc0c256b65b6baf01636c19123b088288b733c83794",
         build_file = "@bzlmodrio-allwpilib//private/cpp/mrclib:shared.BUILD.bazel",
     )
     maybe(
         http_archive,
         "bazelrio_org_wpilib_mrclib_mrclib-cpp_linuxx86-64debug",
-        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/mrclib/mrclib-cpp/2027.1.0-alpha-1-116-g5288562/mrclib-cpp-2027.1.0-alpha-1-116-g5288562-linuxx86-64.zip",
-        sha256 = "5edd36845bbf51bae2dc2dbe0cbce37f11b3990e11ca8d8fd889e83ae89326b0",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/mrclib/mrclib-cpp/2027.1.3/mrclib-cpp-2027.1.3-linuxx86-64.zip",
+        sha256 = "440e818329856ad0877f486a7b503f6a8b5020f2b5c2b31768c47e521b56b5eb",
         build_file = "@bzlmodrio-allwpilib//private/cpp/mrclib:shared.BUILD.bazel",
     )
     maybe(
         http_archive,
         "bazelrio_org_wpilib_mrclib_mrclib-cpp_osxuniversaldebug",
-        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/mrclib/mrclib-cpp/2027.1.0-alpha-1-116-g5288562/mrclib-cpp-2027.1.0-alpha-1-116-g5288562-osxuniversal.zip",
-        sha256 = "13cd4ec2890f40de96e9d942297dfb4ed19861318a3b842910c1d26d1da9822d",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/mrclib/mrclib-cpp/2027.1.3/mrclib-cpp-2027.1.3-osxuniversal.zip",
+        sha256 = "1ff540b23c19d1082e0f20857849cbbacf95ac4a6216a86c86de8795e353fec5",
         build_file = "@bzlmodrio-allwpilib//private/cpp/mrclib:shared.BUILD.bazel",
         patch_cmds = [
             "install_name_tool -id @rpath/libmrclib.dylib osx/universal/shared/libmrclib.dylib",
@@ -290,23 +290,100 @@ def __setup_bzlmodrio_allwpilib_cpp_dependencies(mctx):
     maybe(
         http_archive,
         "bazelrio_org_wpilib_mrclib_mrclib-cpp_windowsx86-64debug",
-        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/mrclib/mrclib-cpp/2027.1.0-alpha-1-116-g5288562/mrclib-cpp-2027.1.0-alpha-1-116-g5288562-windowsx86-64.zip",
-        sha256 = "95b7cb77b4a4fed6d610ce6872d705d27178bcd1a5d1326c267c9cbe4fc71d5c",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/mrclib/mrclib-cpp/2027.1.3/mrclib-cpp-2027.1.3-windowsx86-64.zip",
+        sha256 = "8365e77d48d56013b4e0d323e003b9de47b7678ed9cebc107dc49bef3b1980ce",
         build_file = "@bzlmodrio-allwpilib//private/cpp/mrclib:shared.BUILD.bazel",
     )
     maybe(
         http_archive,
         "bazelrio_org_wpilib_mrclib_mrclib-cpp_windowsarm64debug",
-        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/mrclib/mrclib-cpp/2027.1.0-alpha-1-116-g5288562/mrclib-cpp-2027.1.0-alpha-1-116-g5288562-windowsarm64.zip",
-        sha256 = "34c3bfa2a1693e2181554383ba72245eb11a57325c25d1c07ec28f02233d6518",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/mrclib/mrclib-cpp/2027.1.3/mrclib-cpp-2027.1.3-windowsarm64.zip",
+        sha256 = "2b86f455dd20ccdeb4791ff13a92f35beccb24efaf188a7f73ea348e861ac979",
         build_file = "@bzlmodrio-allwpilib//private/cpp/mrclib:shared.BUILD.bazel",
     )
     maybe(
         http_archive,
         "bazelrio_org_wpilib_mrclib_mrclib-cpp_linuxsystemcoredebug",
-        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/mrclib/mrclib-cpp/2027.1.0-alpha-1-116-g5288562/mrclib-cpp-2027.1.0-alpha-1-116-g5288562-linuxsystemcore.zip",
-        sha256 = "505b960fed9f66661fc1f52baa10b85ebcf257bdb9f65dac08b9321169b65dc3",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/mrclib/mrclib-cpp/2027.1.3/mrclib-cpp-2027.1.3-linuxsystemcore.zip",
+        sha256 = "53bb1c6c7526bdfd12b4713468fd08dcead0cff2a0a1e2640a590092895efa84",
         build_file = "@bzlmodrio-allwpilib//private/cpp/mrclib:shared.BUILD.bazel",
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_thirdparty_libsdl-gpu_headers",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/thirdparty/libsdl-gpu/3.4.12-6/libsdl-gpu-3.4.12-6-headers.zip",
+        sha256 = "26f37b3428581829331778572e2c3809b64d9ad4fd0cbbb9861daf9ca8a7a0b8",
+        build_file_content = cc_library_headers,
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_thirdparty_libsdl-gpu_linuxarm64",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/thirdparty/libsdl-gpu/3.4.12-6/libsdl-gpu-3.4.12-6-linuxarm64shared.zip",
+        sha256 = "e71514a126a3f365d34a661a35ed3837bbe3fa0ecd833f5baf7008280703399b",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/libsdlgpu:shared.BUILD.bazel",
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_thirdparty_libsdl-gpu_linuxx86-64",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/thirdparty/libsdl-gpu/3.4.12-6/libsdl-gpu-3.4.12-6-linuxx86-64shared.zip",
+        sha256 = "40186c0c3e8e4f27107e648cc24d8e1111c96d4fb1643bf90dc8e87bf0386ef0",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/libsdlgpu:shared.BUILD.bazel",
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_thirdparty_libsdl-gpu_osxuniversal",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/thirdparty/libsdl-gpu/3.4.12-6/libsdl-gpu-3.4.12-6-osxuniversalshared.zip",
+        sha256 = "045b6f87e14092a98d0d53a26affe4e361f51b5fbce8c1821726bfb8d936ffc5",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/libsdlgpu:shared.BUILD.bazel",
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_thirdparty_libsdl-gpu_windowsx86-64",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/thirdparty/libsdl-gpu/3.4.12-6/libsdl-gpu-3.4.12-6-windowsx86-64shared.zip",
+        sha256 = "cba4853e861c4cda13a155996f6f91e6da952a814aa46f0849e4b2e893297af0",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/libsdlgpu:shared.BUILD.bazel",
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_thirdparty_libsdl-gpu_windowsarm64",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/thirdparty/libsdl-gpu/3.4.12-6/libsdl-gpu-3.4.12-6-windowsarm64shared.zip",
+        sha256 = "ba2a49c4e5066b3001586abfabb6e780e6348722d1c36eb3a60d08b82edb794b",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/libsdlgpu:shared.BUILD.bazel",
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_thirdparty_libsdl-gpu_linuxarm64debug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/thirdparty/libsdl-gpu/3.4.12-6/libsdl-gpu-3.4.12-6-linuxarm64shareddebug.zip",
+        sha256 = "719731e1240c3ae29706299346550528f73e65702febb9f25a5b1036822ca64b",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/libsdlgpu:shared.BUILD.bazel",
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_thirdparty_libsdl-gpu_linuxx86-64debug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/thirdparty/libsdl-gpu/3.4.12-6/libsdl-gpu-3.4.12-6-linuxx86-64shareddebug.zip",
+        sha256 = "0a0cc113c49d5795cfeda6604ec2dfbffbbbcd2ed2ad83a3c324f5a22a388db5",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/libsdlgpu:shared.BUILD.bazel",
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_thirdparty_libsdl-gpu_osxuniversaldebug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/thirdparty/libsdl-gpu/3.4.12-6/libsdl-gpu-3.4.12-6-osxuniversalshareddebug.zip",
+        sha256 = "27647ec022155dbf159efb9084825331c79eb9400d800bb5a2b76a785dd9e520",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/libsdlgpu:shared.BUILD.bazel",
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_thirdparty_libsdl-gpu_windowsx86-64debug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/thirdparty/libsdl-gpu/3.4.12-6/libsdl-gpu-3.4.12-6-windowsx86-64shareddebug.zip",
+        sha256 = "b890b2ea9c9171a7a0d0234d37b0d645ac24657f4811e4c550026fc2177de398",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/libsdlgpu:shared.BUILD.bazel",
+    )
+    maybe(
+        http_archive,
+        "bazelrio_org_wpilib_thirdparty_libsdl-gpu_windowsarm64debug",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/thirdparty/libsdl-gpu/3.4.12-6/libsdl-gpu-3.4.12-6-windowsarm64shareddebug.zip",
+        sha256 = "97c55d036d89258d22626072df70ce68bb35fa402d33700623c9eed6b0d38118",
+        build_file = "@bzlmodrio-allwpilib//private/cpp/libsdlgpu:shared.BUILD.bazel",
     )
     maybe(
         http_archive,
@@ -4363,6 +4440,41 @@ def __setup_bzlmodrio_allwpilib_cpp_dependencies(mctx):
         name = "bazelrio_org_wpilib_tools_datalogtool_windowsarm64",
         url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/tools/DataLogTool/2027.1-1.0-beta/DataLogTool-2027.1-1.0-beta-windowsarm64.zip",
         sha256 = "63e52eedfa41962940ad50028f57c8cc2b8dc7dd30aad2ec2df795b2f706b93f",
+        build_file_content = "filegroup(name='all', srcs=glob(['**']), visibility=['//visibility:public'])",
+    )
+    maybe(
+        http_archive,
+        name = "bazelrio_org_wpilib_tools_filterdesigner_linuxarm64",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/tools/FilterDesigner/2027.1-1.0-beta/FilterDesigner-2027.1-1.0-beta-linuxarm64.zip",
+        sha256 = "901f707cb9a1b0f97dd86b55a7a4e4232e49f08872e8d53a136c0c8816ea8288",
+        build_file_content = "filegroup(name='all', srcs=glob(['**']), visibility=['//visibility:public'])",
+    )
+    maybe(
+        http_archive,
+        name = "bazelrio_org_wpilib_tools_filterdesigner_linuxx86-64",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/tools/FilterDesigner/2027.1-1.0-beta/FilterDesigner-2027.1-1.0-beta-linuxx86-64.zip",
+        sha256 = "051df098e468867f5bdf98a1ba5027a416b4631e73a9cc121ad290025f35551a",
+        build_file_content = "filegroup(name='all', srcs=glob(['**']), visibility=['//visibility:public'])",
+    )
+    maybe(
+        http_archive,
+        name = "bazelrio_org_wpilib_tools_filterdesigner_osxuniversal",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/tools/FilterDesigner/2027.1-1.0-beta/FilterDesigner-2027.1-1.0-beta-osxuniversal.zip",
+        sha256 = "4541a52b89911e5dc0c2b7872a3714f38424775aec29b1c545168f018732adde",
+        build_file_content = "filegroup(name='all', srcs=glob(['**']), visibility=['//visibility:public'])",
+    )
+    maybe(
+        http_archive,
+        name = "bazelrio_org_wpilib_tools_filterdesigner_windowsx86-64",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/tools/FilterDesigner/2027.1-1.0-beta/FilterDesigner-2027.1-1.0-beta-windowsx86-64.zip",
+        sha256 = "b94333f006a7e251e97989ceb275f94afddc27aae90edae804441c81d8ff1658",
+        build_file_content = "filegroup(name='all', srcs=glob(['**']), visibility=['//visibility:public'])",
+    )
+    maybe(
+        http_archive,
+        name = "bazelrio_org_wpilib_tools_filterdesigner_windowsarm64",
+        url = "https://frcmaven.wpi.edu/artifactory/release/org/wpilib/tools/FilterDesigner/2027.1-1.0-beta/FilterDesigner-2027.1-1.0-beta-windowsarm64.zip",
+        sha256 = "8da8dcff6a7d3355d068b72fc9ffa8e119b7bd737970665310ac817c63afb247",
         build_file_content = "filegroup(name='all', srcs=glob(['**']), visibility=['//visibility:public'])",
     )
     maybe(

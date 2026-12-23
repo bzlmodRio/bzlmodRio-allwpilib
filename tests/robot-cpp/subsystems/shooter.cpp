@@ -16,8 +16,8 @@ constexpr double kGearing = 4;
 constexpr wpi::units::kilogram_square_meter_t kInertia{0.008};
 
 wpi::math::LinearSystem<1, 1, 1> kPlant{
-    wpi::math::Models::FlywheelFromPhysicalConstants(kGearbox, kInertia,
-                                                     kGearing)};
+    wpi::math::Models::AngularVelocityFromPhysicalConstants(kGearbox, kInertia,
+                                                            kGearing)};
 
 wpi::sim::FlywheelSim flywheelSim{kPlant, kGearbox};
 }  // namespace
@@ -38,7 +38,7 @@ void Shooter::Periodic() { Log(); }
 
 void Shooter::SimulationPeriodic() {
   m_flywheelSim.SetInput(Eigen::Vector<double, 1>(
-      m_motor.GetThrottle() * wpi::RobotController::GetInputVoltage()));
+      m_motor.GetThrottle() * wpi::RobotController::GetBatteryVoltage().value()));
 
   m_flywheelSim.Update(20_ms);
   using rpm_t = wpi::units::revolutions_per_minute_t;

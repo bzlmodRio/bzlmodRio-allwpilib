@@ -7,7 +7,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.wpilib.command2.CommandScheduler;
 import org.wpilib.command2.StartEndCommand;
-import org.wpilib.driverstation.internal.DriverStationBackend;
+import org.wpilib.driverstation.RobotState;
 import org.wpilib.simulation.DriverStationSim;
 
 class BasicTest {
@@ -37,7 +37,7 @@ class BasicTest {
 
     DriverStationSim.setEnabled(enabled);
     DriverStationSim.notifyNewData();
-    while (DriverStationBackend.isEnabled() != enabled) {
+    while (RobotState.isEnabled() != enabled) {
       try {
         Thread.sleep(1);
       } catch (InterruptedException exception) {

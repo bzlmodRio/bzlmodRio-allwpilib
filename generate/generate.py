@@ -88,6 +88,9 @@ def manual_cleanup(REPO_DIR):
     static_replacements = {
         # mrclib only publishes shared libraries.
         "@bzlmodrio-allwpilib//libraries/cpp/mrclib:static": "@bzlmodrio-allwpilib//libraries/cpp/mrclib:shared",
+        # halsim_gui links SDL3 shared even when it is static
+        # (simulation/halsim_gui/build.gradle: libsdlgpu_shared).
+        "@bzlmodrio-allwpilib//libraries/cpp/libsdlgpu:static": "@bzlmodrio-allwpilib//libraries/cpp/libsdlgpu:shared",
         # bzlmodrio-opencv's default target links its static libraries.
         "@bzlmodrio-opencv//libraries/cpp/opencv:static": "@bzlmodrio-opencv//libraries/cpp/opencv",
     }
@@ -97,7 +100,7 @@ def manual_cleanup(REPO_DIR):
             contents = contents.replace(old, new)
         return contents
 
-    for lib in ["cameraserver", "cscore", "halsim_ds_socket"]:
+    for lib in ["cameraserver", "cscore", "halsim_ds_socket", "halsim_gui"]:
         filepath = os.path.join(REPO_DIR, "private", "cpp", lib, "static.BUILD.bazel")
         manual_cleanup_helper(filepath, replace_static)
 

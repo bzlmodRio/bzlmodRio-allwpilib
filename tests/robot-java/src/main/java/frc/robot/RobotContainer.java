@@ -10,7 +10,7 @@ import org.wpilib.command2.Command;
 import org.wpilib.command2.button.JoystickButton;
 import org.wpilib.driverstation.GenericHID;
 import org.wpilib.driverstation.Joystick;
-import org.wpilib.math.util.Units;
+import org.wpilib.math.util.UnitConversions;
 
 /**
  * This class is where the bulk of the robot should be declared. Since Command-based is a
@@ -54,11 +54,11 @@ public class RobotContainer {
     shootSlowButton.whileTrue(new ShooterRpmCommand(m_shooter, 1000));
 
     elevatorLowButton.whileTrue(
-        new SetElevatorSetpointCommand(m_elevator, Units.inchesToMeters(10)));
+        new SetElevatorSetpointCommand(m_elevator, UnitConversions.inchesToMeters(10)));
     elevatorMidButton.whileTrue(
-        new SetElevatorSetpointCommand(m_elevator, Units.inchesToMeters(20)));
+        new SetElevatorSetpointCommand(m_elevator, UnitConversions.inchesToMeters(20)));
     elevatorHighButton.whileTrue(
-        new SetElevatorSetpointCommand(m_elevator, Units.inchesToMeters(30)));
+        new SetElevatorSetpointCommand(m_elevator, UnitConversions.inchesToMeters(30)));
   }
 
   /**

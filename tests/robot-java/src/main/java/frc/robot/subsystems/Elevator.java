@@ -3,12 +3,12 @@ package frc.robot.subsystems;
 import org.wpilib.command2.SubsystemBase;
 import org.wpilib.drivers.motor.PWMSparkFlex;
 import org.wpilib.framework.RobotBase;
-import org.wpilib.hardware.rotation.Encoder;
+import org.wpilib.hardware.rotation.QuadratureEncoder;
 import org.wpilib.math.controller.PIDController;
 import org.wpilib.math.system.DCMotor;
-import org.wpilib.math.util.Units;
+import org.wpilib.math.util.UnitConversions;
 import org.wpilib.simulation.ElevatorSim;
-import org.wpilib.simulation.EncoderSim;
+import org.wpilib.simulation.QuadratureEncoderSim;
 import org.wpilib.system.RobotController;
 import org.wpilib.telemetry.Telemetry;
 
@@ -18,22 +18,22 @@ public class Elevator extends SubsystemBase {
   private static final double kD = 0.0;
 
   private static final double kElevatorGearing = 10.0;
-  private static final double kElevatorDrumRadius = Units.inchesToMeters(2);
+  private static final double kElevatorDrumRadius = UnitConversions.inchesToMeters(2);
   private static final double kCarriageMass = 4.0;
 
   private static final DCMotor kElevatorGearbox = DCMotor.getVex775Pro(4);
-  private static final double kMinElevatorHeight = Units.inchesToMeters(0);
-  private static final double kMaxElevatorHeight = Units.inchesToMeters(50);
+  private static final double kMinElevatorHeight = UnitConversions.inchesToMeters(0);
+  private static final double kMaxElevatorHeight = UnitConversions.inchesToMeters(50);
 
   private static final double kArmEncoderDistPerPulse = 2.0 * 3.14 * kElevatorDrumRadius / 4096.0;
 
   private final PWMSparkFlex m_motor;
-  private final Encoder m_encoder;
+  private final QuadratureEncoder m_encoder;
 
   private final PIDController m_pidController;
 
   // Sim
-  private EncoderSim m_encoderSim;
+  private QuadratureEncoderSim m_encoderSim;
   private ElevatorSim m_elevatorSim;
 
   /** Create a new elevator subsystem. */
@@ -42,13 +42,13 @@ public class Elevator extends SubsystemBase {
     m_pidController = new PIDController(kP, kI, kD);
 
     m_motor = new PWMSparkFlex(PortMap.kElevatorMotorPort);
-    m_encoder = new Encoder(PortMap.kElevatorEncoderPortA, PortMap.kElevatorEncoderPortB);
+    m_encoder = new QuadratureEncoder(PortMap.kElevatorEncoderPortA, PortMap.kElevatorEncoderPortB);
 
     m_encoder.setDistancePerPulse(kArmEncoderDistPerPulse);
     m_pidController.setTolerance(0.005);
 
     if (RobotBase.isSimulation()) {
-      m_encoderSim = new EncoderSim(m_encoder);
+      m_encoderSim = new QuadratureEncoderSim(m_encoder);
       m_elevatorSim =
           new ElevatorSim(
               kElevatorGearbox,
@@ -86,7 +86,7 @@ public class Elevator extends SubsystemBase {
 
   @Override
   public void simulationPeriodic() {
-    m_elevatorSim.setInput(m_motor.getThrottle() * RobotController.getInputVoltage());
+    m_elevatorSim.setInput(m_motor.getThrottle() * RobotController.getBatteryVoltage());
     m_elevatorSim.update(0.02);
     m_encoderSim.setDistance(m_elevatorSim.getPosition());
   }
