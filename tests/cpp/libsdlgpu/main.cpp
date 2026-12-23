@@ -1,7 +1,7 @@
 
-#include <iostream>
-
 #include <SDL3/SDL.h>
+
+#include <iostream>
 
 int main() {
   int version = SDL_GetVersion();

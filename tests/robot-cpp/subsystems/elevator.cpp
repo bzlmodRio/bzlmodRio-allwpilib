@@ -54,7 +54,8 @@ void Elevator::Periodic() { Log(); }
 
 void Elevator::SimulationPeriodic() {
   m_elevatorSim.SetInput(Eigen::Vector<double, 1>(
-      m_motor.GetThrottle() * wpi::RobotController::GetBatteryVoltage().value()));
+      m_motor.GetThrottle() *
+      wpi::RobotController::GetBatteryVoltage().value()));
   m_elevatorSim.Update(20_ms);
   m_encoderSim.SetDistance(m_elevatorSim.GetPosition().to<double>());
 }

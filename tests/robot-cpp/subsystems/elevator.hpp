@@ -29,7 +29,8 @@ class Elevator : public wpi::cmd::Subsystem {
   void Log();
 
   wpi::PWMVictorSPX m_motor{kElevatorMotorPort};
-  wpi::QuadratureEncoder m_encoder{kElevatorEncoderPortA, kElevatorEncoderPortB};
+  wpi::QuadratureEncoder m_encoder{kElevatorEncoderPortA,
+                                   kElevatorEncoderPortB};
   wpi::math::PIDController m_controller;
 
   wpi::sim::QuadratureEncoderSim m_encoderSim{m_encoder};

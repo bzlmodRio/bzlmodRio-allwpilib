@@ -7,8 +7,8 @@
 #include <wpi/hardware/rotation/QuadratureEncoder.hpp>
 #include <wpi/math/kinematics/DifferentialDriveOdometry.hpp>
 #include <wpi/simulation/DifferentialDrivetrainSim.hpp>
-#include <wpi/simulation/QuadratureEncoderSim.hpp>
 #include <wpi/simulation/OnboardIMUSim.hpp>
+#include <wpi/simulation/QuadratureEncoderSim.hpp>
 #include <wpi/simulation/SimDeviceSim.hpp>
 #include <wpi/smartdashboard/Field2d.hpp>
 
@@ -44,9 +44,9 @@ class DriveTrain : public wpi::cmd::SubsystemBase {
   wpi::DifferentialDrive m_robotDrive{m_leftMotorA, m_rightMotorA};
 
   wpi::QuadratureEncoder m_leftEncoder{kDrivetrainEncoderLeftPortA,
-                             kDrivetrainEncoderLeftPortB};
+                                       kDrivetrainEncoderLeftPortB};
   wpi::QuadratureEncoder m_rightEncoder{kDrivetrainEncoderRightPortA,
-                              kDrivetrainEncoderRightPortB};
+                                        kDrivetrainEncoderRightPortB};
   wpi::OnboardIMU m_gyro;
 
   wpi::math::DifferentialDriveOdometry m_odometry{m_gyro.GetRotation2d(), 0_m,

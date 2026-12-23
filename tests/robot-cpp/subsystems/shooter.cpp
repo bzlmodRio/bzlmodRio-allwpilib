@@ -38,7 +38,8 @@ void Shooter::Periodic() { Log(); }
 
 void Shooter::SimulationPeriodic() {
   m_flywheelSim.SetInput(Eigen::Vector<double, 1>(
-      m_motor.GetThrottle() * wpi::RobotController::GetBatteryVoltage().value()));
+      m_motor.GetThrottle() *
+      wpi::RobotController::GetBatteryVoltage().value()));
 
   m_flywheelSim.Update(20_ms);
   using rpm_t = wpi::units::revolutions_per_minute_t;

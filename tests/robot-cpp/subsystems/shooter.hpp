@@ -4,8 +4,8 @@
 #include <wpi/drivers/motor/PWMVictorSPX.hpp>
 #include <wpi/hardware/rotation/QuadratureEncoder.hpp>
 #include <wpi/math/controller/PIDController.hpp>
-#include <wpi/simulation/QuadratureEncoderSim.hpp>
 #include <wpi/simulation/FlywheelSim.hpp>
+#include <wpi/simulation/QuadratureEncoderSim.hpp>
 
 #include "robot-cpp/subsystems/ports.hpp"
 
