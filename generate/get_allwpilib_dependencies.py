@@ -138,8 +138,8 @@ def get_allwpilib_dependencies(
     opencv_version_override="2027.4.13.0-4",
 ):
     year = "2027"
-    version = "2027.0.0-alpha-8"
-    patch = ".bcr1"
+    version = "2027.1-1.0-beta"
+    patch = ""
 
     opencv_dependency = ModuleDependency(
         get_opencv_dependencies(),
