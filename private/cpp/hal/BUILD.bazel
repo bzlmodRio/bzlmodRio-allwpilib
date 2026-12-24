@@ -47,6 +47,7 @@ cc_library(
     deps = [
         "@bzlmodrio-allwpilib//libraries/cpp/datalog:shared",
         "@bzlmodrio-allwpilib//libraries/cpp/ntcore:shared",
+        "@bzlmodrio-allwpilib//libraries/cpp/wpinet:shared",
         "@bzlmodrio-allwpilib//libraries/cpp/wpiutil:shared",
     ] + select({
         "@wpilib_toolchains//conditions:windows_arm64": [":shared_interface"],

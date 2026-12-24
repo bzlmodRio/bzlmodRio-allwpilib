@@ -4,11 +4,11 @@
 #include <wpi/drive/DifferentialDrive.hpp>
 #include <wpi/drivers/motor/PWMVictorSPX.hpp>
 #include <wpi/hardware/imu/OnboardIMU.hpp>
-#include <wpi/hardware/rotation/Encoder.hpp>
+#include <wpi/hardware/rotation/QuadratureEncoder.hpp>
 #include <wpi/math/kinematics/DifferentialDriveOdometry.hpp>
 #include <wpi/simulation/DifferentialDrivetrainSim.hpp>
-#include <wpi/simulation/EncoderSim.hpp>
 #include <wpi/simulation/OnboardIMUSim.hpp>
+#include <wpi/simulation/QuadratureEncoderSim.hpp>
 #include <wpi/simulation/SimDeviceSim.hpp>
 #include <wpi/smartdashboard/Field2d.hpp>
 
@@ -43,10 +43,10 @@ class DriveTrain : public wpi::cmd::SubsystemBase {
 
   wpi::DifferentialDrive m_robotDrive{m_leftMotorA, m_rightMotorA};
 
-  wpi::Encoder m_leftEncoder{kDrivetrainEncoderLeftPortA,
-                             kDrivetrainEncoderLeftPortB};
-  wpi::Encoder m_rightEncoder{kDrivetrainEncoderRightPortA,
-                              kDrivetrainEncoderRightPortB};
+  wpi::QuadratureEncoder m_leftEncoder{kDrivetrainEncoderLeftPortA,
+                                       kDrivetrainEncoderLeftPortB};
+  wpi::QuadratureEncoder m_rightEncoder{kDrivetrainEncoderRightPortA,
+                                        kDrivetrainEncoderRightPortB};
   wpi::OnboardIMU m_gyro;
 
   wpi::math::DifferentialDriveOdometry m_odometry{m_gyro.GetRotation2d(), 0_m,
@@ -55,7 +55,7 @@ class DriveTrain : public wpi::cmd::SubsystemBase {
 
   // Simulation
   wpi::sim::OnboardIMUSim m_gyroSim;
-  wpi::sim::EncoderSim m_leftEncoderSim{m_leftEncoder};
-  wpi::sim::EncoderSim m_rightEncoderSim{m_rightEncoder};
+  wpi::sim::QuadratureEncoderSim m_leftEncoderSim{m_leftEncoder};
+  wpi::sim::QuadratureEncoderSim m_rightEncoderSim{m_rightEncoder};
   wpi::sim::DifferentialDrivetrainSim m_drivetrainSimulator;
 };

@@ -67,10 +67,8 @@ void DriveTrain::SimulationPeriodic() {
   // simulated encoder and gyro. We negate the right side so that positive
   // voltages make the right side move forward.
   m_drivetrainSimulator.SetInputs(
-      wpi::units::volt_t{m_leftMotorA.GetThrottle()} *
-          wpi::RobotController::GetInputVoltage(),
-      wpi::units::volt_t{-m_rightMotorA.GetThrottle()} *
-          wpi::RobotController::GetInputVoltage());
+      m_leftMotorA.GetThrottle() * wpi::RobotController::GetBatteryVoltage(),
+      -m_rightMotorA.GetThrottle() * wpi::RobotController::GetBatteryVoltage());
   m_drivetrainSimulator.Update(20_ms);
 
   m_leftEncoderSim.SetDistance(

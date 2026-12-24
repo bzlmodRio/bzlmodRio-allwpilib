@@ -10,11 +10,11 @@ import org.wpilib.drivers.motor.PWMVictorSPX;
 import org.wpilib.framework.RobotBase;
 import org.wpilib.hardware.imu.OnboardIMU;
 import org.wpilib.hardware.motor.MotorController;
-import org.wpilib.hardware.rotation.Encoder;
+import org.wpilib.hardware.rotation.QuadratureEncoder;
 import org.wpilib.math.kinematics.DifferentialDriveOdometry;
 import org.wpilib.simulation.DifferentialDrivetrainSim;
-import org.wpilib.simulation.EncoderSim;
 import org.wpilib.simulation.OnboardIMUSim;
+import org.wpilib.simulation.QuadratureEncoderSim;
 import org.wpilib.smartdashboard.Field2d;
 import org.wpilib.system.RobotController;
 import org.wpilib.telemetry.Telemetry;
@@ -25,16 +25,16 @@ public class DriveTrain extends SubsystemBase {
 
   private final DifferentialDrive m_drive;
 
-  private final Encoder m_leftEncoder;
-  private final Encoder m_rightEncoder;
+  private final QuadratureEncoder m_leftEncoder;
+  private final QuadratureEncoder m_rightEncoder;
   private final OnboardIMU m_gyro;
 
   private final DifferentialDriveOdometry m_odometry;
   private final Field2d m_field;
 
   // Sim
-  private EncoderSim m_leftEncoderSim;
-  private EncoderSim m_rightEncoderSim;
+  private QuadratureEncoderSim m_leftEncoderSim;
+  private QuadratureEncoderSim m_rightEncoderSim;
   private DifferentialDrivetrainSim m_drivetrainSimulator;
 
   public DriveTrain() {
@@ -51,9 +51,11 @@ public class DriveTrain extends SubsystemBase {
     m_drive = new DifferentialDrive(m_leftMotor, m_rightMotor);
 
     m_leftEncoder =
-        new Encoder(PortMap.kDrivetrainEncoderLeftPortA, PortMap.kDrivetrainEncoderLeftPortB);
+        new QuadratureEncoder(
+            PortMap.kDrivetrainEncoderLeftPortA, PortMap.kDrivetrainEncoderLeftPortB);
     m_rightEncoder =
-        new Encoder(PortMap.kDrivetrainEncoderRightPortA, PortMap.kDrivetrainEncoderRightPortB);
+        new QuadratureEncoder(
+            PortMap.kDrivetrainEncoderRightPortA, PortMap.kDrivetrainEncoderRightPortB);
     m_gyro = new OnboardIMU(OnboardIMU.MountOrientation.FLAT);
 
     m_odometry = new DifferentialDriveOdometry(m_gyro.getRotation2d(), 0, 0);
@@ -65,8 +67,8 @@ public class DriveTrain extends SubsystemBase {
     Telemetry.log("Field", m_field);
 
     if (RobotBase.isSimulation()) {
-      m_leftEncoderSim = new EncoderSim(m_leftEncoder);
-      m_rightEncoderSim = new EncoderSim(m_rightEncoder);
+      m_leftEncoderSim = new QuadratureEncoderSim(m_leftEncoder);
+      m_rightEncoderSim = new QuadratureEncoderSim(m_rightEncoder);
       m_drivetrainSimulator =
           DifferentialDrivetrainSim.createKitbotSim(
               DifferentialDrivetrainSim.KitbotMotor.DUAL_CIM_PER_SIDE,
@@ -118,8 +120,8 @@ public class DriveTrain extends SubsystemBase {
   @Override
   public void simulationPeriodic() {
     m_drivetrainSimulator.setInputs(
-        m_leftMotor.getThrottle() * RobotController.getInputVoltage(),
-        m_rightMotor.getThrottle() * RobotController.getInputVoltage());
+        m_leftMotor.getThrottle() * RobotController.getBatteryVoltage(),
+        m_rightMotor.getThrottle() * RobotController.getBatteryVoltage());
     m_drivetrainSimulator.update(0.02);
 
     m_leftEncoderSim.setDistance(m_drivetrainSimulator.getLeftPosition());

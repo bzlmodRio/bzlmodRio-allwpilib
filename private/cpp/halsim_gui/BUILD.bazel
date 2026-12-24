@@ -52,6 +52,7 @@ cc_library(
     visibility = ["@bzlmodrio-allwpilib//:__subpackages__"],
     deps = [
         "@bzlmodrio-allwpilib//libraries/cpp/hal:shared",
+        "@bzlmodrio-allwpilib//libraries/cpp/libsdlgpu:shared",
         "@bzlmodrio-allwpilib//libraries/cpp/ntcore:shared",
         "@bzlmodrio-allwpilib//libraries/cpp/wpimath:shared",
         "@bzlmodrio-allwpilib//libraries/cpp/wpiutil:shared",
